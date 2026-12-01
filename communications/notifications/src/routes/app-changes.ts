@@ -51,7 +51,12 @@ export async function executeAppDriftAlert(
   const alert = parsed.data;
   const portalUrl = alert.portalDriftUrl ?? buildPortalDriftUrl(alert.appSlug);
   const checkedAt = alert.checkedAt ?? new Date().toISOString();
-  const providerLabel = alert.provider === 'github' ? 'GitHub App' : 'Google Cloud OAuth App';
+  const providerLabel =
+    alert.provider === 'github'
+      ? 'GitHub App'
+      : alert.provider === 'gcloud'
+        ? 'Google Cloud OAuth App'
+        : 'Discord Bot Application';
   const plural = alert.driftCount === 1 ? 'divergence' : 'divergences';
   const title = `[DRIFT] ${alert.appName} - ${alert.driftCount} ${plural} detected`;
   const summaryLine = `${providerLabel} '${alert.appSlug}' requires manual reconciliation in the Identity Portal (protected by Cloudflare Access).`;
