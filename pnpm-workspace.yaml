@@ -185,6 +185,7 @@ allowBuilds:
   'bcrypt': true
   'core-js': true
   'esbuild': true
+  'lefthook': true
   'msgpackr-extract': true
   'protobufjs': true
   'sharp': true
