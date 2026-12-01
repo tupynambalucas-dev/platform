@@ -21,9 +21,4 @@ commit-msg:
 pre-push:
   commands:
     prevent-main-push:
-      run: |
-        BRANCH=$(git branch --show-current)
-        if [ "$BRANCH" = "main" ]; then
-          echo "[ERROR] Direct push to main branch is strictly blocked."
-          exit 1
-        fi
+      run: node shared/git/prevent-main-push.mjs
