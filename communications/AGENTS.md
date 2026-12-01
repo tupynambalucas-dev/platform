@@ -1,0 +1,23 @@
+<context-hierarchy>
+  <parent src="../AGENTS.md" type="global-rules" />
+  <system-instruction>
+    AGENT: You are operating in the communications subsystem (Layer 2). If you have not read "../AGENTS.md" in this session, stop now and read it using your file-reading tools before proceeding.
+  </system-instruction>
+</context-hierarchy>
+
+# Subsystem: communications (`tupynambalucas.dev`)
+
+The `communications/` Layer-2 subsystem groups independent Layer-3 edge communication Bounded Contexts for `tupynambalucas.dev`, avoiding root monorepo sprawl while keeping every deployable Worker strictly decoupled.
+
+## Navigation
+
+- [README.md](./README.md): Subsystem architecture, corporate email routing matrix, and channel boundaries.
+- [core](./core/AGENTS.md): Shared Kernel (`@tupynambalucas-dev/communications-core`) containing pure Zod v4 schemas, `CORPORATE_EMAILS` constants, and Discord embed sanitizers (zero I/O).
+- [notifications](./notifications/AGENTS.md): Stateless Cloudflare Worker (`@tupynambalucas-dev/communications-notifications` / `tupynambalucas-notifications`) for Cloudflare Email Service (`send_email`) and Discord Webhooks.
+
+## Architectural Boundaries
+
+- **Zero God-Context Policy**: Each Layer-3 package under `communications/` owns its own `package.json`, TypeScript config, tests, and Cloudflare deployment lifecycle.
+- **Zero-Leakage App Drift Alerts**: Notifications triggered by `foundation/identity/portal` MUST ONLY transmit pointer metadata (app name, slug, drift count, severity, and authenticated portal URL `https://apps.tupynambalucas.dev/apps/<slug>/drift`). Raw diffs, permissions, scopes, or internal credentials MUST NEVER be emitted to Discord or email.
+- **Conversational Messaging Boundary**: Bidirectional WhatsApp and Instagram DM customer support runs as Tenant Zero inside `ecosystem/commercial/omnichannel`, which emits `HUMAN_HANDOFF` alerts into `communications/notifications` rather than duplicating chat state here.
+- **Zero-Emoji & Secret Hygiene**: Never emit Unicode emojis in code, docs, or Discord embeds. All webhook URLs, API keys, and Turnstile secrets resolve exclusively via Cloudflare Worker Secrets and Infisical Cloud (`/communications/notifications`).

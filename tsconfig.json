@@ -3,6 +3,7 @@
   "references": [
     { "path": "./tsconfig.node.json" },
 
+    { "path": "./communications" },
     { "path": "./corporate" },
     { "path": "./renderer" },
     { "path": "./hub/cortex" },

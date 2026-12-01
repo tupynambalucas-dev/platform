@@ -1,0 +1,14 @@
+# Local Cloudflare Worker secrets template for tupynambalucas-notifications.
+# Copy to .dev.vars for local wrangler dev, or inject via Infisical Cloud (/communications/notifications).
+
+NOTIFICATIONS_API_KEY=<YOUR_NOTIFICATIONS_API_KEY>
+TURNSTILE_SECRET_KEY=<YOUR_TURNSTILE_SECRET_KEY>
+
+# Discord channel webhooks (tupynambalucas.dev Ops)
+DISCORD_WEBHOOK_CONTACT=<YOUR_DISCORD_WEBHOOK_CONTACT_URL>
+DISCORD_WEBHOOK_IDENTITY=<YOUR_DISCORD_WEBHOOK_IDENTITY_URL>
+DISCORD_WEBHOOK_SECURITY=<YOUR_DISCORD_WEBHOOK_SECURITY_URL>
+DISCORD_WEBHOOK_DEPLOYS=<YOUR_DISCORD_WEBHOOK_DEPLOYS_URL>
+
+# Optional external transactional email adapter (Resend Free tier, 3k/month)
+RESEND_API_KEY=<YOUR_OPTIONAL_RESEND_API_KEY>

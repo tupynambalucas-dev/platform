@@ -7,6 +7,7 @@ This document serves as the root context router for AI agents operating in the
 
 - [README.md](./README.md): Official developer entry point and technical architecture.
 - [.agents](./.agents/AGENTS.md): Authoritative domain for agentic AI configurations, skills, and plugins.
+- [communications](./communications/AGENTS.md): Edge communications subsystem housing shared contracts (`core`) and stateless email/Discord dispatch (`notifications`).
 - [hub](./hub/AGENTS.md): Internal team context grouping `observability`, `network`, `tools`, `studio`, and `cortex`.
 - [corporate](./corporate/AGENTS.md): Public-facing products context housing company website and API.
 - [k8s](./k8s/AGENTS.md): Core infrastructure manifests organized by environment overlays (`dev`, `staging`, `prod`).

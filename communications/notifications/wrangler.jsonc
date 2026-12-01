@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tupynambalucas-notifications",
+  "main": "src/worker.ts",
+  "upload_source_maps": true,
+  "compatibility_date": "2026-11-28",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "send_email": [
+    {
+      "name": "EMAIL",
+    },
+  ],
+  "routes": [
+    {
+      "pattern": "notify.tupynambalucas.dev",
+      "custom_domain": true,
+    },
+  ],
+  "vars": {
+    "ALLOWED_ORIGINS": "https://tupynambalucas.dev,https://www.tupynambalucas.dev",
+    "ALERT_RECIPIENT_EMAIL": "contact@tupynambalucas.dev",
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true,
+    },
+  },
+}

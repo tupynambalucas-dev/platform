@@ -19,6 +19,7 @@ minimumReleaseAgeExclude:
   - wrangler@4.108.0
 
 packages:
+  - 'communications/*'
   - 'corporate/packages/*'
   - 'corporate/services/*'
   - 'hub/studio/*'
