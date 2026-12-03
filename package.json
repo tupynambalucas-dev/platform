@@ -19,6 +19,11 @@
     }
   },
   "scripts": {
+    "// Communications Context (Edge Notifications & Contracts)": "-------------------",
+    "communications:build": "turbo run build --filter=@tupynambalucas-dev/communications-core --filter=@tupynambalucas-dev/communications-notifications",
+    "communications:typecheck": "turbo run typecheck --filter=@tupynambalucas-dev/communications-core --filter=@tupynambalucas-dev/communications-notifications",
+    "communications:lint": "turbo run lint --filter=@tupynambalucas-dev/communications-core --filter=@tupynambalucas-dev/communications-notifications",
+    "communications:test": "pnpm --filter @tupynambalucas-dev/communications-notifications test",
     "// Corporate Context (Web, API & Shared Domain)": "-----------------------------",
     "corporate:dev": "kill-port 3000 5173 && turbo run dev --filter=@tupynambalucas-dev/corporate-web --filter=@tupynambalucas-dev/corporate-api",
     "corporate:build": "turbo run build --filter=@tupynambalucas-dev/corporate-web --filter=@tupynambalucas-dev/corporate-api --filter=@tupynambalucas-dev/corporate-core",

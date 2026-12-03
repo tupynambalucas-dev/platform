@@ -1,0 +1,11 @@
+{
+  "extends": "@tupynambalucas-dev/shared-config/tsconfig.base.json",
+  "compilerOptions": {
+    "composite": false,
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "references": [{ "path": "../core" }],
+  "include": ["src", "worker-configuration.d.ts"],
+  "exclude": ["node_modules", ".wrangler"]
+}

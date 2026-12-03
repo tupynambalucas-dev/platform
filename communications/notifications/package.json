@@ -1,0 +1,38 @@
+{
+  "name": "@tupynambalucas-dev/communications-notifications",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloudflare Edge Worker dispatching contact forms, platform alerts, and zero-leakage app drift pointers via Cloudflare Email Service and Discord Webhooks.",
+  "author": "Tupynamba Lucas Varela Rodrigues <tupynambalucas.dev>",
+  "license": "Apache-2.0",
+  "homepage": "https://docs.tupynambalucas.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tupynambalucas-dev/platform.git"
+  },
+  "type": "module",
+  "scripts": {
+    "clean": "rimraf tsconfig.tsbuildinfo .wrangler",
+    "cf-typegen": "wrangler types",
+    "dev": "wrangler dev",
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "node --import tsx --test src/**/*.test.ts",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@tupynambalucas-dev/communications-core": "workspace:*",
+    "zod": "catalog:shared-stack"
+  },
+  "devDependencies": {
+    "@tupynambalucas-dev/shared-config": "workspace:*",
+    "@types/node": "catalog:",
+    "eslint": "catalog:tooling-stack",
+    "prettier": "catalog:tooling-stack",
+    "rimraf": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "wrangler": "catalog:"
+  }
+}
