@@ -1,6 +1,6 @@
 export const CORPORATE_DOMAIN = 'tupynambalucas.dev' as const;
 
-export const IDENTITY_PORTAL_BASE_URL = 'https://apps.tupynambalucas.dev' as const;
+export const IDENTITY_PORTAL_BASE_URL = 'https://identity-portal.tupynambalucas.dev' as const;
 
 export const CORPORATE_EMAILS = {
   inbound: {

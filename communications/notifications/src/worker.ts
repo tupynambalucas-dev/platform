@@ -12,7 +12,7 @@ import type { DispatchSummary, NotificationsEnv } from './types.js';
 /**
  * Sovereign Edge Notifications WorkerEntrypoint.
  * Exposes HTTP endpoints and zero-latency Cloudflare Service Binding RPC methods
- * (dispatchAlert / dispatchAppChange) for cross-Worker consumers like tupynambalucas-apps-portal.
+ * (dispatchAlert / dispatchAppChange) for cross-Worker consumers like tupynambalucas-identity-portal.
  */
 export default class NotificationsWorker extends WorkerEntrypoint<NotificationsEnv> {
   async fetch(request: Request): Promise<Response> {

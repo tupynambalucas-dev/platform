@@ -18,6 +18,6 @@ The `communications/` Layer-2 subsystem groups independent Layer-3 edge communic
 ## Architectural Boundaries
 
 - **Zero God-Context Policy**: Each Layer-3 package under `communications/` owns its own `package.json`, TypeScript config, tests, and Cloudflare deployment lifecycle.
-- **Zero-Leakage App Drift Alerts**: Notifications triggered by `foundation/identity/portal` MUST ONLY transmit pointer metadata (app name, slug, drift count, severity, and authenticated portal URL `https://apps.tupynambalucas.dev/apps/<slug>/drift`). Raw diffs, permissions, scopes, or internal credentials MUST NEVER be emitted to Discord or email.
+- **Zero-Leakage App Drift Alerts**: Notifications triggered by `foundation/identity/portal` MUST ONLY transmit pointer metadata (app name, slug, drift count, severity, and authenticated portal URL `https://identity-portal.tupynambalucas.dev/apps/<slug>/drift`). Raw diffs, permissions, scopes, or internal credentials MUST NEVER be emitted to Discord or email.
 - **Conversational Messaging Boundary**: Bidirectional WhatsApp and Instagram DM customer support runs as Tenant Zero inside `ecosystem/commercial/omnichannel`, which emits `HUMAN_HANDOFF` alerts into `communications/notifications` rather than duplicating chat state here.
 - **Zero-Emoji & Secret Hygiene**: Never emit Unicode emojis in code, docs, or Discord embeds. All webhook URLs, API keys, and Turnstile secrets resolve exclusively via Cloudflare Worker Secrets and Infisical Cloud (`/communications/notifications`).

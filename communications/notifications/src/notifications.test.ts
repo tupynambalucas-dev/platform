@@ -120,7 +120,7 @@ describe('communications-notifications: security helpers & adapters', () => {
   it('restricts CORS origins strictly to tupynambalucas.dev domains', () => {
     const env: NotificationsEnv = {};
     assert.equal(isAllowedOrigin('https://tupynambalucas.dev', env), true);
-    assert.equal(isAllowedOrigin('https://apps.tupynambalucas.dev', env), true);
+    assert.equal(isAllowedOrigin('https://identity-portal.tupynambalucas.dev', env), true);
     assert.equal(isAllowedOrigin('http://tupynambalucas.dev', env), false);
     assert.equal(isAllowedOrigin('https://evil-tupynambalucas.dev', env), false);
     assert.equal(isAllowedOrigin(null, env), false);
@@ -293,11 +293,11 @@ describe('communications-notifications: HTTP routes & zero-leakage app-change fl
     assert.equal(discordBodies.length, 1);
     assert.match(
       String(capturedEmails[0].text),
-      /https:\/\/apps\.tupynambalucas\.dev\/apps\/org-guardian\/drift/,
+      /https:\/\/identity-portal\.tupynambalucas\.dev\/apps\/org-guardian\/drift/,
     );
     assert.match(
       discordBodies[0],
-      /https:\/\/apps\.tupynambalucas\.dev\/apps\/org-guardian\/drift/,
+      /https:\/\/identity-portal\.tupynambalucas\.dev\/apps\/org-guardian\/drift/,
     );
   });
 });
