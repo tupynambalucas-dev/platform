@@ -9,7 +9,7 @@ Pure TypeScript Shared Kernel for the `tupynambalucas.dev` edge communications s
 - **`TransactionalEmailSchema`**: Structured outbound email envelope (`from`, `to`, `replyTo`, `subject`, `html`, `text`).
 - **`DiscordNotificationSchema` & `sanitizeDiscordPayload()`**: Strict Discord Webhook embed schema with deterministic truncation (`256` title, `4096` description, `1024` field value, `6000` total embed size), empty-field rejection/fallback, and `allowed_mentions: { parse: [] }`.
 - **`PlatformAlertSchema`**: Cross-repository alert payload routed to `contact`, `identity`, `security`, or `deploys`.
-- **`AppDriftPointerAlertSchema`**: Zero-leakage pointer contract for GitHub App and Google Cloud OAuth App drift notifications linking exclusively to `https://apps.tupynambalucas.dev/apps/<slug>/drift`.
+- **`AppDriftPointerAlertSchema`**: Zero-leakage pointer contract for GitHub App and Google Cloud OAuth App drift notifications linking exclusively to `https://identity-portal.tupynambalucas.dev/apps/<slug>/drift`.
 
 ## Scripts
 

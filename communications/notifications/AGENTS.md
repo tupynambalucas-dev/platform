@@ -14,7 +14,7 @@ Stateless Cloudflare Edge Worker (`tupynambalucas-notifications`, custom domain 
 - **Primary Email Adapter (`src/channels/cloudflare-email.adapter.ts`)**: Uses the native Cloudflare Email Service `send_email` binding (`env.EMAIL.send()`), costing `$0/month` for verified account destinations without external API keys.
 - **Optional External Email Adapter (`src/channels/external-email.adapter.ts`)**: Optional Resend Free tier adapter for arbitrary third-party recipients when `RESEND_API_KEY` is configured.
 - **Discord Webhook Adapter (`src/channels/discord-webhook.adapter.ts`)**: Sends sanitized, zero-emoji embeds with `allowed_mentions: { parse: [] }` and HTTP 429 `retry_after` backoff.
-- **RPC Service Binding (`WorkerEntrypoint`)**: Exposes `dispatchAlert()` and `dispatchAppChange()` for zero-latency Worker-to-Worker invocation from `foundation/identity/portal` (`tupynambalucas-apps-portal`).
+- **RPC Service Binding (`WorkerEntrypoint`)**: Exposes `dispatchAlert()` and `dispatchAppChange()` for zero-latency Worker-to-Worker invocation from `foundation/identity/portal` (`tupynambalucas-identity-portal`).
 
 ## Security Guardrails
 
