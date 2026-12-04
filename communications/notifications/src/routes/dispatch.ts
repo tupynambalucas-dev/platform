@@ -105,7 +105,7 @@ export async function executePlatformAlert(
     const html = [
       `<h2>[${escapeHtml(alert.severity.toUpperCase())}] ${escapeHtml(alert.title)}</h2>`,
       `<p>${escapeHtml(alert.summary).replaceAll('\n', '<br />')}</p>`,
-      ...(alert.source ? `<p><strong>Source:</strong> ${escapeHtml(alert.source)}</p>` : []),
+      ...(alert.source ? [`<p><strong>Source:</strong> ${escapeHtml(alert.source)}</p>`] : []),
       ...(detailLines.length > 0
         ? [`<ul>${detailLines.map((line) => `<li>${escapeHtml(line)}</li>`).join('')}</ul>`]
         : []),

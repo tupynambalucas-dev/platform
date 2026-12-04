@@ -22,6 +22,8 @@ export function resolveDiscordWebhookUrl(
       return env.DISCORD_WEBHOOK_CONTACT?.trim() || undefined;
     case 'identity':
       return env.DISCORD_WEBHOOK_IDENTITY?.trim() || undefined;
+    case 'prs':
+      return env.DISCORD_WEBHOOK_PRS?.trim() || undefined;
     case 'security':
       return env.DISCORD_WEBHOOK_SECURITY?.trim() || undefined;
     case 'deploys':

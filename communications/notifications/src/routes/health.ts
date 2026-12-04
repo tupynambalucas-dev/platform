@@ -9,6 +9,7 @@ export function handleHealth(env: NotificationsEnv): Response {
         email: Boolean(env.EMAIL),
         discordContact: Boolean(env.DISCORD_WEBHOOK_CONTACT),
         discordIdentity: Boolean(env.DISCORD_WEBHOOK_IDENTITY),
+        discordPrs: Boolean(env.DISCORD_WEBHOOK_PRS),
         discordSecurity: Boolean(env.DISCORD_WEBHOOK_SECURITY),
         discordDeploys: Boolean(env.DISCORD_WEBHOOK_DEPLOYS),
         turnstile: Boolean(env.TURNSTILE_SECRET_KEY),
