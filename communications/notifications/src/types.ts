@@ -8,6 +8,7 @@ export interface NotificationsEnv {
   TURNSTILE_SECRET_KEY?: string;
   DISCORD_WEBHOOK_CONTACT?: string;
   DISCORD_WEBHOOK_IDENTITY?: string;
+  DISCORD_WEBHOOK_PRS?: string;
   DISCORD_WEBHOOK_SECURITY?: string;
   DISCORD_WEBHOOK_DEPLOYS?: string;
   RESEND_API_KEY?: string;

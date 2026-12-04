@@ -300,4 +300,48 @@ describe('communications-notifications: HTTP routes & zero-leakage app-change fl
       /https:\/\/identity-portal\.tupynambalucas\.dev\/apps\/org-guardian\/drift/,
     );
   });
+
+  it('dispatches POST /api/notify to prs channel and renders source HTML cleanly when sendEmail is true', async () => {
+    const capturedEmails: EmailMessageBuilder[] = [];
+    const discordUrls: string[] = [];
+
+    const env: NotificationsEnv = {
+      EMAIL: createMockEmailBinding(capturedEmails),
+      NOTIFICATIONS_API_KEY: 'super-secret-token',
+      DISCORD_WEBHOOK_PRS: 'https://discord.com/api/webhooks/prs/token',
+    };
+
+    const req = new Request('https://notify.tupynambalucas.dev/api/notify', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer super-secret-token',
+      },
+      body: JSON.stringify({
+        channel: 'prs',
+        severity: 'info',
+        title: 'PR #70 opened on platform',
+        summary: 'Add #pull-requests channel and fix HTML source rendering.',
+        source: 'github-actions/platform',
+        actionUrl: 'https://github.com/tupynambalucas-dev/platform/pull/70',
+        sendEmail: true,
+        sendDiscord: true,
+      }),
+    });
+
+    const res = await handleRequest(req, env, {
+      fetcher: (input) => {
+        discordUrls.push(requestInputToUrl(input));
+        return Promise.resolve(new Response(null, { status: 204 }));
+      },
+    });
+
+    assert.equal(res.status, 202);
+    assert.deepEqual(discordUrls, ['https://discord.com/api/webhooks/prs/token']);
+    assert.equal(capturedEmails.length, 1);
+    assert.match(
+      String(capturedEmails[0].html),
+      /<p><strong>Source:<\/strong> github-actions\/platform<\/p>/,
+    );
+  });
 });
