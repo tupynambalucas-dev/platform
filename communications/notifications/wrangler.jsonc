@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "tupynambalucas-notifications",
+  "name": "tupynambalucas-communications-notifications",
   "main": "src/worker.ts",
   "upload_source_maps": true,
   "compatibility_date": "2026-11-28",

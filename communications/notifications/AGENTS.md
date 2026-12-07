@@ -7,7 +7,7 @@
 
 # Package: `@tupynambalucas-dev/communications-notifications` (`tupynambalucas.dev`)
 
-Stateless Cloudflare Edge Worker (`tupynambalucas-notifications`, custom domain `notify.tupynambalucas.dev`) dispatching contact forms, platform alerts, and zero-leakage app drift pointers for `tupynambalucas.dev`.
+Stateless Cloudflare Edge Worker (`tupynambalucas-communications-notifications`, custom domain `notify.tupynambalucas.dev`) dispatching contact forms, platform alerts, and zero-leakage app drift pointers for `tupynambalucas.dev`.
 
 ## Architecture & Channels
 
