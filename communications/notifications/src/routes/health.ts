@@ -4,7 +4,7 @@ export function handleHealth(env: NotificationsEnv): Response {
   return Response.json(
     {
       status: 'ok',
-      service: 'tupynambalucas-notifications',
+      service: 'tupynambalucas-communications-notifications',
       bindings: {
         email: Boolean(env.EMAIL),
         discordContact: Boolean(env.DISCORD_WEBHOOK_CONTACT),

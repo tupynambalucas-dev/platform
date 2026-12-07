@@ -158,7 +158,7 @@ export async function handleContact(
               { name: 'Reply-To', value: form.email, inline: true },
               ...(form.source ? [{ name: 'Source', value: form.source, inline: true }] : []),
             ],
-            footer: { text: 'tupynambalucas-notifications' },
+            footer: { text: 'tupynambalucas-communications-notifications' },
           },
         ],
       },

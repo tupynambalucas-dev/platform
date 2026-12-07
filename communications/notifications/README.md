@@ -1,6 +1,6 @@
 # `@tupynambalucas-dev/communications-notifications`
 
-Stateless Cloudflare Worker (`tupynambalucas-notifications`, routed at `https://notify.tupynambalucas.dev`) for `tupynambalucas.dev`.
+Stateless Cloudflare Worker (`tupynambalucas-communications-notifications`, routed at `https://notify.tupynambalucas.dev`) for `tupynambalucas.dev`.
 
 ## Endpoints & RPC
 
