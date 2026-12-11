@@ -55,15 +55,33 @@ export async function executePlatformAlert(
         }))
       : [];
 
+    const isRelease = alert.channel === 'releases';
+    const isChangelog = alert.channel === 'changelogs';
+    const username = isRelease
+      ? 'tupynambalucas.dev Releases'
+      : isChangelog
+        ? 'tupynambalucas.dev Changelogs'
+        : 'tupynambalucas.dev Alerts';
+    const embedTitle =
+      isRelease || isChangelog ? alert.title : `[${alert.severity.toUpperCase()}] ${alert.title}`;
+    const actionLabel = isRelease ? 'Release Link' : isChangelog ? 'Changelog Link' : 'Action URL';
+    const actionValue = alert.actionUrl
+      ? isRelease
+        ? `[Open GitHub Release](${alert.actionUrl})`
+        : isChangelog
+          ? `[Open Root CHANGELOG.md](${alert.actionUrl})`
+          : alert.actionUrl
+      : undefined;
+
     tasks.push(
       sendDiscordWebhook(
         env,
         alert.channel,
         {
-          username: 'tupynambalucas.dev Alerts',
+          username,
           embeds: [
             {
-              title: `[${alert.severity.toUpperCase()}] ${alert.title}`,
+              title: embedTitle,
               description: alert.summary,
               url: alert.actionUrl,
               color: ALERT_SEVERITY_COLORS[alert.severity],
@@ -71,11 +89,9 @@ export async function executePlatformAlert(
               fields: [
                 ...(alert.source ? [{ name: 'Source', value: alert.source, inline: true }] : []),
                 ...detailFields,
-                ...(alert.actionUrl
-                  ? [{ name: 'Action URL', value: alert.actionUrl, inline: false }]
-                  : []),
+                ...(actionValue ? [{ name: actionLabel, value: actionValue, inline: false }] : []),
               ],
-              footer: { text: `channel: ${alert.channel}` },
+              footer: { text: `tupynambalucas.dev | channel: ${alert.channel}` },
             },
           ],
         },

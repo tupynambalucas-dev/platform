@@ -344,4 +344,82 @@ describe('communications-notifications: HTTP routes & zero-leakage app-change fl
       /<p><strong>Source:<\/strong> github-actions\/platform<\/p>/,
     );
   });
+
+  it('dispatches releases and changelogs alerts to dedicated Discord webhooks and exposes health flags', async () => {
+    const discordCalls: Array<{ url: string; body: string }> = [];
+    const env: NotificationsEnv = {
+      NOTIFICATIONS_API_KEY: 'super-secret-token',
+      DISCORD_WEBHOOK_RELEASES: 'https://discord.com/api/webhooks/releases/token',
+      DISCORD_WEBHOOK_CHANGELOGS: 'https://discord.com/api/webhooks/changelogs/token',
+    };
+
+    const healthRes = await handleRequest(
+      new Request('https://notify.tupynambalucas.dev/api/health'),
+      env,
+    );
+    const healthBody = await healthRes.json<{
+      bindings: { discordReleases: boolean; discordChangelogs: boolean };
+    }>();
+    assert.equal(healthBody.bindings.discordReleases, true);
+    assert.equal(healthBody.bindings.discordChangelogs, true);
+
+    const fetcher: typeof fetch = (input, init) => {
+      discordCalls.push({
+        url: requestInputToUrl(input),
+        body: typeof init?.body === 'string' ? init.body : '',
+      });
+      return Promise.resolve(new Response(null, { status: 204 }));
+    };
+
+    const relRes = await handleRequest(
+      new Request('https://notify.tupynambalucas.dev/api/notify', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer super-secret-token',
+        },
+        body: JSON.stringify({
+          channel: 'releases',
+          severity: 'success',
+          title: 'Release v1.2.0 — tupynambalucas-dev/foundation',
+          summary: 'Published new release via git-cliff.',
+          source: 'git-cliff',
+          details: { Repository: 'tupynambalucas-dev/foundation', Version: 'v1.2.0' },
+          actionUrl: 'https://github.com/tupynambalucas-dev/foundation/releases/tag/v1.2.0',
+          sendDiscord: true,
+        }),
+      }),
+      env,
+      { fetcher },
+    );
+    assert.equal(relRes.status, 202);
+
+    const chgRes = await handleRequest(
+      new Request('https://notify.tupynambalucas.dev/api/notify', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer super-secret-token',
+        },
+        body: JSON.stringify({
+          channel: 'changelogs',
+          severity: 'info',
+          title: 'Root CHANGELOG.md Updated — tupynambalucas-dev/agent-mesh',
+          summary: 'Updated root CHANGELOG.md by release-please.',
+          source: 'release-please',
+          details: { Repository: 'tupynambalucas-dev/agent-mesh', Generator: 'release-please' },
+          actionUrl: 'https://github.com/tupynambalucas-dev/agent-mesh/blob/main/CHANGELOG.md',
+          sendDiscord: true,
+        }),
+      }),
+      env,
+      { fetcher },
+    );
+    assert.equal(chgRes.status, 202);
+    assert.equal(discordCalls.length, 2);
+    assert.equal(discordCalls[0].url, 'https://discord.com/api/webhooks/releases/token');
+    assert.match(discordCalls[0].body, /Open GitHub Release/);
+    assert.equal(discordCalls[1].url, 'https://discord.com/api/webhooks/changelogs/token');
+    assert.match(discordCalls[1].body, /Open Root CHANGELOG\.md/);
+  });
 });

@@ -11,6 +11,8 @@ export interface NotificationsEnv {
   DISCORD_WEBHOOK_PRS?: string;
   DISCORD_WEBHOOK_SECURITY?: string;
   DISCORD_WEBHOOK_DEPLOYS?: string;
+  DISCORD_WEBHOOK_RELEASES?: string;
+  DISCORD_WEBHOOK_CHANGELOGS?: string;
   RESEND_API_KEY?: string;
 }
 
