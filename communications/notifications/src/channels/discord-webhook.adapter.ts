@@ -28,6 +28,10 @@ export function resolveDiscordWebhookUrl(
       return env.DISCORD_WEBHOOK_SECURITY?.trim() || undefined;
     case 'deploys':
       return env.DISCORD_WEBHOOK_DEPLOYS?.trim() || undefined;
+    case 'releases':
+      return env.DISCORD_WEBHOOK_RELEASES?.trim() || undefined;
+    case 'changelogs':
+      return env.DISCORD_WEBHOOK_CHANGELOGS?.trim() || undefined;
   }
 }
 

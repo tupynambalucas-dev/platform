@@ -19,7 +19,7 @@
   ],
   "vars": {
     "ALLOWED_ORIGINS": "https://tupynambalucas.dev,https://www.tupynambalucas.dev",
-    "ALERT_RECIPIENT_EMAIL": "contact@tupynambalucas.dev",
+    "ALERT_RECIPIENT_EMAIL": "tupynambalucas@gmail.com",
   },
   "observability": {
     "enabled": true,
