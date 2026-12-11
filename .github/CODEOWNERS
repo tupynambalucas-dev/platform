@@ -1,11 +1,13 @@
 # Code Ownership for tupynambalucas-dev/platform
+* @tupynambalucas-dev/core-maintainers
 
-* @tupynambalucas
-
-/corporate/ @tupynambalucas
-/hub/ @tupynambalucas
-/k8s/ @tupynambalucas
-/renderer/ @tupynambalucas
-/shared/ @tupynambalucas
-/tools/ @tupynambalucas
-/.agents/ @tupynambalucas
+# Infrastructure, Workflows, and Communications Edge
+/.github/ @tupynambalucas-dev/core-maintainers @tupynambalucas-dev/lead-architects
+/communications/ @tupynambalucas-dev/core-maintainers @tupynambalucas-dev/infra-ops
+/k8s/ @tupynambalucas-dev/core-maintainers @tupynambalucas-dev/infra-ops
+/corporate/ @tupynambalucas-dev/core-maintainers
+/hub/ @tupynambalucas-dev/core-maintainers
+/renderer/ @tupynambalucas-dev/core-maintainers
+/shared/ @tupynambalucas-dev/core-maintainers
+/tools/ @tupynambalucas-dev/core-maintainers
+/.agents/ @tupynambalucas-dev/core-maintainers
