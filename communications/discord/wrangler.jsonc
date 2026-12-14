@@ -1,0 +1,48 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tupynambalucas-communications-discord",
+  "main": "src/worker.ts",
+  "upload_source_maps": true,
+  "compatibility_date": "2026-12-14",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "discord.tupynambalucas.dev",
+      "custom_domain": true
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "COMMUNITY_GATEWAY",
+        "class_name": "CommunityGatewayDO"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["CommunityGatewayDO"]
+    }
+  ],
+  "triggers": {
+    "crons": ["*/5 * * * *"]
+  },
+  "vars": {
+    "DISCORD_GUILD_ID": "1577455306068197498",
+    "ORG_OPS_APPLICATION_ID": "1581000517096570933",
+    "ORG_COMMUNITY_APPLICATION_ID": "1581000101382459445",
+    "MEMBER_ARRIVALS_CHANNEL_ID": "1577455306831568938",
+    "MEMBER_AUDIT_CHANNEL_ID": "1580982846884155552",
+    "RULES_CHANNEL_ID": "1580973582752682045",
+    "IDENTITY_PORTAL_URL": "https://identity-portal.tupynambalucas.dev",
+    "NOTIFICATIONS_URL": "https://notify.tupynambalucas.dev"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}

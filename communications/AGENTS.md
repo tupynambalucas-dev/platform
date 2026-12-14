@@ -13,7 +13,8 @@ The `communications/` Layer-2 subsystem groups independent Layer-3 edge communic
 
 - [README.md](./README.md): Subsystem architecture, corporate email routing matrix, and channel boundaries.
 - [core](./core/AGENTS.md): Shared Kernel (`@tupynambalucas-dev/communications-core`) containing pure Zod v4 schemas, `CORPORATE_EMAILS` constants, and Discord embed sanitizers (zero I/O).
-- [notifications](./notifications/AGENTS.md): Stateless Cloudflare Worker (`@tupynambalucas-dev/communications-notifications` / `tupynambalucas-communications-notifications`) for Cloudflare Email Service (`send_email`) and channel-scoped Discord Webhooks (`#contact-inbox`, `#identity-alerts`, `#pull-requests`, `#security-gates`, `#deployments` in the private `Operations` category of the hybrid `tupynambalucas.dev` server).
+- [notifications](./notifications/AGENTS.md): Stateless Cloudflare Worker (`@tupynambalucas-dev/communications-notifications` / `tupynambalucas-communications-notifications`) for Cloudflare Email Service (`send_email`) and channel-scoped Discord Webhooks (`#contact-inbox`, `#identity-alerts`, `#pull-requests`, `#security-gates`, `#deployments`, `#releases`, `#changelogs`).
+- [discord](./discord/AGENTS.md): Cloudflare Worker + SQLite Durable Object (`@tupynambalucas-dev/communications-discord` / `tupynambalucas-communications-discord`) operating Tier 3 `org-ops` Ed25519 HTTP Interactions (`/status`, `/drift`, `/pr`, `/deploy`) and Tier 2 `org-community` member lifecycle reconciliation (`#member-arrivals` & `#member-audit`).
 
 ## Architectural Boundaries
 

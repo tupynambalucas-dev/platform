@@ -1,4 +1,4 @@
 {
   "files": [],
-  "references": [{ "path": "./core" }, { "path": "./notifications" }]
+  "references": [{ "path": "./core" }, { "path": "./notifications" }, { "path": "./discord" }]
 }
