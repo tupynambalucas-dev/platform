@@ -1,7 +1,11 @@
 {
   "name": "@tupynambalucas-dev/studio-assets",
   "version": "1.1.0",
-  "private": true,
+  "private": false,
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "public"
+  },
   "description": "Canonical design tokens, icons, and visual brand assets.",
   "author": "Tupynambá Lucas Varela Rodrigues <tupynambalucas.dev>",
   "license": "Apache-2.0",

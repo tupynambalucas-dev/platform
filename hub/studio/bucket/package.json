@@ -19,6 +19,8 @@
   },
   "scripts": {
     "bucket": "tsx src/bucket.ts",
+    "sync": "tsx src/sync-cli.ts",
+    "test": "tsx --test src/sync-engine.test.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint ."
   },

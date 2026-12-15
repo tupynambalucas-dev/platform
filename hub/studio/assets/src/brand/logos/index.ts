@@ -1,16 +1,16 @@
 /**
- * project.local - Canonical Logo System
+ * tupynambalucas.dev - Canonical Logo System
  * Managed by @studio.
  *
  * This file provides named exports for all brand identity variations.
  * Consumption in Vite/React apps:
  *
  * 1. As a React Component (Dynamic styling):
- *    import { LogoHorizontalPositive } from '@tupynambalucas-dev/studio-assets/logos';
+ *    import { LogoHorizontalPositive } from '@tupynambalucas-studio/assets/logos';
  *    <LogoHorizontalPositive className="w-32" />
  *
  * 2. As a static URL (Standard <img> tag):
- *    import { logoUrls } from '@tupynambalucas-dev/studio-assets/logos';
+ *    import { logoUrls } from '@tupynambalucas-studio/assets/logos';
  *    <img src={logoUrls.horizontalPositive} />
  */
 

@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../node_modules/wrangler/config-schema.json",
+  "name": "tupynambalucas-hub-studio-manager",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/health"]
+  },
+  "routes": [
+    {
+      "pattern": "studio.tupynambalucas.dev",
+      "custom_domain": true
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "STUDIO_ASSETS",
+      "bucket_name": "tupynambalucas-assets"
+    },
+    {
+      "binding": "STUDIO_CREATIVE",
+      "bucket_name": "tupynambalucas-creative"
+    }
+  ],
+  "vars": {
+    "CDN_BASE_URL": "https://cdn.tupynambalucas.dev",
+    "ACCESS_TEAM_DOMAIN": "https://tupynambalucasdev.cloudflareaccess.com",
+    "ACCESS_POLICY_AUD": "d3223f807a3a6eeeba552b947b3c7e6d13006579a940f891e1c453e01143ed0e"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
