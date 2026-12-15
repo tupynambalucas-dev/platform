@@ -1,0 +1,39 @@
+{
+  "name": "@tupynambalucas-dev/studio-manager",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zero Trust Cloudflare Worker and React UI for managing Studio R2 public CDN and private creative assets.",
+  "author": "Tupynambá Lucas Varela Rodrigues <tupynambalucas.dev>",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:worker": "wrangler dev",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "tsx --test src/manager.test.ts",
+    "deploy": "wrangler deploy",
+    "deploy:dry-run": "wrangler deploy --dry-run"
+  },
+  "dependencies": {
+    "@tupynambalucas-dev/shared-core": "workspace:*",
+    "lucide-react": "catalog:web-stack",
+    "react": "catalog:web-stack",
+    "react-dom": "catalog:web-stack",
+    "zod": "catalog:shared-stack"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "catalog:web-stack",
+    "@tupynambalucas-dev/shared-config": "workspace:*",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:web-stack",
+    "@types/react-dom": "catalog:web-stack",
+    "@vitejs/plugin-react": "catalog:web-stack",
+    "tailwindcss": "catalog:shared-stack",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:web-stack",
+    "wrangler": "catalog:"
+  }
+}

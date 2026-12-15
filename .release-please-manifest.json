@@ -13,6 +13,7 @@
   "hub/cortex/memory/services/web": "1.1.0",
   "hub/studio/assets": "1.1.0",
   "hub/studio/bucket": "1.1.0",
+  "hub/studio/manager": "0.1.0",
   "k8s": "1.1.0",
   "renderer": "1.1.0",
   "shared/config": "1.1.0",

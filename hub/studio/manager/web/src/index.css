@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+
+:root {
+  --brand-purple: #4c4d9a;
+  --brand-blue: #2e55a3;
+  --brand-violet: #aa77a7;
+  --surface-light: #f6f6f7;
+  --surface-dark: #1c1c21;
+}

@@ -79,6 +79,10 @@
       "release-type": "node",
       "package-name": "@tupynambalucas-dev/studio-bucket"
     },
+    "hub/studio/manager": {
+      "release-type": "node",
+      "package-name": "@tupynambalucas-dev/studio-manager"
+    },
     "k8s": {
       "release-type": "node",
       "package-name": "@tupynambalucas-dev/k8s"
