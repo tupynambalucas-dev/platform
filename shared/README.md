@@ -4,8 +4,9 @@ This bounded context provides foundational utilities, configuration definitions,
 
 ## Workspaces
 
-- **[config](./config/README.md)**: Centralized project metadata (project.config.json), Prettier definitions, and base TypeScript configurations.
-- **[git](./git/README.md)**: Shared Git lifecycle hooks (Husky) and commit validation scripts.
+- **[config](./config/README.md)**: Centralized project metadata (`project.config.ts`), Prettier definitions, and base TypeScript configurations.
+- **[core](./core/README.md)**: Domain-agnostic Generic Kernel (`@tupynambalucas-dev/shared-core`) for Web Crypto HMAC, secret redaction, Zero-Emoji sanitization, and strict Zod v4 envelopes.
+- **[git](./git/README.md)**: Shared Git lifecycle hooks and Renovate configuration.
 
 ## Usage
 

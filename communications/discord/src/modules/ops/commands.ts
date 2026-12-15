@@ -56,4 +56,11 @@ export const ORG_OPS_SLASH_COMMANDS: readonly SlashCommandDefinition[] = [
     type: 1,
     dm_permission: false,
   },
+  {
+    name: 'profile-quiz',
+    description:
+      'Take a quick 4-question interactive quiz to discover your ideal community profile roles.',
+    type: 1,
+    dm_permission: false,
+  },
 ] as const;

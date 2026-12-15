@@ -27,6 +27,22 @@
       "package-name": "@tupynambalucas-dev/platform",
       "changelog-path": "CHANGELOG.md"
     },
+    "communications/core": {
+      "release-type": "node",
+      "package-name": "@tupynambalucas-dev/communications-core"
+    },
+    "communications/discord": {
+      "release-type": "node",
+      "package-name": "@tupynambalucas-dev/communications-discord"
+    },
+    "communications/meta": {
+      "release-type": "node",
+      "package-name": "@tupynambalucas-dev/communications-meta"
+    },
+    "communications/notifications": {
+      "release-type": "node",
+      "package-name": "@tupynambalucas-dev/communications-notifications"
+    },
     "corporate/packages/core": {
       "release-type": "node",
       "package-name": "@tupynambalucas-dev/corporate-core"
@@ -74,6 +90,10 @@
     "shared/config": {
       "release-type": "node",
       "package-name": "@tupynambalucas-dev/shared-config"
+    },
+    "shared/core": {
+      "release-type": "node",
+      "package-name": "@tupynambalucas-dev/shared-core"
     },
     "shared/git": {
       "release-type": "node",

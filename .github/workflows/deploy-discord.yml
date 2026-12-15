@@ -5,6 +5,7 @@ on:
     branches:
       - main
     paths:
+      - 'shared/core/**'
       - 'communications/core/**'
       - 'communications/discord/**'
       - 'pnpm-workspace.yaml'
@@ -14,6 +15,7 @@ on:
     branches:
       - main
     paths:
+      - 'shared/core/**'
       - 'communications/core/**'
       - 'communications/discord/**'
       - 'pnpm-workspace.yaml'
@@ -46,7 +48,9 @@ jobs:
           filter: '@tupynambalucas-dev/communications-discord...'
 
       - name: Build Shared Core
-        run: pnpm --filter @tupynambalucas-dev/communications-core build
+        run: |
+          pnpm --filter @tupynambalucas-dev/shared-core build
+          pnpm --filter @tupynambalucas-dev/communications-core build
 
       - name: Typecheck Discord Runtime
         run: |

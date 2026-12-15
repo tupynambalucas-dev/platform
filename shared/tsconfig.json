@@ -1,4 +1,4 @@
 {
   "files": [],
-  "references": [{ "path": "./config" }]
+  "references": [{ "path": "./config" }, { "path": "./core" }]
 }

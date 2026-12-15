@@ -314,4 +314,70 @@ describe('@tupynambalucas-dev/communications-discord', () => {
     assert.equal(json.bindings.orgOpsPublicKey, true);
     assert.equal(json.bindings.orgCommunityBotToken, false);
   });
+
+  it('allows public @everyone users to complete the stateless /profile-quiz flow', async () => {
+    const fixture = await generateEd25519Fixture();
+    const env: DiscordEnv = {
+      DISCORD_GUILD_ID: '1577455306068197498',
+      ORG_OPS_DISCORD_PUBLIC_KEY: fixture.publicKeyHex,
+    };
+
+    const startBody = JSON.stringify({
+      id: 'quiz-start',
+      type: 2,
+      guild_id: '1577455306068197498',
+      member: { roles: [] },
+      data: { name: 'profile-quiz' },
+    });
+    const ts = '1797270100';
+    const startSig = await fixture.sign(ts, startBody);
+    const startRes = await handleRequest(
+      new Request('https://discord.tupynambalucas.dev/api/interactions/org-ops', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Signature-Ed25519': startSig,
+          'X-Signature-Timestamp': ts,
+        },
+        body: startBody,
+      }),
+      env,
+    );
+    assert.equal(startRes.status, 200);
+    const startJson = z
+      .object({ type: z.number(), data: z.object({ flags: z.number() }) })
+      .parse(await startRes.json());
+    assert.equal(startJson.type, 4);
+    assert.equal(startJson.data.flags, 64);
+
+    const finishBody = JSON.stringify({
+      id: 'quiz-finish',
+      type: 3,
+      guild_id: '1577455306068197498',
+      member: { roles: [] },
+      data: { custom_id: 'pq:4:aadb', component_type: 2 },
+    });
+    const finishSig = await fixture.sign(ts, finishBody);
+    const finishRes = await handleRequest(
+      new Request('https://discord.tupynambalucas.dev/api/interactions/org-ops', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Signature-Ed25519': finishSig,
+          'X-Signature-Timestamp': ts,
+        },
+        body: finishBody,
+      }),
+      env,
+    );
+    assert.equal(finishRes.status, 200);
+    const finishJson = z
+      .object({
+        type: z.number(),
+        data: z.object({ embeds: z.array(z.object({ description: z.string() })) }),
+      })
+      .parse(await finishRes.json());
+    assert.equal(finishJson.type, 7);
+    assert.ok(finishJson.data.embeds[0]?.description.includes('UI/UX Designer'));
+  });
 });

@@ -2,10 +2,12 @@ import { ALERT_SEVERITY_COLORS } from '@tupynambalucas-dev/communications-core';
 import { z } from 'zod';
 import { verifyDiscordEd25519Signature } from '../../acl/discord/ed25519.js';
 import type { DiscordEnv, DiscordInteractionPayload, DiscordRuntimeOptions } from '../../types.js';
+import { handleProfileQuizCommand, handleProfileQuizComponent } from '../community/profile-quiz.js';
 import { authorizeOpsInteraction } from './rbac.js';
 
 const INTERACTION_TYPE_PING = 1;
 const INTERACTION_TYPE_APPLICATION_COMMAND = 2;
+const INTERACTION_TYPE_MESSAGE_COMPONENT = 3;
 
 const RESPONSE_TYPE_PONG = 1;
 const RESPONSE_TYPE_CHANNEL_MESSAGE = 4;
@@ -242,7 +244,20 @@ export async function handleOrgOpsInteraction(
     return Response.json({ type: RESPONSE_TYPE_PONG });
   }
 
+  if (interaction.type === INTERACTION_TYPE_MESSAGE_COMPONENT) {
+    const customId = interaction.data?.custom_id ?? '';
+    if (customId.startsWith('pq:')) {
+      return handleProfileQuizComponent(customId);
+    }
+    return Response.json({ error: 'Unknown component interaction.' }, { status: 400 });
+  }
+
   if (interaction.type === INTERACTION_TYPE_APPLICATION_COMMAND) {
+    const commandName = interaction.data?.name;
+    if (commandName === 'profile-quiz') {
+      return handleProfileQuizCommand();
+    }
+
     const auth = authorizeOpsInteraction(interaction, env);
     if (!auth.allowed) {
       return ephemeralEmbedResponse(
@@ -252,7 +267,6 @@ export async function handleOrgOpsInteraction(
       );
     }
 
-    const commandName = interaction.data?.name;
     switch (commandName) {
       case 'status':
         return handleStatusCommand(env, options);
