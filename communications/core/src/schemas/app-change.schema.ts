@@ -1,9 +1,9 @@
+import { AppProviderSchema, type AppProvider } from '@tupynambalucas-dev/shared-core/schemas';
 import { z } from 'zod';
 import { IDENTITY_PORTAL_BASE_URL } from '../constants.js';
 import { AlertSeveritySchema } from './alert.schema.js';
 
-export const AppProviderSchema = z.enum(['github', 'gcloud', 'discord']);
-export type AppProvider = z.infer<typeof AppProviderSchema>;
+export { AppProviderSchema, type AppProvider };
 
 export const AppChangeTriggerSchema = z.enum(['scheduled-drift', 'manifest-push', 'manual-audit']);
 export type AppChangeTrigger = z.infer<typeof AppChangeTriggerSchema>;

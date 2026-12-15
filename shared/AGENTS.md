@@ -14,6 +14,7 @@ This file defines the domain rules, architecture, and workspace navigation for t
 ## 1. Bounded Context Navigation
 
 - **[config/](./config/AGENTS.md)**: Global formatting, TypeScript configuration, and project constants.
+- **[core/](./core/AGENTS.md)**: Generic Kernel (`@tupynambalucas-dev/shared-core`) providing Web Crypto HMAC-SHA256 verification, secret redaction, Zero-Emoji sanitization, and strict Zod v4 health/error/provider schemas.
 - **[git/](./git/AGENTS.md)**: Git lifecycle hooks and commit scripts.
 
 ---

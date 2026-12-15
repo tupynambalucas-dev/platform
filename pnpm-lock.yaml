@@ -339,7 +339,7 @@ catalogs:
   plugins-stack:
     '@tupynambalucas-dev/agent-mesh':
       specifier: github:tupynambalucas-dev/agent-mesh
-      version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/1a0183402987c8f3c9ae1cdfb4db5c00024034fb
+      version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/2f6e7b78bd416e5388b2b1ae3320847c1010bc5c
   shared-stack:
     axios:
       specifier: ^1.20.0
@@ -470,7 +470,7 @@ importers:
         version: 10.0.1(eslint@10.11.0(jiti@2.7.0)(supports-color@10.2.2))
       '@tupynambalucas-dev/agent-mesh':
         specifier: catalog:plugins-stack
-        version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/1a0183402987c8f3c9ae1cdfb4db5c00024034fb
+        version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/2f6e7b78bd416e5388b2b1ae3320847c1010bc5c
       '@tupynambalucas-dev/shared-config':
         specifier: workspace:*
         version: link:shared/config
@@ -534,6 +534,9 @@ importers:
 
   communications/core:
     dependencies:
+      '@tupynambalucas-dev/shared-core':
+        specifier: workspace:*
+        version: link:../../shared/core
       zod:
         specifier: catalog:shared-stack
         version: 4.6.7
@@ -562,6 +565,43 @@ importers:
       '@tupynambalucas-dev/communications-core':
         specifier: workspace:*
         version: link:../core
+      zod:
+        specifier: catalog:shared-stack
+        version: 4.6.7
+    devDependencies:
+      '@tupynambalucas-dev/shared-config':
+        specifier: workspace:*
+        version: link:../../shared/config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.4
+      eslint:
+        specifier: catalog:tooling-stack
+        version: 10.11.0(jiti@2.7.0)(supports-color@10.2.2)
+      prettier:
+        specifier: catalog:tooling-stack
+        version: 3.9.9
+      rimraf:
+        specifier: 'catalog:'
+        version: 6.1.3
+      tsx:
+        specifier: 'catalog:'
+        version: 4.23.15
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      wrangler:
+        specifier: 'catalog:'
+        version: 4.149.0(@types/node@26.6.4)
+
+  communications/meta:
+    dependencies:
+      '@tupynambalucas-dev/communications-core':
+        specifier: workspace:*
+        version: link:../core
+      '@tupynambalucas-dev/shared-core':
+        specifier: workspace:*
+        version: link:../../shared/core
       zod:
         specifier: catalog:shared-stack
         version: 4.6.7
@@ -1056,6 +1096,34 @@ importers:
       prettier:
         specifier: catalog:tooling-stack
         version: 3.9.9
+
+  shared/core:
+    dependencies:
+      zod:
+        specifier: catalog:shared-stack
+        version: 4.6.7
+    devDependencies:
+      '@tupynambalucas-dev/shared-config':
+        specifier: workspace:*
+        version: link:../config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.4
+      eslint:
+        specifier: catalog:tooling-stack
+        version: 10.11.0(jiti@2.7.0)(supports-color@10.2.2)
+      prettier:
+        specifier: catalog:tooling-stack
+        version: 3.9.9
+      rimraf:
+        specifier: 'catalog:'
+        version: 6.1.3
+      tsx:
+        specifier: 'catalog:'
+        version: 4.23.15
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
 
   shared/git: {}
 
@@ -3512,12 +3580,12 @@ packages:
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
 
-  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/1a0183402987c8f3c9ae1cdfb4db5c00024034fb':
+  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/2f6e7b78bd416e5388b2b1ae3320847c1010bc5c':
     resolution:
       {
         gitHosted: true,
-        integrity: sha512-4KigHnoj15IYVf+YVgpoS00Qjn9yKbtdWvQPMIzGWaZDMRTdEMH/dViptQCpeRWhVVU0HUJcEODVVYX7ZyRAHg==,
-        tarball: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/1a0183402987c8f3c9ae1cdfb4db5c00024034fb,
+        integrity: sha512-zsF4tp2tDrsx+cGUOcSMZNd9ls4st+lHW0nb0RrR1C+KfDa9TZSptszr+fKrJKWeZ43ftJ06nBqWlQbWl9Uuhg==,
+        tarball: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/2f6e7b78bd416e5388b2b1ae3320847c1010bc5c,
       }
     version: 1.4.0
 
@@ -10406,7 +10474,7 @@ snapshots:
       tailwindcss: 4.3.3
       vite: 8.3.4(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1)
 
-  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/1a0183402987c8f3c9ae1cdfb4db5c00024034fb':
+  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/2f6e7b78bd416e5388b2b1ae3320847c1010bc5c':
     {}
 
   '@turbo/darwin-64@2.11.5':

@@ -5,6 +5,7 @@ on:
     branches:
       - main
     paths:
+      - 'shared/core/**'
       - 'communications/**'
       - 'pnpm-workspace.yaml'
       - 'pnpm-lock.yaml'
@@ -13,6 +14,7 @@ on:
     branches:
       - main
     paths:
+      - 'shared/core/**'
       - 'communications/**'
       - 'pnpm-workspace.yaml'
       - 'pnpm-lock.yaml'
@@ -44,7 +46,9 @@ jobs:
           filter: '@tupynambalucas-dev/communications-notifications...'
 
       - name: Build Shared Core
-        run: pnpm --filter @tupynambalucas-dev/communications-core build
+        run: |
+          pnpm --filter @tupynambalucas-dev/shared-core build
+          pnpm --filter @tupynambalucas-dev/communications-core build
 
       - name: Typecheck Communications Packages
         run: |

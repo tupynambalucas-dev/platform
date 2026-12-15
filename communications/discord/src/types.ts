@@ -83,6 +83,9 @@ export interface DiscordInteractionPayload {
   data?: {
     id?: string;
     name?: string;
+    custom_id?: string;
+    component_type?: number;
+    values?: string[];
     options?: DiscordInteractionOption[];
   };
 }

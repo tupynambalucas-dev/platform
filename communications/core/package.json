@@ -19,6 +19,26 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
+    },
+    "./mailing": {
+      "types": "./dist/mailing/index.d.ts",
+      "import": "./dist/mailing/index.js",
+      "default": "./dist/mailing/index.js"
+    },
+    "./notifications": {
+      "types": "./dist/notifications/index.d.ts",
+      "import": "./dist/notifications/index.js",
+      "default": "./dist/notifications/index.js"
+    },
+    "./discord": {
+      "types": "./dist/discord/index.d.ts",
+      "import": "./dist/discord/index.js",
+      "default": "./dist/discord/index.js"
+    },
+    "./meta": {
+      "types": "./dist/meta/index.d.ts",
+      "import": "./dist/meta/index.js",
+      "default": "./dist/meta/index.js"
     }
   },
   "files": [
@@ -32,6 +52,7 @@
     "lint": "eslint ."
   },
   "dependencies": {
+    "@tupynambalucas-dev/shared-core": "workspace:*",
     "zod": "catalog:shared-stack"
   },
   "devDependencies": {

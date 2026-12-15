@@ -1,5 +1,9 @@
 {
   ".": "1.1.0",
+  "communications/core": "1.0.0",
+  "communications/discord": "1.0.0",
+  "communications/meta": "1.0.0",
+  "communications/notifications": "1.0.0",
   "corporate/packages/core": "1.1.0",
   "corporate/services/api": "1.1.0",
   "corporate/services/web": "1.1.0",
@@ -12,6 +16,7 @@
   "k8s": "1.1.0",
   "renderer": "1.1.0",
   "shared/config": "1.1.0",
+  "shared/core": "1.0.0",
   "shared/git": "1.1.0",
   "tools/github": "1.1.0",
   "tools/provisioner": "1.1.0"
