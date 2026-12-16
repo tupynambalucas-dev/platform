@@ -193,7 +193,7 @@ export function App(): React.ReactElement {
             }`}
           >
             <Globe className="w-4 h-4" />
-            Public CDN (tupynambalucas-assets)
+            Public CDN (tupynambalucas-studio-assets)
           </button>
           <button
             type="button"
@@ -205,7 +205,7 @@ export function App(): React.ReactElement {
             }`}
           >
             <FolderLock className="w-4 h-4" />
-            Private Creative (tupynambalucas-creative)
+            Private Creative (tupynambalucas-studio-creative)
           </button>
         </div>
 

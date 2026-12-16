@@ -21,11 +21,11 @@
   "r2_buckets": [
     {
       "binding": "STUDIO_ASSETS",
-      "bucket_name": "tupynambalucas-assets"
+      "bucket_name": "tupynambalucas-studio-assets"
     },
     {
       "binding": "STUDIO_CREATIVE",
-      "bucket_name": "tupynambalucas-creative"
+      "bucket_name": "tupynambalucas-studio-creative"
     }
   ],
   "vars": {

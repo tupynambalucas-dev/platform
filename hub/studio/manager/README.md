@@ -3,8 +3,8 @@
 Cloudflare Worker + React 19 Zero Trust management portal (`https://studio.tupynambalucas.dev`)
 for uploading, downloading, categorizing, renaming, and deduplicating assets across:
 
-- **`tupynambalucas-assets`** (Public Edge CDN at `https://cdn.tupynambalucas.dev`)
-- **`tupynambalucas-creative`** (Private creative source files `.psd`, `.ai`, `.blend` — zero public access)
+- **`tupynambalucas-studio-assets`** (Public Edge CDN at `https://cdn.tupynambalucas.dev`)
+- **`tupynambalucas-studio-creative`** (Private creative source files `.psd`, `.ai`, `.blend` — zero public access)
 
 ## Security Model
 
