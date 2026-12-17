@@ -1,6 +1,9 @@
-# Workstation Provisioner CLI
+# Workstation Provisioner CLI (DEPRECATED)
 
-This workspace encapsulates the workstation bootstrapping, local virtualization configurations, and developer environment setup utilities for the tupynambalucas.dev monorepo.
+> [!WARNING]
+> **Deprecated in favor of `tupynambalucas-dev/foundation`**: Sovereign workstation bootstrapping, WSL2 custom distributions, host virtualization governance, and cryptographic onboarding are now owned exclusively by `tupynambalucas-dev/foundation` via `gh tl onboard`, `gh tl host prepare`, and `gh tl distro install`. Do not add new workstation provisioning logic here.
+
+This workspace encapsulates the legacy workstation bootstrapping, local virtualization configurations, and developer environment setup utilities for the tupynambalucas.dev monorepo.
 
 ---
 
