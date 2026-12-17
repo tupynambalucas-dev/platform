@@ -20,7 +20,7 @@ pnpm --filter "./tools/*" typecheck
 ## 1. Directory Layout
 
 - **[github/](./github/)**: Git and GitHub CLI containerized workspaces and repository automation. Setup Reference: [github/README.md](./github/README.md).
-- **[provisioner/](./provisioner/)**: Workstation bootstrapping, WSL2 configuration and local dev environment setup. Setup Reference: [provisioner/README.md](./provisioner/README.md).
+- **[provisioner/](./provisioner/) (DEPRECATED)**: Legacy workstation bootstrapping scripts superseded by `tupynambalucas-dev/foundation` (`gh tl host prepare`, `gh tl distro install`, `gh tl onboard`). Setup Reference: [provisioner/README.md](./provisioner/README.md).
 
 ---
 
