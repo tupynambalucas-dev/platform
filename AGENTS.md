@@ -1,60 +1,41 @@
-# tupynambalucas.dev Agents Context
+# Platform Bounded-Context Monorepo Agent Context Router (`tupynambalucas-dev/platform`)
 
-This document serves as the root context router for AI agents operating in the
-`tupynambalucas-dev/platform` monorepo.
+Layer-1 root context router for `tupynambalucas-dev/platform`, hosting edge communications (`communications/`), internal hub services (`hub/`), corporate web/API (`corporate/`), Kubernetes overlays (`k8s/`), dynamic asset renderer (`renderer/`), publishable shared packages (`shared/`), and operational tooling (`tools/`).
 
-## Navigation
+## Verification Commands (Commands-First)
 
-- [README.md](./README.md): Official developer entry point and technical architecture.
-- [.agents](./.agents/AGENTS.md): Authoritative domain for agentic AI configurations, skills, and plugins.
-- [communications](./communications/AGENTS.md): Edge communications subsystem housing shared contracts (`core`) and stateless email/Discord dispatch (`notifications`).
-- [hub](./hub/AGENTS.md): Internal team context grouping `observability`, `network`, `tools`, `studio`, and `cortex`.
-- [corporate](./corporate/AGENTS.md): Public-facing products context housing company website and API.
-- [k8s](./k8s/AGENTS.md): Core infrastructure manifests organized by environment overlays (`dev`, `staging`, `prod`).
-- [renderer](./renderer/AGENTS.md): Dynamic asset generator and document compilation engine.
-- [shared](./shared/AGENTS.md): Cross-workspace utilities, global configurations, and Git hooks.
-- [tools](./tools/AGENTS.md): GitHub CLI automation, provisioning scripts, and containerized Git environments.
-- [agent-mesh](../agent-mesh/AGENTS.md): Shared AI agent governance and MCP connectors (via `org`).
+```bash
+pnpm build
+pnpm typecheck
+pnpm test
+pnpm lint
+```
 
-## Architecture
+## Bounded Context Navigation (Layer 2)
 
-The monorepo uses Skaffold v4beta11 for local development (`dev` environment) across two isolated k3d clusters, configured in the `k8s/` directory:
+| Layer | Bounded Context                        | Context Router                                           | Documentation                                            | Responsibility                                                                     |
+| :---: | :------------------------------------- | :------------------------------------------------------- | :------------------------------------------------------- | :--------------------------------------------------------------------------------- |
+| **1** | **Monorepo Root (`.`)**                | [`AGENTS.md`](./AGENTS.md)                               | [`README.md`](./README.md)                               | Workspace orchestration (`pnpm`, `turbo.json`, catalogs) and cross-domain routing. |
+| **2** | **Communications (`communications/`)** | [`communications/AGENTS.md`](./communications/AGENTS.md) | [`communications/README.md`](./communications/README.md) | Edge Workers (`notifications`, `discord`, `meta`) and shared `core` contracts.     |
+| **2** | **Internal Hub (`hub/`)**              | [`hub/AGENTS.md`](./hub/AGENTS.md)                       | [`hub/README.md`](./hub/README.md)                       | Internal team contexts (`cortex` AI/MCP/memory and `studio` assets/CDN/manager).   |
+| **2** | **Corporate (`corporate/`)**           | [`corporate/AGENTS.md`](./corporate/AGENTS.md)           | [`corporate/README.md`](./corporate/README.md)           | Public-facing company website, REST API, and domain contracts.                     |
+| **2** | **Kubernetes (`k8s/`)**                | [`k8s/AGENTS.md`](./k8s/AGENTS.md)                       | [`k8s/README.md`](./k8s/README.md)                       | Skaffold (`dev`) and ArgoCD GitOps overlays (`staging`, `prod`).                   |
+| **2** | **Renderer (`renderer/`)**             | [`renderer/AGENTS.md`](./renderer/AGENTS.md)             | [`renderer/README.md`](./renderer/README.md)             | Dynamic SVG card and document compilation engine.                                  |
+| **2** | **Shared Kernel (`shared/`)**          | [`shared/AGENTS.md`](./shared/AGENTS.md)                 | [`shared/README.md`](./shared/README.md)                 | Published Language (`@tupynambalucas-dev/shared-core`, `shared-config`, `git`).    |
+| **2** | **Tools (`tools/`)**                   | [`tools/AGENTS.md`](./tools/AGENTS.md)                   | [`tools/README.md`](./tools/README.md)                   | GitHub CLI automation and provisioning utilities.                                  |
 
-- `root` ([k8s/skaffold.yaml](./k8s/skaffold.yaml)): Main orchestrator that requires the two modules below.
-- `hub` ([k8s/skaffold.hub.yaml](./k8s/skaffold.hub.yaml)): Deploys internal tools to the `k3d-hub` cluster.
-- `corporate` ([k8s/skaffold.corporate.yaml](./k8s/skaffold.corporate.yaml)): Deploys public products to the `k3d-corporate` cluster.
+## Architectural Guardrails
 
-Cloud environments (`staging` and `prod`) are delivered via ArgoCD GitOps, circumventing Skaffold entirely.
+- **Published Language (`shared/`)**: `@tupynambalucas-dev/shared-core` and `@tupynambalucas-dev/shared-config` are published to GitHub Packages; keep exports strictly framework-agnostic and backward-compatible.
+- **Zero-Leak Secret Hygiene**: Resolve secrets via Infisical Cloud (`infisical run -- ...`) or Cloudflare Worker Secrets; never commit `.env*` or `.dev.vars`.
+- **Dual Cluster Isolation**: `k8s/skaffold.hub.yaml` targets `k3d-hub`; `k8s/skaffold.corporate.yaml` targets `k3d-corporate`; cloud environments deploy via ArgoCD.
 
-## Scoped Guardrails
+## Architectural Plans & Dual-Storage Matrix
 
-- MUST maintain a strict senior, objective, and technical tone in all communications, logs, and documentation.
-- MUST avoid preambles, introductory chatter, conversational filler, or conclusion summaries.
-- MUST conduct all conversational chat responses in Brazilian Portuguese (pt-BR).
-- MUST write all code, configuration, technical documentation, commit messages, and Markdown files in English (en-US).
-- MUST NOT use emojis in any conversational response, chat message, technical document, README, or skill file.
-- MUST NOT use placeholders (e.g., TODO, TBD).
-- MUST sign all Git commits with SSH: `git commit -S -m "..."`.
-- MUST use relative paths for all Markdown links. Absolute filesystem paths are strictly forbidden.
-- MUST format all files according to Prettier standards (2-space indent, max 100-character line width).
-- MUST hardcode the project name and domain in all `AGENTS.md` and `README.md` files (e.g., `tupynambalucas.dev`).
-- **Secret Hygiene**: Secrets are resolved via Infisical (`infisical run --projectId ... --env dev`) or local `.env` fallback. Plaintext tokens must never be logged or committed.
-- **Routing**: When working within a specific bounded context, agents MUST read the local `AGENTS.md` file within that directory before proceeding.
-
-## Architectural Plans & Artifact Dual-Storage Standard
-
-Architectural blueprints, technical analyses, and master plans follow strict enterprise storage standards:
-
-- **Storage Location**: Blueprints, analyses, and reports reside in `<target-repo>/.agents/plans/<artifact-slug>/` (or `<target-repo>/.agents/plans/<artifact-slug>.md`) within the respective repository for which the artifact is created. Creating a `plans/` directory at the root of any repository is strictly prohibited.
-- **Topologies**: Topology 1 (Single-File Artifact) for atomic refactors, analyses, and reports; Topology 2 (Multi-Artifact Suite) for multi-domain frameworks with master `README.md` and numbered domain documents.
-- **Dual-Storage Invariant**: Whenever an agent creates an architectural plan, analysis, or report artifact in the Antigravity conversation directory (`<appDataDir>/brain/<conversation-id>/`), an identical synchronized copy MUST ALWAYS be mirrored in `<target-repo>/.agents/plans/<artifact-slug>/` (or `<target-repo>/.agents/plans/<artifact-slug>.md`).
-- **Ignore & Index Triad**: All repositories ignore `.agents/plans/` in `.gitignore`, while explicitly un-ignoring it in `.ignore` and `.rgignore` (`!.agents/plans/`, `!.agents/plans/**`) and setting `"search.useIgnoreFiles": false` in `.vscode/settings.json` so files can always be attached with `@`.
+- Plans reside under `.agents/plans/{pending,completed,superseded}/<slug>/` in `pt-BR`, mirrored identically in `<appDataDir>/brain/<conversation-id>/<slug>/`.
 
 ## Required Skills
 
-When performing documentation tasks in this monorepo, agents MUST activate the appropriate skill by name before beginning:
-
-- **`plan-architect`**: Active when designing, structuring, authoring, or auditing architectural plans, technical analyses, and governance reports following the dual-storage standard.
-- **`router-architect`**: Active when creating, updating, or reviewing any `AGENTS.md` file anywhere in the monorepo.
-- **`readme-architect`**: Active when creating, updating, or reviewing any `README.md`, `.md` skill file, or general Markdown document.
-- **`secrets-expert`**: Active when configuring or verifying Infisical secrets or Kubernetes secret manifests.
+- **Atelier**: `plan-architect`, `router-architect`.
+- **Cloudflare & Secrets**: `wrangler`, `workers-best-practices`, `cloudflare-one`, `infisical-vault-operator`.
+- **GitHub & Repo**: `readme-architect`, `readme-auditor`, `pnpm-workspace-architect`, `release-please-operator`.

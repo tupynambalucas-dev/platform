@@ -9,6 +9,13 @@
 
 This file defines the domain rules, architecture, and workspace navigation for the Shared bounded context in the tupynambalucas.dev monorepo. This bounded context holds cross-workspace utilities, configurations, and Git hooks.
 
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter "./shared/*" build
+pnpm --filter "./shared/*" typecheck
+```
+
 ---
 
 ## 1. Bounded Context Navigation

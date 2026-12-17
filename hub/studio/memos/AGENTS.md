@@ -9,6 +9,13 @@
 # Local Context: Memos Notes Platform
 
 This workspace ([memos/](./)) contains the container build definition for the Memos self-hosted
+
+## Verification Commands (Commands-First)
+
+```bash
+docker compose config
+```
+
 note-taking service deployed in the `studio` namespace. Read [../AGENTS.md](../AGENTS.md) for the
 parent bounded context rules before operating here.
 
@@ -45,8 +52,8 @@ graph LR
 - The Dockerfile MUST declare both `dev` and `prod` multi-stage targets.
 - The `stable` tag MUST be used. Floating `latest` is forbidden.
 - The Skaffold artifact name is `studio-memos`. MUST NOT be renamed without updating
-  [infrastructure/skaffold.yaml](../../../../infrastructure/skaffold.yaml) and
-  [infrastructure/manifests/studio-memos.yaml](../../../../infrastructure/manifests/studio-memos.yaml).
+  `infrastructure/skaffold.yaml` and
+  `infrastructure/manifests/studio-memos.yaml`.
 
 ---
 

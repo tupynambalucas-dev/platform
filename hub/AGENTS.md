@@ -9,6 +9,13 @@
 
 The `hub/` workspace contains the internal team context for the `tupynambalucas.dev` monorepo. It centralizes all internal services, tools, and observability stacks into a single, cohesive environment.
 
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter "./hub/**" typecheck
+pnpm --filter "./hub/**" test
+```
+
 ## 1. Sub-Domains
 
 This context is divided into several sub-domains:

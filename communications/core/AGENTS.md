@@ -9,6 +9,13 @@
 
 Pure TypeScript Shared Kernel (zero I/O, runtime-agnostic) providing Zod v4 Single Source of Truth (SSOT) schemas, corporate email constants, and deterministic Discord payload sanitizers for `tupynambalucas.dev`.
 
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @tupynambalucas-dev/communications-core build
+pnpm --filter @tupynambalucas-dev/communications-core typecheck
+```
+
 ## Invariants
 
 - **Zero I/O**: This package MUST NEVER call `fetch`, read `process.env`, or import Node-only or Cloudflare-only runtime APIs.

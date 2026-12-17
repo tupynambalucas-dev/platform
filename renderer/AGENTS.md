@@ -8,6 +8,14 @@
 # Bounded Context: renderer
 
 This workspace (`@/renderer`) manages the generic dynamic asset generator and
+
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter "./renderer" typecheck
+pnpm --filter "./renderer" build
+```
+
 document compilation engine, responsible for generating custom visual SVG cards and compiling
 markdown templates into production-grade documents across the monorepo.
 
@@ -42,7 +50,7 @@ markdown templates into production-grade documents across the monorepo.
     repository, and language validation schema.
   - [pipeline.schema.ts](./src/schemas/pipeline.schema.ts): Pipeline execution targets and Zod
     validation schemas.
-- **[src/pipelines/profile/](./src/pipelines/profile/)**: Domain templates (e.g., [profile.template.md](./src/pipelines/profile/profile.template.md)).
+- **`src/pipelines/profile/`**: Domain templates (e.g., `profile.template.md`).
   _Note: SVG stats card templates are loaded from `@repo/studio/assets` under `studio/design/assets/github/cards/`._
 - **[src/utils/](./src/utils/)**: Common helpers for compilation and formatting.
   - [glob.ts](./src/utils/glob.ts): Simple glob matcher helper for filtering items.
@@ -55,7 +63,7 @@ markdown templates into production-grade documents across the monorepo.
 
 ## Active Pipelines
 
-- **[profile.pipeline.ts](./src/pipelines/profile/profile.pipeline.ts)**:
+- **`profile.pipeline.ts`**:
   Compiles the root-level developer profile [README.md](../README.md) using the statistics cards
   generated from the GitHub API.
 
@@ -66,13 +74,13 @@ markdown templates into production-grade documents across the monorepo.
 When executing `pnpm generate` locally, the compiler creates a unified sandbox for previewing both
 themes with absolute fidelity:
 
-- **[generated/cards/](./generated/cards/)**: Unified directory containing the shared theme-agnostic
+- **`generated/cards/`**: Unified directory containing the shared theme-agnostic
   `github-header.svg`, as well as physical `-light.svg` and `-dark.svg` copies of all theme-dependent
   generated cards (including statistics overview and languages).
-- **[generated/docs/](./generated/docs/)**: Subdivided theme directories to view compiled markdown files:
-  - **[generated/docs/light/](./generated/docs/light/)**: Light-themed `.md` documents, referencing light-themed
+- **`generated/docs/`**: Subdivided theme directories to view compiled markdown files:
+  - **`generated/docs/light/`**: Light-themed `.md` documents, referencing light-themed
     cards and the shared header from `../../cards/`.
-  - **[generated/docs/dark/](./generated/docs/dark/)**: Dark-themed `.md` documents, referencing dark-themed
+  - **`generated/docs/dark/`**: Dark-themed `.md` documents, referencing dark-themed
     cards and the shared header from `../../cards/`.
 
 ---
@@ -86,28 +94,5 @@ themes with absolute fidelity:
 ## Workspace Guardrails
 
 1. **TypeScript Implementation**: The rendering and pipeline compilation engine MUST be implemented
-   in TypeScript/Node.js to maintain a cohesive, full-type codebase.
-2. **Modular Pipelines**: All document generation targets MUST be implemented as independent
-   modules inside the pipelines layer to satisfy the Open/Closed Principle. Adding a compilation
-   routine MUST NOT modify existing pipelines or core execution logic.
-3. **Template Consistent Naming**: All source files under the templates directory MUST use the
-   `*.template.*` suffix pattern to distinguish static templates from compiled output.
-4. **Design Token Consumption**: Text style and layout colors MUST be bound directly to the central
-   brand design system tokens from `@repo/studio/assets`.
-5. **Base64 Font Inlining**: To guarantee rendering consistency under GitHub's SVG image sandbox,
-   the variable Nunito brand font file MUST be encoded and inlined directly inside the generated
-   SVGs using base64 data URIs.
-6. **Robust API Connection**: The engine MUST connect directly to the GitHub GraphQL API, employing
-   up to 10 automated retries with exponential backoff on network failures. Local git-clone
-   fallbacks are prohibited.
 
----
-
-## Scoped Operations
-
-Run these scripts from the workspace directory or via pnpm filters:
-
-- `pnpm clean`: Removes all compiled files and cache files.
-- `pnpm generate`: Runs the document compilation pipeline locally, generating previews.
-- `pnpm typecheck`: Executes TypeScript compiler verification with zero emit.
-- `pnpm lint`: Runs ESLint analysis on the workspace codebase.
+See [`README.md`](./README.md) for extended architecture details and runbooks.

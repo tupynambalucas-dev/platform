@@ -9,6 +9,13 @@
 
 Cloudflare Workers + SQLite Durable Object runtime (`tupynambalucas-communications-discord`, custom domain `discord.tupynambalucas.dev`) hosting the modular Discord applications declared in `foundation/identity/apps/discord/`:
 
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @tupynambalucas-dev/communications-discord test
+pnpm --filter @tupynambalucas-dev/communications-discord typecheck
+```
+
 - **Tier 3 (`tupynambalucas-org-ops`)**: Stateless Ed25519 HTTP Interactions at `POST /api/interactions/org-ops` serving RBAC-guarded internal Slash Commands (`/status`, `/drift`, `/pr`, `/deploy`).
 - **Tier 2 (`tupynambalucas-org-community`)**: SQLite-backed Durable Object (`CommunityGatewayDO`) maintaining member lifecycle state (`GUILD_MEMBER_ADD` welcomes in `#member-arrivals` and `GUILD_MEMBER_REMOVE` audit logs in `#member-audit`) with 5-minute Cron snapshot reconciliation.
 

@@ -9,6 +9,13 @@
 
 The `corporate/` workspace manages all public-facing products and services for the `tupynambalucas.dev` monorepo.
 
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter "./corporate/**" build
+pnpm --filter "./corporate/**" typecheck
+```
+
 ## 1. Sub-Domains
 
 This context is divided into several sub-domains:

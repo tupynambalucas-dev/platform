@@ -9,6 +9,13 @@
 
 Runtime-agnostic foundational primitives shared across `platform/` Bounded Contexts (`crypto`, `security`, and standard API/provider Zod v4 schemas).
 
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @tupynambalucas-dev/shared-core build
+pnpm --filter @tupynambalucas-dev/shared-core test
+```
+
 ## 1. Commands
 
 ```bash

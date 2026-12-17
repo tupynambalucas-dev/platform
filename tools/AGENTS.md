@@ -9,6 +9,12 @@
 
 This bounded context ([tools/](./)) orchestrates developer helper tools, git automation configurations, and GitHub CLI containerized workspaces.
 
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter "./tools/*" typecheck
+```
+
 ---
 
 ## 1. Directory Layout

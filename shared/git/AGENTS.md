@@ -10,11 +10,17 @@
 
 This workspace ([git/](./)) contains Husky hook definitions and TypeScript scripts for Git lifecycle events. Read [../AGENTS.md](../AGENTS.md) for the parent bounded context rules before operating here.
 
+## Verification Commands (Commands-First)
+
+```bash
+pnpm format:check
+```
+
 ---
 
 ## 1. Directory Layout
 
-- **[husky/](./husky/)**: Git lifecycle hook mappings (e.g., pre-commit, prepare-commit-msg).
+- **`husky/`**: Git lifecycle hook mappings (e.g., pre-commit, prepare-commit-msg).
 - **[scripts/](./scripts/)**: TypeScript files executed during Git hooks (e.g., pre-commit.ts, prepare-commit-msg.ts).
 
 ---
