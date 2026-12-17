@@ -339,7 +339,7 @@ catalogs:
   plugins-stack:
     '@tupynambalucas-dev/agent-mesh':
       specifier: github:tupynambalucas-dev/agent-mesh
-      version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/d846488964bcc1e515b4608623ccaf9f6696d02e
+      version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/d1a8b63eb671e14dbd5f092a3a6e9d132d3550f7
   shared-stack:
     axios:
       specifier: ^1.20.0
@@ -474,7 +474,7 @@ importers:
         version: 10.0.1(eslint@10.11.0(jiti@2.7.0)(supports-color@10.2.2))
       '@tupynambalucas-dev/agent-mesh':
         specifier: catalog:plugins-stack
-        version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/d846488964bcc1e515b4608623ccaf9f6696d02e
+        version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/d1a8b63eb671e14dbd5f092a3a6e9d132d3550f7
       '@tupynambalucas-dev/shared-config':
         specifier: workspace:*
         version: link:shared/config
@@ -2765,8 +2765,8 @@ packages:
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
 
-  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/d846488964bcc1e515b4608623ccaf9f6696d02e':
-    resolution: {gitHosted: true, integrity: sha512-0ZSDF0/nPvwYYy9o/eidV3a63iPMU+vkAHtJjKb6eQITuzZjN26O6HW3PHz8D3ahN5yvdczojvpmfuCX+kEVLQ==, tarball: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/d846488964bcc1e515b4608623ccaf9f6696d02e}
+  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/d1a8b63eb671e14dbd5f092a3a6e9d132d3550f7':
+    resolution: {gitHosted: true, integrity: sha512-J7aje9bLriPB0OsDTFeDhcghpZUlpbSXuLYix4/qYe0Z28UDe0uIrp+afa9UyXfsg8yR7wcVWaHFd4sekV2Htg==, tarball: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/d1a8b63eb671e14dbd5f092a3a6e9d132d3550f7}
     version: 1.4.0
 
   '@turbo/darwin-64@2.11.5':
@@ -3504,8 +3504,8 @@ packages:
     resolution: {integrity: sha512-pKRrRagItwk9rGIStcUyMxFX34x56zoX3KDf9HJ4ttwkXIK1qxK63EvXvEDmlxI9AdPJ+Y7TEKRftRlW5eSS7A==}
     engines: {node: '>=18'}
 
-  cross-spawn@7.0.6:
-    resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
+  cross-spawn@7.1.2:
+    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
     engines: {node: '>= 8'}
 
   csstype@3.2.3:
@@ -7456,7 +7456,7 @@ snapshots:
       tailwindcss: 4.3.3
       vite: 8.3.4(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1)
 
-  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/d846488964bcc1e515b4608623ccaf9f6696d02e': {}
+  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/d1a8b63eb671e14dbd5f092a3a6e9d132d3550f7': {}
 
   '@turbo/darwin-64@2.11.5':
     optional: true
@@ -8212,7 +8212,7 @@ snapshots:
     dependencies:
       luxon: 3.7.2
 
-  cross-spawn@7.0.6:
+  cross-spawn@7.1.2:
     dependencies:
       path-key: 3.1.1
       shebang-command: 2.0.0
@@ -8342,7 +8342,7 @@ snapshots:
 
   dotenv-cli@11.0.0:
     dependencies:
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       dotenv: 17.4.2
       dotenv-expand: 12.0.3
       minimist: 1.2.8
@@ -8673,7 +8673,7 @@ snapshots:
       '@humanwhocodes/retry': 0.4.3
       '@types/estree': 1.0.9
       ajv: 6.15.0
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       debug: 4.4.3(supports-color@10.2.2)
       escape-string-regexp: 4.0.0
       eslint-scope: 9.1.2
@@ -8924,7 +8924,7 @@ snapshots:
 
   foreground-child@3.3.1:
     dependencies:
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       signal-exit: 4.1.0
 
   form-data@4.0.6:
