@@ -10,14 +10,20 @@
 
 This workspace ([config/](./)) contains global configuration, TypeScript base configurations, and formatting rules. Read [../AGENTS.md](../AGENTS.md) for the parent bounded context rules before operating here.
 
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @tupynambalucas-dev/shared-config typecheck
+```
+
 ---
 
 ## 1. Directory Layout
 
-- **[project.config.json](./project.config.json)**: Single source of truth for project domains and repo paths.
-- **[prettierrc.json](./prettierrc.json)**: Global Prettier formatting rules.
+- **`project.config.json`**: Single source of truth for project domains and repo paths.
+- **`prettierrc.json`**: Global Prettier formatting rules.
 - **[.prettierignore](./.prettierignore)**: Global formatting exclusions.
-- **[tsconfig.base.json](./tsconfig.base.json)**: Base TypeScript compilation configuration.
+- **`tsconfig.base.json`**: Base TypeScript compilation configuration.
 
 ---
 

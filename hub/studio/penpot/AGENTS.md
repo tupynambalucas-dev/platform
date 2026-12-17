@@ -9,6 +9,13 @@
 # Local Context: Penpot Design Platform
 
 This workspace ([penpot/](./)) contains the container build definitions for all Penpot v2 services
+
+## Verification Commands (Commands-First)
+
+```bash
+docker compose config
+```
+
 deployed in the `studio` namespace. Read [../AGENTS.md](../AGENTS.md) for the parent bounded
 context rules before operating here.
 
@@ -64,8 +71,8 @@ graph LR
   forbidden to minimize image footprint.
 - Floating `latest` tags are forbidden for all Penpot application services.
 - Skaffold artifact names MUST NOT be renamed without simultaneously updating
-  [infrastructure/skaffold.yaml](../../../../infrastructure/skaffold.yaml) and
-  [infrastructure/manifests/studio-penpot.yaml](../../../../infrastructure/manifests/studio-penpot.yaml).
+  `infrastructure/skaffold.yaml` and
+  `infrastructure/manifests/studio-penpot.yaml`.
 
 ---
 

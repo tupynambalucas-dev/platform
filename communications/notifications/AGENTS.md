@@ -9,6 +9,13 @@
 
 Stateless Cloudflare Edge Worker (`tupynambalucas-communications-notifications`, custom domain `notify.tupynambalucas.dev`) dispatching contact forms, platform alerts, and zero-leakage app drift pointers for `tupynambalucas.dev`.
 
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @tupynambalucas-dev/communications-notifications test
+pnpm --filter @tupynambalucas-dev/communications-notifications typecheck
+```
+
 ## Architecture & Channels
 
 - **Primary Email Adapter (`src/channels/cloudflare-email.adapter.ts`)**: Uses the native Cloudflare Email Service `send_email` binding (`env.EMAIL.send()`), costing `$0/month` for verified account destinations without external API keys.

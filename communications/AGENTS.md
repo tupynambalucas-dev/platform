@@ -9,6 +9,13 @@
 
 The `communications/` Layer-2 subsystem groups independent Layer-3 edge communication Bounded Contexts for `tupynambalucas.dev`, avoiding root monorepo sprawl while keeping every deployable Worker strictly decoupled.
 
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter "./communications/*" test
+pnpm --filter "./communications/*" typecheck
+```
+
 ## Navigation
 
 - [README.md](./README.md): Subsystem architecture, corporate email routing matrix, and channel boundaries.

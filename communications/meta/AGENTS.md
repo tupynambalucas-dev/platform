@@ -9,6 +9,13 @@
 
 Cloudflare Edge Worker (`tupynambalucas-communications-meta` at `meta.tupynambalucas.dev`) unifying Meta Graph API v21+ outbound WhatsApp HSM templates, Instagram editorial publishing, and `X-Hub-Signature-256` webhook intake.
 
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @tupynambalucas-dev/communications-meta test
+pnpm --filter @tupynambalucas-dev/communications-meta typecheck
+```
+
 ## 1. Commands
 
 ```bash

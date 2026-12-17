@@ -9,6 +9,13 @@
 # Local Context: Cortex Memory Subsystem
 
 This bounded context ([memory/](./)) orchestrates the self-hosted MongoDB Vector RAG memory
+
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter "./hub/cortex/memory/**" typecheck
+```
+
 subsystem, providing episodic chat history, documentation knowledge RAG, and relational
 associative memory planes for AI agents.
 
