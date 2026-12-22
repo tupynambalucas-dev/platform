@@ -1,6 +1,6 @@
 {
   "name": "@tupynambalucas-dev/communications-meta",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Cloudflare Edge Worker hosting unified Meta Graph API v21+ outbound WhatsApp HSM campaigns, Instagram editorial publishing, and X-Hub-Signature-256 webhooks for tupynambalucas.dev.",
   "author": "Tupynamba Lucas Varela Rodrigues <tupynambalucas.dev>",

@@ -1,6 +1,6 @@
 {
   "name": "@tupynambalucas-dev/communications-discord",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Cloudflare Edge Worker & Durable Object hosting modular Discord bots (org-ops Ed25519 HTTP Interactions and org-community Member Lifecycle Gateway) for tupynambalucas.dev.",
   "author": "Tupynamba Lucas Varela Rodrigues <tupynambalucas.dev>",

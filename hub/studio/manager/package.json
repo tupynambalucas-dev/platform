@@ -1,6 +1,6 @@
 {
   "name": "@tupynambalucas-dev/studio-manager",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Zero Trust Cloudflare Worker and React UI for managing Studio R2 public CDN and private creative assets.",
   "author": "Tupynambá Lucas Varela Rodrigues <tupynambalucas.dev>",

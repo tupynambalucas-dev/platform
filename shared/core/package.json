@@ -1,6 +1,6 @@
 {
   "name": "@tupynambalucas-dev/shared-core",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": false,
   "description": "Publishable organizational Generic Kernel providing Web Crypto HMAC verification, Cloudflare Turnstile siteverify, secret redaction, Zero-Emoji sanitization, and canonical Zod v4 envelopes.",
   "author": "Tupynamba Lucas Varela Rodrigues <tupynambalucas.dev>",
