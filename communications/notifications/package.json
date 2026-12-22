@@ -1,6 +1,6 @@
 {
   "name": "@tupynambalucas-dev/communications-notifications",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Cloudflare Edge Worker dispatching contact forms, platform alerts, and zero-leakage app drift pointers via Cloudflare Email Service and Discord Webhooks.",
   "author": "Tupynamba Lucas Varela Rodrigues <tupynambalucas.dev>",

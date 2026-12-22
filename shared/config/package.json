@@ -1,6 +1,6 @@
 {
   "name": "@tupynambalucas-dev/shared-config",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": false,
   "description": "Global configuration and constant definitions shared across all workspaces.",
   "author": "Tupynambá Lucas Varela Rodrigues <tupynambalucas.dev>",
