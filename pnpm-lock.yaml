@@ -222,8 +222,8 @@ catalogs:
       specifier: ^10.2.2
       version: 10.2.4
     '@fastify/one-line-logger':
-      specifier: ^2.2.0
-      version: 2.2.0
+      specifier: ^2.2.1
+      version: 2.2.1
     '@fastify/rate-limit':
       specifier: ^11.2.0
       version: 11.2.1
@@ -256,7 +256,7 @@ catalogs:
       version: 6.3.11
     fastify:
       specifier: ^5.12.6
-      version: 5.12.10
+      version: 5.12.9
     fastify-metrics:
       specifier: ^14.1.0
       version: 14.1.0
@@ -271,7 +271,7 @@ catalogs:
       version: 6.0.0
     mongoose:
       specifier: ^9.12.2
-      version: 9.13.6
+      version: 9.13.5
     pino-roll:
       specifier: ^4.0.0
       version: 4.0.0
@@ -339,7 +339,7 @@ catalogs:
   plugins-stack:
     '@tupynambalucas-dev/agent-mesh':
       specifier: github:tupynambalucas-dev/agent-mesh
-      version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/d1a8b63eb671e14dbd5f092a3a6e9d132d3550f7
+      version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/84df8e5ace71b40a5f93e71ff2ea1a580bdf6264
   shared-stack:
     axios:
       specifier: ^1.20.0
@@ -474,7 +474,7 @@ importers:
         version: 10.0.1(eslint@10.11.0(jiti@2.7.0)(supports-color@10.2.2))
       '@tupynambalucas-dev/agent-mesh':
         specifier: catalog:plugins-stack
-        version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/d1a8b63eb671e14dbd5f092a3a6e9d132d3550f7
+        version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/84df8e5ace71b40a5f93e71ff2ea1a580bdf6264
       '@tupynambalucas-dev/shared-config':
         specifier: workspace:*
         version: link:shared/config
@@ -713,7 +713,7 @@ importers:
         version: 10.2.4
       '@fastify/one-line-logger':
         specifier: catalog:api-stack
-        version: 2.2.0
+        version: 2.2.1
       '@fastify/rate-limit':
         specifier: catalog:api-stack
         version: 11.2.1
@@ -740,22 +740,22 @@ importers:
         version: 18.0.6
       fastify:
         specifier: catalog:api-stack
-        version: 5.12.10
+        version: 5.12.9
       fastify-metrics:
         specifier: catalog:api-stack
-        version: 14.1.0(fastify@5.12.10)
+        version: 14.1.0(fastify@5.12.9)
       fastify-plugin:
         specifier: catalog:api-stack
         version: 6.0.0
       fastify-type-provider-zod:
         specifier: catalog:api-stack
-        version: 7.0.0(@fastify/swagger@9.9.1(supports-color@10.2.2))(fastify@5.12.10)(openapi-types@12.1.3)(zod@4.6.7)
+        version: 7.0.0(@fastify/swagger@9.9.1(supports-color@10.2.2))(fastify@5.12.9)(openapi-types@12.1.3)(zod@4.6.7)
       ioredis:
         specifier: catalog:api-stack
         version: 6.0.0(supports-color@10.2.2)
       mongoose:
         specifier: catalog:api-stack
-        version: 9.13.6
+        version: 9.13.5
       pino-roll:
         specifier: catalog:api-stack
         version: 4.0.0
@@ -912,13 +912,13 @@ importers:
         version: 7.0.0
       '@fastify/sse':
         specifier: catalog:api-stack
-        version: 0.6.1(fastify@5.12.10)
+        version: 0.6.1(fastify@5.12.9)
       '@tupynambalucas-dev/cortex-memory-core':
         specifier: workspace:*
         version: link:../../packages/core
       fastify:
         specifier: catalog:api-stack
-        version: 5.12.10
+        version: 5.12.9
       fastify-plugin:
         specifier: catalog:api-stack
         version: 6.0.0
@@ -927,7 +927,7 @@ importers:
         version: 4.0.3
       mongoose:
         specifier: catalog:api-stack
-        version: 9.13.6
+        version: 9.13.5
       zod:
         specifier: catalog:shared-stack
         version: 4.6.7
@@ -1761,8 +1761,8 @@ packages:
   '@fastify/merge-json-schemas@0.2.1':
     resolution: {integrity: sha512-OA3KGBCy6KtIvLf8DINC5880o5iBlDX4SxzLQS8HorJAbqluzLRn80UXU0bxZn7UOFhFgpRJDasfwn9nG4FG4A==}
 
-  '@fastify/one-line-logger@2.2.0':
-    resolution: {integrity: sha512-uR50TEAqoT25E7x2VoKu41EJm6nXI42U3TLVmgqZSoiYxNEnQewhX8eAB2oGOFCXOmBrdxh1daSLRsT3o1vdyQ==}
+  '@fastify/one-line-logger@2.2.1':
+    resolution: {integrity: sha512-esnvG4KqQo6Jp7xpk6iav7XOva5Wd0BTfgHfppTUpmO0+Yh+lE4TsC5oVB9ExH3RBaGTVjF4mC8/ImJf8yL7Yw==}
 
   '@fastify/proxy-addr@5.1.1':
     resolution: {integrity: sha512-zv07Y9GEuDsJPegZoDFd4SDWaZOW8N2pa0GSrYmKpId/tjt1Hgo3BjZBVjdVpfVrHaA+Qv5jawtS2O50J5xM9g==}
@@ -2765,8 +2765,8 @@ packages:
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
 
-  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/d1a8b63eb671e14dbd5f092a3a6e9d132d3550f7':
-    resolution: {gitHosted: true, integrity: sha512-J7aje9bLriPB0OsDTFeDhcghpZUlpbSXuLYix4/qYe0Z28UDe0uIrp+afa9UyXfsg8yR7wcVWaHFd4sekV2Htg==, tarball: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/d1a8b63eb671e14dbd5f092a3a6e9d132d3550f7}
+  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/84df8e5ace71b40a5f93e71ff2ea1a580bdf6264':
+    resolution: {gitHosted: true, integrity: sha512-pUp8Ut1Rwg05Eq6NTPw6kkk7f6RRriUU4+Z35hVu3+wRaT307hYJUSW0XOmDzSdStnjoMoNB8SS7P8OObeybrw==, tarball: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/84df8e5ace71b40a5f93e71ff2ea1a580bdf6264}
     version: 1.4.0
 
   '@turbo/darwin-64@2.11.5':
@@ -4039,8 +4039,8 @@ packages:
       openapi-types: ^12.1.3
       zod: '>=4.1.5'
 
-  fastify@5.12.10:
-    resolution: {integrity: sha512-ieKIElsU4FcDj/7IQ9y3WivB9MKY7z5c7g3MkKysqb+kW2aG5cQ9SPTY8DD7sM8uqWq1/PidFT/6GczhUZaaMg==}
+  fastify@5.12.9:
+    resolution: {integrity: sha512-xyRcl5HTE58OhsiIVJv6spliW8tS8dRkBTrty6C39fFzFE2yx3hh1GFlEajmBTMzI9GPaPRw5M2p6iKy4c9PZg==}
 
   fastparallel@2.4.1:
     resolution: {integrity: sha512-qUmhxPgNHmvRjZKBFUNI0oZuuH9OlSIOXmJ98lhKPxMZZ7zS/Fi0wRHOihDSz0R1YiIOjxzOY4bq65YTcdBi2Q==}
@@ -4956,8 +4956,8 @@ packages:
       socks:
         optional: true
 
-  mongoose@9.13.6:
-    resolution: {integrity: sha512-rvMnIP0Vrt17B+9HebV2SBI0KefT/3jlQpwIe5MDSWdVkpyKvS6eMWt+YA4bGdiYJYGVCR6ja/vDd9Udj0wE9w==}
+  mongoose@9.13.5:
+    resolution: {integrity: sha512-+ZuNeMomvOm5A2SkvHZMzk5nllyw9TCT3bcdzeZFkxOBVJGtKgfHQk5aEuRaYcaB4YMKTwFpaPOCrWFiD9f9xg==}
     engines: {node: '>=20.19.0'}
 
   mpath@0.9.0:
@@ -6638,7 +6638,7 @@ snapshots:
     dependencies:
       dequal: 2.0.3
 
-  '@fastify/one-line-logger@2.2.0':
+  '@fastify/one-line-logger@2.2.1':
     dependencies:
       dateformat: 5.0.3
       pino-pretty: 13.2.0
@@ -6660,10 +6660,10 @@ snapshots:
       fastify-plugin: 6.0.0
       safe-stable-stringify: 2.5.0
 
-  '@fastify/sse@0.6.1(fastify@5.12.10)':
+  '@fastify/sse@0.6.1(fastify@5.12.9)':
     dependencies:
       '@fastify/error': 4.2.0
-      fastify: 5.12.10
+      fastify: 5.12.9
       fastify-plugin: 6.0.0
 
   '@fastify/swagger@9.9.1(supports-color@10.2.2)':
@@ -7457,7 +7457,7 @@ snapshots:
       tailwindcss: 4.3.3
       vite: 8.3.4(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
 
-  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/d1a8b63eb671e14dbd5f092a3a6e9d132d3550f7': {}
+  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/84df8e5ace71b40a5f93e71ff2ea1a580bdf6264': {}
 
   '@turbo/darwin-64@2.11.5':
     optional: true
@@ -8805,25 +8805,25 @@ snapshots:
     dependencies:
       reusify: 1.1.0
 
-  fastify-metrics@14.1.0(fastify@5.12.10):
+  fastify-metrics@14.1.0(fastify@5.12.9):
     dependencies:
       '@prometheus-io/client': 0.16.1
-      fastify: 5.12.10
+      fastify: 5.12.9
       fastify-plugin: 6.0.0
 
   fastify-plugin@5.1.0: {}
 
   fastify-plugin@6.0.0: {}
 
-  fastify-type-provider-zod@7.0.0(@fastify/swagger@9.9.1(supports-color@10.2.2))(fastify@5.12.10)(openapi-types@12.1.3)(zod@4.6.7):
+  fastify-type-provider-zod@7.0.0(@fastify/swagger@9.9.1(supports-color@10.2.2))(fastify@5.12.9)(openapi-types@12.1.3)(zod@4.6.7):
     dependencies:
       '@fastify/error': 4.2.0
       '@fastify/swagger': 9.9.1(supports-color@10.2.2)
-      fastify: 5.12.10
+      fastify: 5.12.9
       openapi-types: 12.1.3
       zod: 4.6.7
 
-  fastify@5.12.10:
+  fastify@5.12.9:
     dependencies:
       '@fastify/ajv-compiler': 4.0.6
       '@fastify/error': 4.2.0
@@ -9813,7 +9813,7 @@ snapshots:
       bson: 7.3.3
       mongodb-connection-string-url: 7.0.2
 
-  mongoose@9.13.6:
+  mongoose@9.13.5:
     dependencies:
       '@standard-schema/spec': 1.1.0
       kareem: 3.4.1
