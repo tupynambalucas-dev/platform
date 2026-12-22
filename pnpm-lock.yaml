@@ -256,7 +256,7 @@ catalogs:
       version: 6.3.11
     fastify:
       specifier: ^5.12.6
-      version: 5.12.10
+      version: 5.12.9
     fastify-metrics:
       specifier: ^14.1.0
       version: 14.1.0
@@ -271,7 +271,7 @@ catalogs:
       version: 6.0.0
     mongoose:
       specifier: ^9.12.2
-      version: 9.13.6
+      version: 9.13.5
     pino-roll:
       specifier: ^4.0.0
       version: 4.0.0
@@ -313,8 +313,8 @@ catalogs:
       specifier: ^2.0.1
       version: 2.0.1
     lefthook:
-      specifier: ^2.2.2
-      version: 2.2.4
+      specifier: ^2.3.3
+      version: 2.3.3
     mime-types:
       specifier: ^3.0.2
       version: 3.0.2
@@ -339,7 +339,7 @@ catalogs:
   plugins-stack:
     '@tupynambalucas-dev/agent-mesh':
       specifier: github:tupynambalucas-dev/agent-mesh
-      version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/d1a8b63eb671e14dbd5f092a3a6e9d132d3550f7
+      version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/84df8e5ace71b40a5f93e71ff2ea1a580bdf6264
   shared-stack:
     axios:
       specifier: ^1.20.0
@@ -474,7 +474,7 @@ importers:
         version: 10.0.1(eslint@10.11.0(jiti@2.7.0)(supports-color@10.2.2))
       '@tupynambalucas-dev/agent-mesh':
         specifier: catalog:plugins-stack
-        version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/d1a8b63eb671e14dbd5f092a3a6e9d132d3550f7
+        version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/84df8e5ace71b40a5f93e71ff2ea1a580bdf6264
       '@tupynambalucas-dev/shared-config':
         specifier: workspace:*
         version: link:shared/config
@@ -513,7 +513,7 @@ importers:
         version: 2.0.1
       lefthook:
         specifier: 'catalog:'
-        version: 2.2.4
+        version: 2.3.3
       prettier:
         specifier: catalog:tooling-stack
         version: 3.9.9
@@ -740,22 +740,22 @@ importers:
         version: 18.0.6
       fastify:
         specifier: catalog:api-stack
-        version: 5.12.10
+        version: 5.12.9
       fastify-metrics:
         specifier: catalog:api-stack
-        version: 14.1.0(fastify@5.12.10)
+        version: 14.1.0(fastify@5.12.9)
       fastify-plugin:
         specifier: catalog:api-stack
         version: 6.0.0
       fastify-type-provider-zod:
         specifier: catalog:api-stack
-        version: 7.0.0(@fastify/swagger@9.9.1(supports-color@10.2.2))(fastify@5.12.10)(openapi-types@12.1.3)(zod@4.6.7)
+        version: 7.0.0(@fastify/swagger@9.9.1(supports-color@10.2.2))(fastify@5.12.9)(openapi-types@12.1.3)(zod@4.6.7)
       ioredis:
         specifier: catalog:api-stack
         version: 6.0.0(supports-color@10.2.2)
       mongoose:
         specifier: catalog:api-stack
-        version: 9.13.6
+        version: 9.13.5
       pino-roll:
         specifier: catalog:api-stack
         version: 4.0.0
@@ -912,13 +912,13 @@ importers:
         version: 7.0.0
       '@fastify/sse':
         specifier: catalog:api-stack
-        version: 0.6.1(fastify@5.12.10)
+        version: 0.6.1(fastify@5.12.9)
       '@tupynambalucas-dev/cortex-memory-core':
         specifier: workspace:*
         version: link:../../packages/core
       fastify:
         specifier: catalog:api-stack
-        version: 5.12.10
+        version: 5.12.9
       fastify-plugin:
         specifier: catalog:api-stack
         version: 6.0.0
@@ -927,7 +927,7 @@ importers:
         version: 4.0.3
       mongoose:
         specifier: catalog:api-stack
-        version: 9.13.6
+        version: 9.13.5
       zod:
         specifier: catalog:shared-stack
         version: 4.6.7
@@ -2765,8 +2765,8 @@ packages:
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
 
-  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/d1a8b63eb671e14dbd5f092a3a6e9d132d3550f7':
-    resolution: {gitHosted: true, integrity: sha512-J7aje9bLriPB0OsDTFeDhcghpZUlpbSXuLYix4/qYe0Z28UDe0uIrp+afa9UyXfsg8yR7wcVWaHFd4sekV2Htg==, tarball: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/d1a8b63eb671e14dbd5f092a3a6e9d132d3550f7}
+  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/84df8e5ace71b40a5f93e71ff2ea1a580bdf6264':
+    resolution: {gitHosted: true, integrity: sha512-pUp8Ut1Rwg05Eq6NTPw6kkk7f6RRriUU4+Z35hVu3+wRaT307hYJUSW0XOmDzSdStnjoMoNB8SS7P8OObeybrw==, tarball: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/84df8e5ace71b40a5f93e71ff2ea1a580bdf6264}
     version: 1.4.0
 
   '@turbo/darwin-64@2.11.5':
@@ -4039,8 +4039,8 @@ packages:
       openapi-types: ^12.1.3
       zod: '>=4.1.5'
 
-  fastify@5.12.10:
-    resolution: {integrity: sha512-ieKIElsU4FcDj/7IQ9y3WivB9MKY7z5c7g3MkKysqb+kW2aG5cQ9SPTY8DD7sM8uqWq1/PidFT/6GczhUZaaMg==}
+  fastify@5.12.9:
+    resolution: {integrity: sha512-xyRcl5HTE58OhsiIVJv6spliW8tS8dRkBTrty6C39fFzFE2yx3hh1GFlEajmBTMzI9GPaPRw5M2p6iKy4c9PZg==}
 
   fastparallel@2.4.1:
     resolution: {integrity: sha512-qUmhxPgNHmvRjZKBFUNI0oZuuH9OlSIOXmJ98lhKPxMZZ7zS/Fi0wRHOihDSz0R1YiIOjxzOY4bq65YTcdBi2Q==}
@@ -4416,63 +4416,63 @@ packages:
     resolution: {integrity: sha512-o+NO+8WrRiQEE4/7nwRJhN1HWpVmJm511pBHUxPLtp0BUISzlBplORYSmTclCnJvQq2tKu/sgl3xVpkc7ZWuQQ==}
     engines: {node: '>=6'}
 
-  lefthook-android-arm64@2.2.4:
-    resolution: {integrity: sha512-bQX3VQiTVoWim+TkmpQVt0U9WvwrZ6UQfMnJZkWKLDafKaYus/jnFZteZUx56LqksA/iQy7qKlwq4/LjQ4MvGQ==}
+  lefthook-android-arm64@2.3.3:
+    resolution: {integrity: sha512-fISK31Qj9Tc1x4CeLMRkCqx3CThKE3VpNyPpv28FxOMl7atVmbJsrCNjAKBRt5TBrSVERzB7Vd3TC2iZcskT1A==}
     cpu: [arm64]
     os: [android]
 
-  lefthook-darwin-arm64@2.2.4:
-    resolution: {integrity: sha512-k3W3mwASV09oxJLD8eFAwuJMEDSZ7e9My1GH8WeM2nswqjy6jk+AdKPXEXo7QUGinQATk1vD9iatHNpVk7lbIA==}
+  lefthook-darwin-arm64@2.3.3:
+    resolution: {integrity: sha512-waCiJ/FXUcpdd/pME1NuvbYiCI1BgUXCzkZ1yaGLfCz3mLFFtyn5nAuvnLc+pxJhhzJyhKkoykicpMGEPY83Wg==}
     cpu: [arm64]
     os: [darwin]
 
-  lefthook-darwin-x64@2.2.4:
-    resolution: {integrity: sha512-hKJO7xIR7zsqz4XvUQhuNyGFuSIgMVqDzhebsWQSQOqRof9idXhonrIjVaPbSxBWs572RZaImxD+kLgB1DyCVg==}
+  lefthook-darwin-x64@2.3.3:
+    resolution: {integrity: sha512-F+/Hgcq8jZsIf8JjUddDLcPxHkczunBozaJ/7mcIiworyCbeMA3mrL4s5lgzwTyHSsfcBG/WHOgqI/DdUcxMwg==}
     cpu: [x64]
     os: [darwin]
 
-  lefthook-freebsd-arm64@2.2.4:
-    resolution: {integrity: sha512-5d6uGGzdJ8QLjpIHgdqYthnuTfJqzVVh3JS7L47qP1L0pBdOMcjGTGftOBlSRoV7FnujB9V8uDBhID2SqbF1fg==}
+  lefthook-freebsd-arm64@2.3.3:
+    resolution: {integrity: sha512-8X/h29iuyFupCcZJgXZqYoSEjxXqVgMhrYf9siopd9NcIxoUrzhq9ntP4zbDJ69N8uKu3lH2obCgxRpqCAIQmg==}
     cpu: [arm64]
     os: [freebsd]
 
-  lefthook-freebsd-x64@2.2.4:
-    resolution: {integrity: sha512-7AXAYlU8GVHE4bvJMF5wUh2nEYnz97IM/+0YhZ3tT16VgxGGWrZ49IXRjoqcPp1bgYE/4gCXd8Homk7bwgIZug==}
+  lefthook-freebsd-x64@2.3.3:
+    resolution: {integrity: sha512-NkNFH3hAv4O+fCn8drJ8djIumuxrnJUYNWnawQ5Sf7WyuEjmC8AyBcGDglql4ZLWf1nwR5wV/9e9X+jRVi/xBQ==}
     cpu: [x64]
     os: [freebsd]
 
-  lefthook-linux-arm64@2.2.4:
-    resolution: {integrity: sha512-0l0JX9UDXDXHtMPEUnzn+YfKFoZPG0oLmufG5VQNfjzlmJdB8Kd1qKDFusVyeS1LrLLr4ekGA5jyvfOqvas7kg==}
+  lefthook-linux-arm64@2.3.3:
+    resolution: {integrity: sha512-cbHMGFWjCw7zfP1nJVFqIgmZZC2CXY0CpCFV4yINWnZS72m3/TwwMhZm1ieQjNlFgVnyRx19GWd+Z9K9jJ1xdg==}
     cpu: [arm64]
     os: [linux]
 
-  lefthook-linux-x64@2.2.4:
-    resolution: {integrity: sha512-SgT8h7s8WUd9Hhl+vm6iLIyzsXue5OV4I72LGHFsnK7lY6wpRZyANx/6fwkjnGmWBtjX4XHCgGpZc9ULF+Jlvg==}
+  lefthook-linux-x64@2.3.3:
+    resolution: {integrity: sha512-NsV/laJc5DnxMv3wLcwFn//tWv4kz419zsjQ3F4QGjbUszoORjJ/Z1gG4H1t3UJuj1Ya9ZmIyS7KzPr1t+f2+g==}
     cpu: [x64]
     os: [linux]
 
-  lefthook-openbsd-arm64@2.2.4:
-    resolution: {integrity: sha512-7tcyWm3ESOAPbhipMVsFqTOgtRdeRpEGJDhxWU6mXq4CfQ4JxF9v21CB1mcL0eFS9c6uZWu9b0aDW2VlcJHT6A==}
+  lefthook-openbsd-arm64@2.3.3:
+    resolution: {integrity: sha512-axtxHVgJG22DUpq/gZpJoUoyTstE/4LBorYgDWhP3Ze/Mm9G/k0zOD2ra1OxXWe3Y7v2Px9xATm/vHrT/ZZxpQ==}
     cpu: [arm64]
     os: [openbsd]
 
-  lefthook-openbsd-x64@2.2.4:
-    resolution: {integrity: sha512-lpHAFPvXl86LfqEkdwrXBjkWGu2Gwhjyfuqw3uksGSYMhdNTxpKIN27GDArb/IoStq03AyBuOrCwuvItQQgbAg==}
+  lefthook-openbsd-x64@2.3.3:
+    resolution: {integrity: sha512-59pYWkoYJySpfBr0wprL4sd8iJVNRtEyfHCgE90CUJuQvHO/m3C9YNCd0rymNt3n/bOh+dDhy9/0bZFjNeLggg==}
     cpu: [x64]
     os: [openbsd]
 
-  lefthook-windows-arm64@2.2.4:
-    resolution: {integrity: sha512-Nl9QQL24G46Fjx7ioVbSmW3P8wfF1LsACaTZBvtJ6oMKQBMJ6ZHAdQUo3VvK1Aky6eQtXppdslLAj256A9DuMw==}
+  lefthook-windows-arm64@2.3.3:
+    resolution: {integrity: sha512-YDxejwcJkb4jZsE+mW5fYnASS2giGeFsfjlAtedgwofGjSK0ma6xDHf12JxREn2Bfq6+rzTWSxmFyR7BAoo3XQ==}
     cpu: [arm64]
     os: [win32]
 
-  lefthook-windows-x64@2.2.4:
-    resolution: {integrity: sha512-WItmEGBXj4jJc0LqVwbqIuQUxETu8I3Bu76emeJBr0mX9lcGhXNiWnbjIRmY2HHBbK1iyj/ncCIClVBeiSAnNQ==}
+  lefthook-windows-x64@2.3.3:
+    resolution: {integrity: sha512-liIiNioWnIBElfkr3joUBLBB44ctz3udXedGWmgKXeEYBC0MYKuF/Y9UREg7gQvHgZuT0KLk6Xbn/L1yk2uyNQ==}
     cpu: [x64]
     os: [win32]
 
-  lefthook@2.2.4:
-    resolution: {integrity: sha512-Pjx/wovnnDq+v8UonkEhxpAeAlfHliPB5upPUi9YSP28lnd8VPtFRAMXsh1YgvRvOv6FIuKyzO9kOymdRNtORA==}
+  lefthook@2.3.3:
+    resolution: {integrity: sha512-nUhgDucuyHyaPsDyVDnRsb5RUBIkP1MobSYUU1dDxwyPFj9vEMXOfX7tgja/1Tf7fk+S19HGQP7G8Qt/aQ0+IQ==}
     hasBin: true
 
   levn@0.4.1:
@@ -4956,8 +4956,8 @@ packages:
       socks:
         optional: true
 
-  mongoose@9.13.6:
-    resolution: {integrity: sha512-rvMnIP0Vrt17B+9HebV2SBI0KefT/3jlQpwIe5MDSWdVkpyKvS6eMWt+YA4bGdiYJYGVCR6ja/vDd9Udj0wE9w==}
+  mongoose@9.13.5:
+    resolution: {integrity: sha512-+ZuNeMomvOm5A2SkvHZMzk5nllyw9TCT3bcdzeZFkxOBVJGtKgfHQk5aEuRaYcaB4YMKTwFpaPOCrWFiD9f9xg==}
     engines: {node: '>=20.19.0'}
 
   mpath@0.9.0:
@@ -6660,10 +6660,10 @@ snapshots:
       fastify-plugin: 6.0.0
       safe-stable-stringify: 2.5.0
 
-  '@fastify/sse@0.6.1(fastify@5.12.10)':
+  '@fastify/sse@0.6.1(fastify@5.12.9)':
     dependencies:
       '@fastify/error': 4.2.0
-      fastify: 5.12.10
+      fastify: 5.12.9
       fastify-plugin: 6.0.0
 
   '@fastify/swagger@9.9.1(supports-color@10.2.2)':
@@ -7457,7 +7457,7 @@ snapshots:
       tailwindcss: 4.3.3
       vite: 8.3.4(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
 
-  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/d1a8b63eb671e14dbd5f092a3a6e9d132d3550f7': {}
+  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/84df8e5ace71b40a5f93e71ff2ea1a580bdf6264': {}
 
   '@turbo/darwin-64@2.11.5':
     optional: true
@@ -8805,25 +8805,25 @@ snapshots:
     dependencies:
       reusify: 1.1.0
 
-  fastify-metrics@14.1.0(fastify@5.12.10):
+  fastify-metrics@14.1.0(fastify@5.12.9):
     dependencies:
       '@prometheus-io/client': 0.16.1
-      fastify: 5.12.10
+      fastify: 5.12.9
       fastify-plugin: 6.0.0
 
   fastify-plugin@5.1.0: {}
 
   fastify-plugin@6.0.0: {}
 
-  fastify-type-provider-zod@7.0.0(@fastify/swagger@9.9.1(supports-color@10.2.2))(fastify@5.12.10)(openapi-types@12.1.3)(zod@4.6.7):
+  fastify-type-provider-zod@7.0.0(@fastify/swagger@9.9.1(supports-color@10.2.2))(fastify@5.12.9)(openapi-types@12.1.3)(zod@4.6.7):
     dependencies:
       '@fastify/error': 4.2.0
       '@fastify/swagger': 9.9.1(supports-color@10.2.2)
-      fastify: 5.12.10
+      fastify: 5.12.9
       openapi-types: 12.1.3
       zod: 4.6.7
 
-  fastify@5.12.10:
+  fastify@5.12.9:
     dependencies:
       '@fastify/ajv-compiler': 4.0.6
       '@fastify/error': 4.2.0
@@ -9209,52 +9209,52 @@ snapshots:
 
   kleur@4.1.5: {}
 
-  lefthook-android-arm64@2.2.4:
+  lefthook-android-arm64@2.3.3:
     optional: true
 
-  lefthook-darwin-arm64@2.2.4:
+  lefthook-darwin-arm64@2.3.3:
     optional: true
 
-  lefthook-darwin-x64@2.2.4:
+  lefthook-darwin-x64@2.3.3:
     optional: true
 
-  lefthook-freebsd-arm64@2.2.4:
+  lefthook-freebsd-arm64@2.3.3:
     optional: true
 
-  lefthook-freebsd-x64@2.2.4:
+  lefthook-freebsd-x64@2.3.3:
     optional: true
 
-  lefthook-linux-arm64@2.2.4:
+  lefthook-linux-arm64@2.3.3:
     optional: true
 
-  lefthook-linux-x64@2.2.4:
+  lefthook-linux-x64@2.3.3:
     optional: true
 
-  lefthook-openbsd-arm64@2.2.4:
+  lefthook-openbsd-arm64@2.3.3:
     optional: true
 
-  lefthook-openbsd-x64@2.2.4:
+  lefthook-openbsd-x64@2.3.3:
     optional: true
 
-  lefthook-windows-arm64@2.2.4:
+  lefthook-windows-arm64@2.3.3:
     optional: true
 
-  lefthook-windows-x64@2.2.4:
+  lefthook-windows-x64@2.3.3:
     optional: true
 
-  lefthook@2.2.4:
+  lefthook@2.3.3:
     optionalDependencies:
-      lefthook-android-arm64: 2.2.4
-      lefthook-darwin-arm64: 2.2.4
-      lefthook-darwin-x64: 2.2.4
-      lefthook-freebsd-arm64: 2.2.4
-      lefthook-freebsd-x64: 2.2.4
-      lefthook-linux-arm64: 2.2.4
-      lefthook-linux-x64: 2.2.4
-      lefthook-openbsd-arm64: 2.2.4
-      lefthook-openbsd-x64: 2.2.4
-      lefthook-windows-arm64: 2.2.4
-      lefthook-windows-x64: 2.2.4
+      lefthook-android-arm64: 2.3.3
+      lefthook-darwin-arm64: 2.3.3
+      lefthook-darwin-x64: 2.3.3
+      lefthook-freebsd-arm64: 2.3.3
+      lefthook-freebsd-x64: 2.3.3
+      lefthook-linux-arm64: 2.3.3
+      lefthook-linux-x64: 2.3.3
+      lefthook-openbsd-arm64: 2.3.3
+      lefthook-openbsd-x64: 2.3.3
+      lefthook-windows-arm64: 2.3.3
+      lefthook-windows-x64: 2.3.3
 
   levn@0.4.1:
     dependencies:
@@ -9813,7 +9813,7 @@ snapshots:
       bson: 7.3.3
       mongodb-connection-string-url: 7.0.2
 
-  mongoose@9.13.6:
+  mongoose@9.13.5:
     dependencies:
       '@standard-schema/spec': 1.1.0
       kareem: 3.4.1
