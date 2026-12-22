@@ -163,7 +163,7 @@ catalogs:
     'fastify-metrics': ^14.1.0
     'fastify-plugin': ^6.0.0
     'fastify-type-provider-zod': ^7.0.0
-    'ioredis': 6.0.0
+    'ioredis': 6.2.0
     'mongoose': ^9.12.2
     'pino-roll': '^4.0.0'
     'sdk-node-apis-efi': ^2.0.1
