@@ -210,8 +210,6 @@ pnpm infra:dev
 | `pnpm lint`                | Executes `turbo run lint` across the entire monorepo graph.                                                                     |
 | `pnpm format:check`        | Verifies repository formatting with Prettier (`shared/config/.prettierignore`).                                                 |
 | `pnpm format:write`        | Formats all TypeScript, JSON, YAML, and Markdown files with Prettier.                                                           |
-| `pnpm version:changeset`   | Creates a new semantic versioning changeset entry.                                                                              |
-| `pnpm version:bump`        | Applies pending changesets to bump workspace package versions.                                                                  |
 
 ---
 
