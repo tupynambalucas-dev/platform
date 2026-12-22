@@ -1,136 +1,43 @@
 # Changelog
 
-## [1.2.0](https://github.com/tupynambalucas-dev/platform/compare/renderer-v1.1.0...renderer-v1.2.0) (2026-12-22)
+## [1.2.0] (2026-12-22)
 
+### Features
 
-### Features & Capabilities
+- **hub:** align studio and cortex packages with enterprise scopes (@tupynambalucas) ([a0f878c](https://github.com/tupynambalucas-dev/platform/commit/a0f878cfd9ddb6ccef788864937d5ce8603ea6d2))
+- **observability:** add Grafana, Loki, Tempo, and Prometheus configurations (@tupynambalucas) ([bc6c5c1](https://github.com/tupynambalucas-dev/platform/commit/bc6c5c19ca6868842dd8cca879d679521e297d93))
+- Implement variables refactor plan to eliminate global config and replace tokens with actual values (@tupynambalucas) ([3b64505](https://github.com/tupynambalucas-dev/platform/commit/3b64505c01081e4fa6964329188949e15e5ed529))
+- implement collections architecture refactoring plan (@tupynambalucas) ([05a6337](https://github.com/tupynambalucas-dev/platform/commit/05a6337b5ae4d3ca5a4e486b07b89ea687d7ff64))
+- Add Code of Conduct section and related styles; refactor project configuration structure (@tupynambalucas) ([6572ca9](https://github.com/tupynambalucas-dev/platform/commit/6572ca9b5c190fae33e1f82a7d23d50b8ab37d55))
+- **infrastructure:** add Portuguese documentation for infrastructure setup and GitOps architecture (@tupynambalucas) ([3a927c8](https://github.com/tupynambalucas-dev/platform/commit/3a927c818cc4371ac44306ff145277675a4674c3))
+- centralize infrastructure into dedicated workspace (@tupynambalucas) ([355bab0](https://github.com/tupynambalucas-dev/platform/commit/355bab08be4d97e01fc427dba3f071100715aaa4))
+- add tutorials section and related documentation (@tupynambalucas) ([96b828c](https://github.com/tupynambalucas-dev/platform/commit/96b828c74042b4f11bb11858f3041ba312288969))
+- **docs:** add Firecrawl MCP and Memory MCP reference documentation (@tupynambalucas) ([dd8afc6](https://github.com/tupynambalucas-dev/platform/commit/dd8afc6c532f83a86327e7d882938afa5eba89a6))
+- Enhance AGENTS.md structure and introduce context hierarchy (@tupynambalucas) ([32eac99](https://github.com/tupynambalucas-dev/platform/commit/32eac998512586d001651c9d391a8ed26653f4c5))
+- add SVG templates for GitHub stats and languages, implement icon system, and establish design tokens (@tupynambalucas) ([da5f2fd](https://github.com/tupynambalucas-dev/platform/commit/da5f2fd1149519796e7b5099318956872a9dcaf5))
+- update profile title to reflect senior full-stack engineer expertise (@tupynambalucas) ([06afec0](https://github.com/tupynambalucas-dev/platform/commit/06afec066282fd0d6bff87b4d9255b0b414900eb))
+- update profile template to enhance clarity and reflect extensive experience in software development (@tupynambalucas) ([751521e](https://github.com/tupynambalucas-dev/platform/commit/751521eed17475df0ba4bfe47a71672dc4a7ef88))
+- update profile template to reflect senior full-stack engineer expertise and enhance clarity (@tupynambalucas) ([654a57c](https://github.com/tupynambalucas-dev/platform/commit/654a57c8c51c3d263141317cd77677f7964ccc59))
+- add Renderer Document Generator workflow and update logging in index.ts (@tupynambalucas) ([f01faeb](https://github.com/tupynambalucas-dev/platform/commit/f01faebf3e475b3c49f9db04872cb68158cd9348))
+- update documentation and templates for improved clarity and structure (@tupynambalucas) ([4a30ff3](https://github.com/tupynambalucas-dev/platform/commit/4a30ff3c96725e6ca317a44b75fb57b75634d48c))
+- enhance profile generation workflow and update header SVG handling (@tupynambalucas) ([541cecb](https://github.com/tupynambalucas-dev/platform/commit/541cecb90abd69d00bafb61464f59f3c4806de2b))
+- **i18n:** update Portuguese translations for tutorials and documentation (@tupynambalucas) ([db97504](https://github.com/tupynambalucas-dev/platform/commit/db97504df5efb89b7710d9d8f83e845434ea8beb))
+- update greeting text to English in SVG header and index file (@tupynambalucas) ([c9b99de](https://github.com/tupynambalucas-dev/platform/commit/c9b99dea6a5057fc78d8d10c8d36d9ec55a02b40))
+- add GitHub profile stats generator with SVG rendering (@tupynambalucas) ([82c647a](https://github.com/tupynambalucas-dev/platform/commit/82c647a1e3063ba07824e2fe667252bd1727c8c8))
 
-* Add architecture plan for native Linux migration using Docker Engine, k3d, and Headlamp ([3b64505](https://github.com/tupynambalucas-dev/platform/commit/3b64505c01081e4fa6964329188949e15e5ed529))
-* Add portal configuration file for project-specific constants ([3b64505](https://github.com/tupynambalucas-dev/platform/commit/3b64505c01081e4fa6964329188949e15e5ed529))
-* Create migration plan for native Linux workspace using WSL2 and Podman ([3b64505](https://github.com/tupynambalucas-dev/platform/commit/3b64505c01081e4fa6964329188949e15e5ed529))
-* Establish plugin-expert skill for creating and updating Antigravity plugins ([3b64505](https://github.com/tupynambalucas-dev/platform/commit/3b64505c01081e4fa6964329188949e15e5ed529))
-* **hub:** align studio and cortex packages with enterprise scopes ([a0f878c](https://github.com/tupynambalucas-dev/platform/commit/a0f878cfd9ddb6ccef788864937d5ce8603ea6d2))
-* implement collections architecture refactoring plan ([05a6337](https://github.com/tupynambalucas-dev/platform/commit/05a6337b5ae4d3ca5a4e486b07b89ea687d7ff64))
-* Implement variables refactor plan to eliminate global config and replace tokens with actual values ([3b64505](https://github.com/tupynambalucas-dev/platform/commit/3b64505c01081e4fa6964329188949e15e5ed529))
-* Introduce cortex-fallback plugin for local execution of MCPs when AgentGateway is offline ([3b64505](https://github.com/tupynambalucas-dev/platform/commit/3b64505c01081e4fa6964329188949e15e5ed529))
-* **observability:** add Grafana, Loki, Tempo, and Prometheus configurations ([bc6c5c1](https://github.com/tupynambalucas-dev/platform/commit/bc6c5c19ca6868842dd8cca879d679521e297d93))
+### Bug Fixes
 
+- **docs:** resolve mdx parsing error by separating blog from releases (@tupynambalucas) ([4df5e80](https://github.com/tupynambalucas-dev/platform/commit/4df5e80135bb7f4b3c473d3bfac43613e9e4cd1b))
+- update job command path and improve README and template descriptions (@tupynambalucas) ([b0360f6](https://github.com/tupynambalucas-dev/platform/commit/b0360f63d3de7e04121a6b0be2aa7e513aef7686))
+- correct color assignments for dark and light mode headers (@tupynambalucas) ([cf95e92](https://github.com/tupynambalucas-dev/platform/commit/cf95e92f1e0c6b52e6dcc6ea0cddfe87d52320ca))
 
-### Refactoring & Internal Architecture
+### Documentation
 
-* **k8s:** implement multi-cluster isolation, tunnel separation, and workspace readiness ([113373b](https://github.com/tupynambalucas-dev/platform/commit/113373b775d562de86ba93d3cc394f8a929bed20))
-* **renderer:** isolate platform readme template to repository scope ([102f138](https://github.com/tupynambalucas-dev/platform/commit/102f1381e8c2fa6e05cb18f0c4f62cb829a74cfb))
+- **agents:** standardize 30 platform routers and add studio/memory Layer-3 pairs (@tupynambalucas) ([#82](https://github.com/tupynambalucas-dev/platform/pull/82)) ([16f6513](https://github.com/tupynambalucas-dev/platform/commit/16f6513d0819470b2cade767fb8aee391c17916c))
+- update documentation link in profile template (@tupynambalucas) ([88301a1](https://github.com/tupynambalucas-dev/platform/commit/88301a13a8cc99551d0f00612872a4305f61c668))
 
+### Code Refactoring
 
-### Documentation & Specifications
-
-* Add Cortex Fallback Rules documentation for fallback MCP tools usage ([3b64505](https://github.com/tupynambalucas-dev/platform/commit/3b64505c01081e4fa6964329188949e15e5ed529))
-* **agents:** standardize 30 platform routers and add studio/memory Layer-3 pairs ([#82](https://github.com/tupynambalucas-dev/platform/issues/82)) ([16f6513](https://github.com/tupynambalucas-dev/platform/commit/16f6513d0819470b2cade767fb8aee391c17916c))
-* Create Antigravity plugin reference documentation detailing structure and management ([3b64505](https://github.com/tupynambalucas-dev/platform/commit/3b64505c01081e4fa6964329188949e15e5ed529))
-* Define complete specification for Agent Skills format and structure ([3b64505](https://github.com/tupynambalucas-dev/platform/commit/3b64505c01081e4fa6964329188949e15e5ed529))
-* dynamically update code of conduct ([807b215](https://github.com/tupynambalucas-dev/platform/commit/807b215832eea6f1785cd1753b1530c3fec684ce))
-* dynamically update code of conduct ([1f62223](https://github.com/tupynambalucas-dev/platform/commit/1f62223f422c6af2931afefbce534ad2a79bf501))
-* dynamically update code of conduct ([155f058](https://github.com/tupynambalucas-dev/platform/commit/155f05890baa136ba0ccaec08e9491b577f7e283))
-* dynamically update code of conduct ([7c408b6](https://github.com/tupynambalucas-dev/platform/commit/7c408b6bafa32c61c6f2407fd7b6736fa89758c9))
-* dynamically update code of conduct ([29556b8](https://github.com/tupynambalucas-dev/platform/commit/29556b8e2172b8dab174964d2dc109549af9e55b))
-* dynamically update code of conduct ([8da9690](https://github.com/tupynambalucas-dev/platform/commit/8da96907b599dc32e681da7e17996eb3c29210f3))
-* dynamically update code of conduct ([bd3621a](https://github.com/tupynambalucas-dev/platform/commit/bd3621a6760b741062a82f3d2a77f92335ffd14e))
-* dynamically update code of conduct ([59c73e3](https://github.com/tupynambalucas-dev/platform/commit/59c73e32181750a377c4ed112c55a79437b87e55))
-* dynamically update license ([6c0c6f8](https://github.com/tupynambalucas-dev/platform/commit/6c0c6f86775862c529d5dabfc9b6719c629eff4e))
-* dynamically update license ([da5ff50](https://github.com/tupynambalucas-dev/platform/commit/da5ff50e19f2a964ad2dedc07e4c371b23b5fc19))
-* dynamically update license ([3908928](https://github.com/tupynambalucas-dev/platform/commit/3908928cc9e6070e34ce4a8a063188fdbb97dc4c))
-* dynamically update license ([46979aa](https://github.com/tupynambalucas-dev/platform/commit/46979aafc8d11f0b2197002cdb59bbaece3f19c5))
-* dynamically update license ([4174f5e](https://github.com/tupynambalucas-dev/platform/commit/4174f5ea46c316b820be6c59ee27a375bf0f7789))
-* dynamically update license ([7bb6539](https://github.com/tupynambalucas-dev/platform/commit/7bb653969e57b3c80f89d1a7d26ebfc27d0e76bb))
-* dynamically update license ([752cc13](https://github.com/tupynambalucas-dev/platform/commit/752cc138cd063683fe89f5ed9971696aa9528b75))
-* dynamically update license ([f6f7016](https://github.com/tupynambalucas-dev/platform/commit/f6f70165f14975f86192e62c513ca186c2df2b3e))
-* dynamically update root profile readme ([bac4502](https://github.com/tupynambalucas-dev/platform/commit/bac4502efebf1f4fd804cfbecdb44bf2900b44dd))
-* dynamically update root profile readme ([b6323d3](https://github.com/tupynambalucas-dev/platform/commit/b6323d3dd71d2d26279e486486356d6711ceb930))
-* dynamically update root profile readme ([55b24fd](https://github.com/tupynambalucas-dev/platform/commit/55b24fdc34b5365386cd3829bc01c6395255f070))
-* dynamically update root profile readme ([90b052a](https://github.com/tupynambalucas-dev/platform/commit/90b052a6d17feff6d77cbead3550c9f140a189f4))
-* dynamically update root profile readme ([eb056a8](https://github.com/tupynambalucas-dev/platform/commit/eb056a874acb768b46cd20b659ffb9a6638c8274))
-* dynamically update root profile readme ([bf54a65](https://github.com/tupynambalucas-dev/platform/commit/bf54a650af4fd777e125d23dd0b5a37035d9ebca))
-* dynamically update root profile readme ([b127895](https://github.com/tupynambalucas-dev/platform/commit/b127895ad6df4ade45d1a55f342a999f9db73a5d))
-
-
-### Maintenance
-
-* **arch:** finalize enterprise infrastructure refactor and corporate workloads ([8777896](https://github.com/tupynambalucas-dev/platform/commit/877789606ff74ab48efaa24ed52ae2086a36a8fd))
-* **governance:** align licenses, k8s plugin, and redact secrets ([#33](https://github.com/tupynambalucas-dev/platform/issues/33)) ([0a759bd](https://github.com/tupynambalucas-dev/platform/commit/0a759bd8ff0db2b418d2ba091e59975a4f6a128c))
-* **sync:** merge main into develop resolving legacy readme conflict ([14683bd](https://github.com/tupynambalucas-dev/platform/commit/14683bdc6b962c95eed3e9bba2c12030d60ee0cb))
-
-
-### Dependencies
-
-* The following workspace dependencies were updated
-  * dependencies
-    * @tupynambalucas-dev/studio-assets bumped to 1.2.0
-  * devDependencies
-    * @tupynambalucas-dev/shared-config bumped to 1.2.0
-
-## [1.1.0](https://github.com/tupynambalucas-dev/platform/compare/renderer-v1.0.0...renderer-v1.1.0) (2026-11-28)
-
-
-### Features & Capabilities
-
-* Add architecture plan for native Linux migration using Docker Engine, k3d, and Headlamp ([3b64505](https://github.com/tupynambalucas-dev/platform/commit/3b64505c01081e4fa6964329188949e15e5ed529))
-* Add portal configuration file for project-specific constants ([3b64505](https://github.com/tupynambalucas-dev/platform/commit/3b64505c01081e4fa6964329188949e15e5ed529))
-* Create migration plan for native Linux workspace using WSL2 and Podman ([3b64505](https://github.com/tupynambalucas-dev/platform/commit/3b64505c01081e4fa6964329188949e15e5ed529))
-* Establish plugin-expert skill for creating and updating Antigravity plugins ([3b64505](https://github.com/tupynambalucas-dev/platform/commit/3b64505c01081e4fa6964329188949e15e5ed529))
-* **hub:** align studio and cortex packages with enterprise scopes ([a0f878c](https://github.com/tupynambalucas-dev/platform/commit/a0f878cfd9ddb6ccef788864937d5ce8603ea6d2))
-* implement collections architecture refactoring plan ([05a6337](https://github.com/tupynambalucas-dev/platform/commit/05a6337b5ae4d3ca5a4e486b07b89ea687d7ff64))
-* Implement variables refactor plan to eliminate global config and replace tokens with actual values ([3b64505](https://github.com/tupynambalucas-dev/platform/commit/3b64505c01081e4fa6964329188949e15e5ed529))
-* Introduce cortex-fallback plugin for local execution of MCPs when AgentGateway is offline ([3b64505](https://github.com/tupynambalucas-dev/platform/commit/3b64505c01081e4fa6964329188949e15e5ed529))
-* **observability:** add Grafana, Loki, Tempo, and Prometheus configurations ([bc6c5c1](https://github.com/tupynambalucas-dev/platform/commit/bc6c5c19ca6868842dd8cca879d679521e297d93))
-
-
-### Refactoring & Internal Architecture
-
-* **k8s:** implement multi-cluster isolation, tunnel separation, and workspace readiness ([113373b](https://github.com/tupynambalucas-dev/platform/commit/113373b775d562de86ba93d3cc394f8a929bed20))
-* **renderer:** isolate platform readme template to repository scope ([102f138](https://github.com/tupynambalucas-dev/platform/commit/102f1381e8c2fa6e05cb18f0c4f62cb829a74cfb))
-
-
-### Documentation & Specifications
-
-* Add Cortex Fallback Rules documentation for fallback MCP tools usage ([3b64505](https://github.com/tupynambalucas-dev/platform/commit/3b64505c01081e4fa6964329188949e15e5ed529))
-* Create Antigravity plugin reference documentation detailing structure and management ([3b64505](https://github.com/tupynambalucas-dev/platform/commit/3b64505c01081e4fa6964329188949e15e5ed529))
-* Define complete specification for Agent Skills format and structure ([3b64505](https://github.com/tupynambalucas-dev/platform/commit/3b64505c01081e4fa6964329188949e15e5ed529))
-* dynamically update code of conduct ([807b215](https://github.com/tupynambalucas-dev/platform/commit/807b215832eea6f1785cd1753b1530c3fec684ce))
-* dynamically update code of conduct ([1f62223](https://github.com/tupynambalucas-dev/platform/commit/1f62223f422c6af2931afefbce534ad2a79bf501))
-* dynamically update code of conduct ([155f058](https://github.com/tupynambalucas-dev/platform/commit/155f05890baa136ba0ccaec08e9491b577f7e283))
-* dynamically update code of conduct ([7c408b6](https://github.com/tupynambalucas-dev/platform/commit/7c408b6bafa32c61c6f2407fd7b6736fa89758c9))
-* dynamically update code of conduct ([29556b8](https://github.com/tupynambalucas-dev/platform/commit/29556b8e2172b8dab174964d2dc109549af9e55b))
-* dynamically update code of conduct ([8da9690](https://github.com/tupynambalucas-dev/platform/commit/8da96907b599dc32e681da7e17996eb3c29210f3))
-* dynamically update code of conduct ([bd3621a](https://github.com/tupynambalucas-dev/platform/commit/bd3621a6760b741062a82f3d2a77f92335ffd14e))
-* dynamically update code of conduct ([59c73e3](https://github.com/tupynambalucas-dev/platform/commit/59c73e32181750a377c4ed112c55a79437b87e55))
-* dynamically update license ([6c0c6f8](https://github.com/tupynambalucas-dev/platform/commit/6c0c6f86775862c529d5dabfc9b6719c629eff4e))
-* dynamically update license ([da5ff50](https://github.com/tupynambalucas-dev/platform/commit/da5ff50e19f2a964ad2dedc07e4c371b23b5fc19))
-* dynamically update license ([3908928](https://github.com/tupynambalucas-dev/platform/commit/3908928cc9e6070e34ce4a8a063188fdbb97dc4c))
-* dynamically update license ([46979aa](https://github.com/tupynambalucas-dev/platform/commit/46979aafc8d11f0b2197002cdb59bbaece3f19c5))
-* dynamically update license ([4174f5e](https://github.com/tupynambalucas-dev/platform/commit/4174f5ea46c316b820be6c59ee27a375bf0f7789))
-* dynamically update license ([7bb6539](https://github.com/tupynambalucas-dev/platform/commit/7bb653969e57b3c80f89d1a7d26ebfc27d0e76bb))
-* dynamically update license ([752cc13](https://github.com/tupynambalucas-dev/platform/commit/752cc138cd063683fe89f5ed9971696aa9528b75))
-* dynamically update license ([f6f7016](https://github.com/tupynambalucas-dev/platform/commit/f6f70165f14975f86192e62c513ca186c2df2b3e))
-* dynamically update root profile readme ([bac4502](https://github.com/tupynambalucas-dev/platform/commit/bac4502efebf1f4fd804cfbecdb44bf2900b44dd))
-* dynamically update root profile readme ([b6323d3](https://github.com/tupynambalucas-dev/platform/commit/b6323d3dd71d2d26279e486486356d6711ceb930))
-* dynamically update root profile readme ([55b24fd](https://github.com/tupynambalucas-dev/platform/commit/55b24fdc34b5365386cd3829bc01c6395255f070))
-* dynamically update root profile readme ([90b052a](https://github.com/tupynambalucas-dev/platform/commit/90b052a6d17feff6d77cbead3550c9f140a189f4))
-* dynamically update root profile readme ([eb056a8](https://github.com/tupynambalucas-dev/platform/commit/eb056a874acb768b46cd20b659ffb9a6638c8274))
-* dynamically update root profile readme ([bf54a65](https://github.com/tupynambalucas-dev/platform/commit/bf54a650af4fd777e125d23dd0b5a37035d9ebca))
-* dynamically update root profile readme ([b127895](https://github.com/tupynambalucas-dev/platform/commit/b127895ad6df4ade45d1a55f342a999f9db73a5d))
-
-
-### Maintenance
-
-* **arch:** finalize enterprise infrastructure refactor and corporate workloads ([8777896](https://github.com/tupynambalucas-dev/platform/commit/877789606ff74ab48efaa24ed52ae2086a36a8fd))
-* **governance:** align licenses, k8s plugin, and redact secrets ([#33](https://github.com/tupynambalucas-dev/platform/issues/33)) ([0a759bd](https://github.com/tupynambalucas-dev/platform/commit/0a759bd8ff0db2b418d2ba091e59975a4f6a128c))
-* **sync:** merge main into develop resolving legacy readme conflict ([14683bd](https://github.com/tupynambalucas-dev/platform/commit/14683bdc6b962c95eed3e9bba2c12030d60ee0cb))
-
-
-### Dependencies
-
-* The following workspace dependencies were updated
-  * dependencies
-    * @tupynambalucas-dev/studio-assets bumped to 1.1.0
-  * devDependencies
-    * @tupynambalucas-dev/shared-config bumped to 1.1.0
+- **renderer:** isolate platform readme template to repository scope (@tupynambalucas) ([102f138](https://github.com/tupynambalucas-dev/platform/commit/102f1381e8c2fa6e05cb18f0c4f62cb829a74cfb))
+- **k8s:** implement multi-cluster isolation, tunnel separation, and workspace readiness (@tupynambalucas) ([113373b](https://github.com/tupynambalucas-dev/platform/commit/113373b775d562de86ba93d3cc394f8a929bed20))
+- update project references and configurations to monorepo structure (@tupynambalucas) ([2048d5c](https://github.com/tupynambalucas-dev/platform/commit/2048d5cf434183b9e64b12f4feeb3a7a8ed38333))
