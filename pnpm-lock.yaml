@@ -339,11 +339,11 @@ catalogs:
   plugins-stack:
     '@tupynambalucas-dev/agent-mesh':
       specifier: github:tupynambalucas-dev/agent-mesh
-      version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/d1a8b63eb671e14dbd5f092a3a6e9d132d3550f7
+      version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/461aa8bc7070a6396629ff1fa3211c24ca3b8e7e
   shared-stack:
     axios:
-      specifier: ^1.20.0
-      version: 1.20.0
+      specifier: ^1.22.0
+      version: 1.23.0
     date-fns:
       specifier: ^4.4.0
       version: 4.4.0
@@ -474,7 +474,7 @@ importers:
         version: 10.0.1(eslint@10.11.0(jiti@2.7.0)(supports-color@10.2.2))
       '@tupynambalucas-dev/agent-mesh':
         specifier: catalog:plugins-stack
-        version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/d1a8b63eb671e14dbd5f092a3a6e9d132d3550f7
+        version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/461aa8bc7070a6396629ff1fa3211c24ca3b8e7e
       '@tupynambalucas-dev/shared-config':
         specifier: workspace:*
         version: link:shared/config
@@ -807,7 +807,7 @@ importers:
         version: link:../../../hub/studio/assets
       axios:
         specifier: catalog:shared-stack
-        version: 1.20.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        version: 1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       date-fns:
         specifier: catalog:shared-stack
         version: 4.4.0
@@ -958,7 +958,7 @@ importers:
         version: link:../../../../studio/assets
       axios:
         specifier: catalog:shared-stack
-        version: 1.20.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        version: 1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       lucide-react:
         specifier: catalog:web-stack
         version: 1.53.0(@types/react@19.3.0)(react@19.3.0)
@@ -2765,9 +2765,9 @@ packages:
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
 
-  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/d1a8b63eb671e14dbd5f092a3a6e9d132d3550f7':
-    resolution: {gitHosted: true, integrity: sha512-J7aje9bLriPB0OsDTFeDhcghpZUlpbSXuLYix4/qYe0Z28UDe0uIrp+afa9UyXfsg8yR7wcVWaHFd4sekV2Htg==, tarball: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/d1a8b63eb671e14dbd5f092a3a6e9d132d3550f7}
-    version: 1.4.0
+  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/461aa8bc7070a6396629ff1fa3211c24ca3b8e7e':
+    resolution: {gitHosted: true, integrity: sha512-pY3//QnMaDVfhDmi5Yd6QxZvYMicoBUGEQa1H9tD5zkxKmybmEchPhbCo+DKbyVrZ6fVkIZtNvqDX1S2ZKrCTg==, tarball: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/461aa8bc7070a6396629ff1fa3211c24ca3b8e7e}
+    version: 1.5.0
 
   '@turbo/darwin-64@2.11.5':
     resolution: {integrity: sha512-KdY4y7BBjIisl+jAkb3FFaRjClGqHyaeHCcVcCT8LBzFFwUu6thgfxyRZAx0uL4KoxLmH+iOan8UhVf/aDDcaA==}
@@ -3304,6 +3304,9 @@ packages:
 
   axios@1.20.0:
     resolution: {integrity: sha512-r8aOh8j9cGKpgQAqpzrUHnSIc6a59Y3Xf/cv8sy1DrHCkZHzQGEuoq1tARk6qSyDdtQGSDgpb9kFlruzPvrgwg==}
+
+  axios@1.23.0:
+    resolution: {integrity: sha512-S/cGPf+AbgUwF3JU0/oGMEcYCKIcO7srHhHN+Y72g1cP/3pk/S0a7jF8plEXjc+d4QxmTshmK3m7tvSYnEYuCQ==}
 
   bail@2.0.2:
     resolution: {integrity: sha512-0xO6mYd7JB2YesxDKplafRpsiOzPt9V02ddPCLbY1xYGPOX24NTyN50qnUxgCPcSoYMhKpAuBTjQoRZCAkUDRw==}
@@ -7457,7 +7460,7 @@ snapshots:
       tailwindcss: 4.3.3
       vite: 8.3.4(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
 
-  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/d1a8b63eb671e14dbd5f092a3a6e9d132d3550f7': {}
+  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/461aa8bc7070a6396629ff1fa3211c24ca3b8e7e': {}
 
   '@turbo/darwin-64@2.11.5':
     optional: true
@@ -8047,6 +8050,15 @@ snapshots:
       form-data: 4.0.6
       https-proxy-agent: 5.0.1(supports-color@10.2.2)
       proxy-from-env: 2.1.0
+    transitivePeerDependencies:
+      - debug
+      - supports-color
+
+  axios@1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2):
+    dependencies:
+      follow-redirects: 1.16.2(debug@4.4.3(supports-color@10.2.2))
+      form-data: 4.0.6
+      https-proxy-agent: 5.0.1(supports-color@10.2.2)
     transitivePeerDependencies:
       - debug
       - supports-color
