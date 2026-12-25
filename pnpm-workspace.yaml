@@ -101,7 +101,7 @@ catalogs:
     '@marsidev/react-turnstile': ^1.6.1
     # Dev Dependencies
     '@vitejs/plugin-react-swc': ^4.3.3
-    '@vitejs/plugin-react': '^4.3.4'
+    '@vitejs/plugin-react': '^6.3.1'
     'lucide-react': ^1.48.0
     '@tailwindcss/vite': ^4.3.3
     '@types/react': ^19.3.0
