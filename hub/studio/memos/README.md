@@ -1,46 +1,49 @@
-# Memos Notes Platform
+# Memos Notes Platform (`platform/hub/studio/memos`)
 
-The `studio/memos` workspace contains the container build definition for the Memos self-hosted
-note-taking service running in the `studio` Kubernetes namespace of the tupynambalucas.dev monorepo.
+Container build definition for the Memos self-hosted note-taking service running in the `studio` Kubernetes namespace of the `tupynambalucas.dev` platform.
 
 ---
 
-## Technology Stack
+## 1. Technology Stack
 
 - **Base Image**: `neosmemo/memos:stable` (Alpine-based Go binary)
-- **Database**: Neon Serverless Postgres (external, via `MEMOS_DRIVER` + `MEMOS_DSN`)
+- **Database**: Neon Serverless Postgres (external, via `MEMOS_DRIVER=postgres` and `MEMOS_DSN`)
 - **Port**: `5230`
 - **Ingress Domain**: `memos-dev.tupynambalucas.dev`
 
 ---
 
-## Service Overview
+## 2. Service Overview
 
-| Service | Dockerfile                                               | Port   |
-| :------ | :------------------------------------------------------- | :----- |
-| `memos` | [services/memos/Dockerfile](./services/memos/Dockerfile) | `5230` |
+| Service | Dockerfile                                                 | Port   |
+| :------ | :--------------------------------------------------------- | :----- |
+| `memos` | [`services/memos/Dockerfile`](./services/memos/Dockerfile) | `5230` |
 
 ---
 
-## Getting Started
+## 3. Getting Started
 
-Memos starts automatically with the studio stack:
+Memos starts automatically with the Hub Kubernetes stack orchestrated by [`platform/k8s/`](../../../k8s/README.md):
 
 ```bash
-# Kubernetes development mode
-pnpm studio:dev
+# Deploy the full Kubernetes stack (including Studio services) via Skaffold
+pnpm infra:dev
 
-# Standalone Docker Compose mode
-pnpm studio:up
+# Tear down local cluster deployments
+pnpm infra:delete
 ```
 
 Access the Memos UI at `http://localhost:5230` or `http://memos-dev.tupynambalucas.dev`.
 
 ---
 
-## Kubernetes Manifests
+## 4. Kubernetes Manifests
 
-Deployment manifests are maintained in
-[infrastructure/manifests/studio-memos.yaml](../../infrastructure/manifests/studio-memos.yaml).
-Image names in that manifest are substituted by Skaffold using artifacts defined in
-[infrastructure/skaffold.yaml](../../infrastructure/skaffold.yaml).
+Deployment manifests, Kustomize overlays, and Skaffold artifact definitions for `studio-memos` are maintained in [`platform/k8s/`](../../../k8s/README.md) (`skaffold.hub.yaml`).
+
+---
+
+## 5. Navigation
+
+- [AGENTS.md](./AGENTS.md): Package-level AI agent context router.
+- [Studio Workspace](../README.md): Parent Studio documentation.

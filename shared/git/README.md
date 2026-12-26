@@ -1,11 +1,23 @@
-# Shared Git Utilities
+# Shared Git Utilities (`@tupynambalucas-dev/shared-git`)
 
-The @tupynambalucas-dev/shared-git workspace contains the standardized Git lifecycle scripts and TypeScript-based commit validation helpers for the platform repository.
+Standardized Git lifecycle scripts and cross-platform TypeScript commit validation helpers for the `tupynambalucas.dev` platform repository (`platform/shared/git`).
 
-## Directory Layout
+---
 
-- scripts/: Contains the cross-platform TypeScript scripts executed by repository root hooks (.husky/).
+## 1. Directory Layout
 
-## Features
+- **[scripts/](./scripts/)**: Cross-platform TypeScript scripts executed by repository root Git hooks (`.husky/`).
 
-- **TypeScript Tooling**: Hook scripts are written in TypeScript and executed via Node/tsx for seamless cross-platform execution (Windows/macOS/Linux).
+---
+
+## 2. Features
+
+- **Cross-Platform TypeScript Tooling**: Hook scripts are authored in TypeScript and executed via Node/`tsx` for identical behavior across Windows, macOS, and Linux.
+- **Zero Heavy Dependencies**: Keeps commit-time validation fast without bloating developer Git workflows.
+
+---
+
+## 3. Navigation
+
+- [AGENTS.md](./AGENTS.md): Package-level AI agent context router.
+- [Shared Context](../README.md): Parent subsystem documentation.

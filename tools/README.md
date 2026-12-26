@@ -1,30 +1,39 @@
-# Monorepo Developer Tools Workspace
+# Monorepo Developer Tools Workspace (`platform/tools`)
 
-This workspace centralizes the development utilities, git automation scripts, and GitHub CLI containerized workspaces.
-
----
-
-## 1. Directory Structure and Reference Maps
-
-The tools folder contains the following child workspaces:
-
-| Subspace           | Domain Purpose                                                       | Documentation Entry Points           | Scoped Agent Instructions            |
-| :----------------- | :------------------------------------------------------------------- | :----------------------------------- | :----------------------------------- |
-| **`github/`**      | Git version control CLI containers and repo-wide automation scripts. | [README.md](./github/README.md)      | [AGENTS.md](./github/AGENTS.md)      |
-| **`provisioner/`** | Workstation bootstrapping, WSL2 configuration and setup automation.  | [README.md](./provisioner/README.md) | [AGENTS.md](./provisioner/AGENTS.md) |
+Developer utilities, Git automation scripts, containerized GitHub CLI workspaces, and legacy workstation provisioning tooling for the `tupynambalucas.dev` platform.
 
 ---
 
-## 2. Directory Layout
+## 1. Directory Structure & Workspaces
 
-- **[github/](./github/)**: Git and GitHub CLI containerized workspaces and repository automation.
-- **[provisioner/](./provisioner/)**: Workstation bootstrapping, WSL2 configuration and local dev environment setup.
+| Subspace                         | Package Name                            | Documentation                                      | Domain Purpose                                                                            |
+| :------------------------------- | :-------------------------------------- | :------------------------------------------------- | :---------------------------------------------------------------------------------------- |
+| [`github/`](./github/)           | `@tupynambalucas-dev/tools-github`      | [`github/README.md`](./github/README.md)           | Git version control CLI containers and repo-wide automation scripts.                      |
+| [`provisioner/`](./provisioner/) | `@tupynambalucas-dev/tools-provisioner` | [`provisioner/README.md`](./provisioner/README.md) | Legacy workstation bootstrapping and WSL2 setup CLI (superseded by `foundation` `gh-tl`). |
 
 ---
 
-## 3. Global Orchestration Scripts
+## 2. Global Orchestration Scripts
 
-All operations are run from the monorepo root folder using workspace-scoped package managers:
+All operations run from the monorepo root using pnpm workspace scripts:
 
-- **Launch GitHub Tools**: `pnpm github:services:up` (Stops: `pnpm github:services:down`, Reset: `pnpm github:services:reset`)
-- **Launch Workstation Provisioner**: `pnpm provision` (Launches interactive setup CLI)
+```bash
+# Typecheck and lint tools workspaces
+pnpm tools:typecheck
+pnpm tools:lint
+
+# Manage containerized GitHub CLI services
+pnpm github:services:up
+pnpm github:services:down
+pnpm github:services:reset
+
+# Launch legacy workstation provisioner CLI
+pnpm provision
+```
+
+---
+
+## 3. Navigation
+
+- [AGENTS.md](./AGENTS.md): Layer-2 AI agent context router for Developer Tools.
+- [Platform Root](../README.md): Parent monorepo documentation.

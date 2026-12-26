@@ -1,35 +1,45 @@
 <context-hierarchy>
   <parent src="../AGENTS.md" type="global-rules" />
-  <system-instruction>
-    AGENT: You are operating in the corporate bounded context. If you have not read "../AGENTS.md" in this session, stop now and read it using your file-reading tools before proceeding.
-  </system-instruction>
 </context-hierarchy>
 
-# Bounded Context: corporate
+# Corporate Bounded Context Agent Context Router
 
-The `corporate/` workspace manages all public-facing products and services for the `tupynambalucas.dev` monorepo.
+Layer-2 context router for `platform/corporate`, managing public-facing company products, REST API (`corporate-api`), web client (`corporate-web`), and shared domain contracts (`corporate-core`).
 
 ## Verification Commands (Commands-First)
 
 ```bash
-pnpm --filter "./corporate/**" build
-pnpm --filter "./corporate/**" typecheck
+pnpm corporate:build
+pnpm corporate:typecheck
+pnpm corporate:lint
 ```
 
-## 1. Sub-Domains
+## Architectural Boundaries & Ubiquitous Language
 
-This context is divided into several sub-domains:
+- **Public-Facing Isolation**: Corporate services are strictly decoupled from internal `hub/` APIs and deploy to the isolated `k3d-corporate` cluster in local Kubernetes development (`k8s/skaffold.corporate.yaml`).
+- **Contract-First SSOT**: All DTOs, Zod validation schemas, and shared domain constants originate in `@tupynambalucas-dev/corporate-core` before consumption by `corporate-api` or `corporate-web`.
+- **Instance-Based Design**: Backend and frontend are structured for single-instance mastery with clean portability toward multi-tenant deployment.
 
-- [`packages/core/`](./packages/core/AGENTS.md): Shared logic, schemas, and contracts strictly for corporate products.
-- [`services/api/`](./services/api/AGENTS.md): Primary backend REST API (Fastify).
-- [`services/web/`](./services/web/AGENTS.md): Main company website and frontend application (Vite/React).
+## Bounded Context Navigation
 
-## 2. Constraints
+| Layer | Structural Unit    | Context Router                                         | Documentation                                          | Responsibility                                           |
+| :---: | :----------------- | :----------------------------------------------------- | :----------------------------------------------------- | :------------------------------------------------------- |
+| **2** | **Corporate Root** | [`AGENTS.md`](./AGENTS.md)                             | [`README.md`](./README.md)                             | Public-facing corporate bounded context routing.         |
+| **3** | **Corporate Core** | [`packages/core/AGENTS.md`](./packages/core/AGENTS.md) | [`packages/core/README.md`](./packages/core/README.md) | Zod schemas, constants, and shared TypeScript contracts. |
+| **3** | **Corporate API**  | [`services/api/AGENTS.md`](./services/api/AGENTS.md)   | [`services/api/README.md`](./services/api/README.md)   | Fastify 5 REST API with Mongoose, BullMQ, and Turnstile. |
+| **3** | **Corporate Web**  | [`services/web/AGENTS.md`](./services/web/AGENTS.md)   | [`services/web/README.md`](./services/web/README.md)   | React 19 + Vite SPA client with Zustand and CSS Modules. |
 
-- Corporate services MUST NOT access internal Hub APIs directly without proper authentication and routing.
-- All deployments are managed through the `k8s/` manifests, targeting the `k3d-corporate` cluster in local development.
-- The `portal/` documentation MUST adhere to the Diátaxis framework.
+## Operational & Security Guardrails
 
-## 3. Required Skill
+- **Cross-Context Isolation**: Corporate services MUST NOT call internal Hub APIs directly without explicit gateway authentication and routing.
+- **Turnstile & Auth**: Public authentication and contact endpoints enforce server-side Cloudflare Turnstile verification and constant-time credential checks.
+- **Secret Hygiene**: Resolve secrets via Infisical Cloud or git-ignored local `.env` files cloned from `*.env.example`.
 
-- **`docusaurus-expert`**: MUST be active when creating or modifying markdown documentation inside the `portal/` or `collections/` directories to ensure MDX syntax compliance.
+## Architectural Plans & Dual-Storage Matrix
+
+- Plans reside under `../.agents/plans/{pending,backlog,completed,superseded}/<slug>/` in `pt-BR`, mirrored identically in `<appDataDir>/brain/<conversation-id>/<slug>/`.
+
+## Required Skills
+
+- **Web & Security**: `turnstile-spin`, `infisical-vault-operator`, `modern-web-guidance`.
+- **Workspace & Docs**: `pnpm-workspace-architect`, `tsconfig-project-refs`, `readme-architect`.

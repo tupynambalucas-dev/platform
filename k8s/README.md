@@ -1,40 +1,52 @@
-# Tupynambalucas Kubernetes Orchestration
+# Tupynambalucas Kubernetes Orchestration (`@tupynambalucas-dev/k8s`)
 
-Centralized Kubernetes orchestration and GitOps deployment pipeline for the `tupynambalucas.dev` ecosystem.
+Centralized Kubernetes orchestration, Kustomize overlays, vendored Helm charts, and GitOps deployment pipeline for the `tupynambalucas.dev` platform (`platform/k8s`).
 
-## Overview
+---
 
-This workspace provides a unified, Kubernetes-native approach using **Skaffold** and **Kustomize**. It provisions real-time hot-reloading for local development across isolated `k3d` clusters and delivers scalable manifests for cloud environments.
+## 1. Overview & Prerequisites
 
-## Prerequisites
+This workspace provides a Kubernetes-native workflow using **Skaffold**, **Kustomize**, and **Helm** for local hot-reloading across isolated `k3d` clusters and declarative ArgoCD delivery in cloud environments.
+
+### Prerequisites
 
 - **k3d** (Docker-based Kubernetes)
 - **Skaffold** v4+
-- **Kubectl** & **Helm**
+- **kubectl** and **Helm**
 
-## Architecture
+---
 
-The infrastructure is split into two primary bounded contexts, deployed to independent clusters:
+## 2. Architecture
 
-1. **Hub (`k3d-hub`)**: The internal team environment containing observability (Grafana, Loki), AI tools (Cortex MCP, Memory), and design studios (Penpot, Memos).
-2. **Corporate (`k3d-corporate`)**: The public-facing products containing the main website, API, and knowledge base portal.
+The infrastructure is partitioned into two isolated bounded contexts deployed to independent clusters:
 
-## Running the Infrastructure
+1. **Hub (`k3d-hub`)**: Internal team environment hosting observability (Grafana, Loki, Prometheus, Tempo, OpenTelemetry), Traefik, Cloudflared, AI Cortex (AgentGateway, MCP guardrails, Memory), and Studio (Penpot, Memos).
+2. **Corporate (`k3d-corporate`)**: Public-facing products hosting the corporate API, web frontend, and knowledge base portal.
 
-Skaffold manages local development, building images directly into the shared k3d local registry and deploying via Kustomize overlays.
+### Directory Layout
 
-### Run Complete Infrastructure
+- `skaffold.yaml`, `skaffold.hub.yaml`, `skaffold.corporate.yaml`: Root and modular Skaffold orchestration profiles.
+- `manifests/`: Environment-agnostic base manifests (`namespaces/`, `hub/`, `corporate/`).
+- `charts/`: Vendored Helm charts (e.g., Traefik, AgentGateway).
+- `overlays/`: Kustomize overlays for `dev/`, `staging/`, and `prod/`.
+- `references/`: Authoritative GitOps (Helm/Kustomize) technical references.
 
-Starts both the Hub and Corporate clusters.
+---
+
+## 3. Running the Infrastructure
 
 ```bash
-cd k8s
-skaffold dev
+# Deploy the full Hub and Corporate infrastructure via root pnpm script
+pnpm infra:dev
+
+# Validate and build container images
+pnpm infra:build
+
+# Tear down local cluster deployments
+pnpm infra:delete
 ```
 
-### Run Modular Infrastructure
-
-Starts specific contexts to conserve local resources:
+To start a single cluster stack directly from `platform/k8s`:
 
 ```bash
 # Start only the internal Hub services
@@ -43,3 +55,10 @@ skaffold dev -f skaffold.hub.yaml
 # Start only the Corporate products
 skaffold dev -f skaffold.corporate.yaml
 ```
+
+---
+
+## 4. Navigation
+
+- [AGENTS.md](./AGENTS.md): Layer-2 AI agent context router and Kustomize/GitOps guardrails.
+- [Platform Root](../README.md): Parent monorepo documentation.

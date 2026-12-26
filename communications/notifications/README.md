@@ -1,8 +1,10 @@
-# `@tupynambalucas-dev/communications-notifications`
+# Communications Notifications Worker (`@tupynambalucas-dev/communications-notifications`)
 
 Stateless Cloudflare Worker (`tupynambalucas-communications-notifications`, routed at `https://notify.tupynambalucas.dev`) for `tupynambalucas.dev`.
 
-## Endpoints & RPC
+---
+
+## 1. Endpoints & RPC
 
 | Interface                              | Auth                                            | Behavior                                                                                                                                                                                                                 |
 | :------------------------------------- | :---------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -13,7 +15,9 @@ Stateless Cloudflare Worker (`tupynambalucas-communications-notifications`, rout
 | `WorkerEntrypoint.dispatchAlert()`     | Cloudflare Service Binding                      | Zero-latency internal RPC equivalent of `/api/notify`.                                                                                                                                                                   |
 | `WorkerEntrypoint.dispatchAppChange()` | Cloudflare Service Binding                      | Zero-latency internal RPC equivalent of `/api/notify/app-change`.                                                                                                                                                        |
 
-## Commands
+---
+
+## 2. Commands
 
 ```bash
 # Regenerate Cloudflare Workers binding types from wrangler.jsonc
@@ -26,3 +30,10 @@ pnpm --filter @tupynambalucas-dev/communications-notifications test
 pnpm --filter @tupynambalucas-dev/communications-notifications typecheck
 pnpm --filter @tupynambalucas-dev/communications-notifications lint
 ```
+
+---
+
+## 3. Navigation
+
+- [AGENTS.md](./AGENTS.md): Package-level AI agent context router.
+- [Communications Subsystem](../README.md): Parent subsystem documentation.

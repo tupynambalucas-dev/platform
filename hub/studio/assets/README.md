@@ -1,31 +1,42 @@
-# Studio Design System & Assets Package
+# Studio Design System & Assets (`@tupynambalucas-dev/studio-assets`)
 
-The `studio/assets` package (`@repo/studio/assets`) exports brand identity assets, design system tokens, CSS theme definitions, and React SVG icon components.
-
----
-
-## Package Contents
-
-- **[tokens/](./tokens/)**: CSS variables, color scales, and Tailwind theme configuration.
-- **[icons/](./icons/)**: React SVG icon library.
-- **[brand/](./brand/)**: SVG logos and identity mark source files.
-- **[three/](./three/)**: 3D scene assets.
-- **[assets-manifest.json](./assets-manifest.json)**: Asset inventory manifest.
+Publishable brand identity package exporting CSS design system tokens, theme definitions, typography, brand marks, 3D assets, and React SVG icon components (`platform/hub/studio/assets`).
 
 ---
 
-## Usage in Monorepo
+## 1. Package Contents
+
+- **[src/tokens/](./src/tokens/)**: CSS variables, color scales, and Tailwind theme configuration.
+- **[src/icons/](./src/icons/)**: React SVG icon library.
+- **[src/brand/](./src/brand/)**: SVG logos and identity mark source files.
+- **[src/fonts/](./src/fonts/)**: Brand typography font assets.
+- **[src/images/](./src/images/)**: Web-ready raster imagery.
+- **[src/three/](./src/three/)**: 3D scene assets.
+- **[src/assets-manifest.json](./src/assets-manifest.json)**: Canonical asset inventory manifest used by `@tupynambalucas-dev/studio-bucket`.
+
+---
+
+## 2. Usage in Monorepo
 
 Import styles and components directly in consuming applications:
 
 ```tsx
-import { IconGithub } from '@repo/studio/assets/icons';
-import '@repo/studio/assets/theme.css';
+import { IconGithub } from '@tupynambalucas-dev/studio-assets/icons';
+import '@tupynambalucas-dev/studio-assets/theme.css';
 ```
 
 ---
 
-## Development Scripts
+## 3. Development Scripts
 
-- `pnpm typecheck`: Validates TypeScript type compliance across assets and token exports.
-- `pnpm lint`: Runs ESLint checks.
+```bash
+pnpm --filter @tupynambalucas-dev/studio-assets typecheck
+pnpm --filter @tupynambalucas-dev/studio-assets lint
+```
+
+---
+
+## 4. Navigation
+
+- [AGENTS.md](./AGENTS.md): Package-level AI agent context router.
+- [Studio Workspace](../README.md): Parent Studio documentation.

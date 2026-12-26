@@ -1,26 +1,39 @@
-# Shared Configuration
+# Shared Configuration (`@tupynambalucas-dev/shared-config`)
 
-The @tupynambalucas-dev/shared-config workspace serves as the single source of truth (SSOT) for the tupynambalucas.dev identity, global code formatting rules, and TypeScript base configurations.
+Single Source of Truth (SSOT) for `tupynambalucas.dev` project metadata, global Prettier formatting rules, and base TypeScript compilation configurations (`platform/shared/config`).
 
-## Features
+---
 
-- **Project Metadata**: Managed in project.config.json, defining brand names, domains, and repository locations.
-- **Formatting**: Managed in prettierrc.json and .prettierignore. Consumed across the monorepo.
-- **TypeScript**: Managed in sconfig.base.json for base compilation standards.
+## 1. Features
 
-## Project Configuration
+- **Project Metadata**: Managed in `project.config.json`, defining brand names, domains, and repository locations.
+- **Formatting**: Managed in `prettierrc.json` and [`.prettierignore`](./.prettierignore), consumed across the monorepo.
+- **TypeScript**: Managed in `tsconfig.base.json` for shared compiler standards.
 
-The primary configuration is defined in project.config.json and consumed dynamically by UI workspaces, the Docusaurus engine, and infrastructure provisioning scripts.
+---
 
-`json
+## 2. Project Configuration
+
+`project.config.json` is consumed by UI workspaces, documentation tooling, and provisioning scripts:
+
+```json
 {
   "PROJECT_NAME": "...",
   "PROJECT_DOMAIN": "...",
   "GITHUB_ORG": "...",
   "GITHUB_REPO": "..."
 }
-`
+```
 
-## Architectural Role
+---
 
-This package is foundational and must remain devoid of cross-workspace dependencies. It ensures that the monorepo acts as a seamless, copy-pasteable template without hardcoded brand names scattered across the codebase.
+## 3. Architectural Role
+
+This package is strictly foundational and devoid of cross-workspace dependencies, keeping the monorepo clean and template-reusable without hardcoded brand identifiers scattered across services.
+
+---
+
+## 4. Navigation
+
+- [AGENTS.md](./AGENTS.md): Package-level AI agent context router.
+- [Shared Context](../README.md): Parent subsystem documentation.

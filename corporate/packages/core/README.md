@@ -1,65 +1,56 @@
-# @Tupynambalucas-hub/core - Community Contract Library
+# Corporate Core Contract Library (`@tupynambalucas-dev/corporate-core`)
 
-This package plays the fundamental role of **Single Source of Truth (SSOT)** for the community-based instances of the Tupynambá Lucas architecture. It centralizes data contracts, validation logic, and shared constants used exclusively by the **Instance-based** applications (`@Tupynambalucas-hub/api` and `@Tupynambalucas-hub/web`).
-
-## Architectural Role: Library (SSOT)
-
-The shared library ensures architectural consistency within each community instance:
-
-- **Unified Validation**: Provides Zod schemas specifically for the `@Tupynambalucas-hub/api` and `@Tupynambalucas-hub/web` applications of a community instance.
-- **Type Safety**: Inferred TypeScript types prevent model drift between the community's API (`@Tupynambalucas-hub/api`) and its management/shop portal (`@Tupynambalucas-hub/web`).
-- **Logical Separation**: This package is **not** shared with the global portal (`www`). Any shared logic required by the portal or future global services will be housed in dedicated packages to ensure strict separation of concerns.
+This package plays the fundamental role of **Single Source of Truth (SSOT)** for the corporate and community-based instances of the Tupynambalucas architecture. It centralizes data contracts, validation logic, locales, and shared constants used by `@tupynambalucas-dev/corporate-api` and `@tupynambalucas-dev/corporate-web`.
 
 ---
 
-## Directory Layout
+## 1. Architectural Role
 
-- **[src/schemas/](./src/schemas/)**: Central Zod schema definitions for request validation and type safety.
-- **[src/types/](./src/types/)**: Shared static TypeScript type mappings and configurations.
+The shared library ensures architectural consistency across corporate instance services:
 
----
-
-### Documentation
-
-Detailed technical documentation is available in our [Knowledge Base](https://docs.tupynambalucas.dev):
-
-- [Architecture Overview](https://docs.tupynambalucas.dev/docs/explanation/architecture-overview): SSOT principles and monorepo structure.
-- [Style Guide](https://docs.tupynambalucas.dev/docs/reference/styleguide): Coding standards and naming conventions.
+- **Unified Validation**: Provides Zod schemas specifically for `@tupynambalucas-dev/corporate-api` and `@tupynambalucas-dev/corporate-web`.
+- **Type Safety**: Inferred TypeScript types (`z.infer<>`) prevent model drift between the backend API and the management/shop web client.
+- **Logical Separation**: Keeps domain contracts decoupled from server, database, or browser runtimes.
 
 ---
 
-## Core Responsibilities
+## 2. Directory Layout
 
-The library provides centralized resources used by community-instance modules:
-
-1.  **Validation Schemas (Zod)**:
-    - Definitions for `User`, `Product`, `Cycle`, and `Auth` entities within a community.
-    - Ensures unified validation for instance-specific API Payloads and Frontend Forms.
-
-2.  **TypeScript Typing**:
-    - Static types inferred from Zod Schemas (`z.infer<>`).
-    - Prevents data model drift between `@Tupynambalucas-hub/api` and `@Tupynambalucas-hub/web`.
-
-3.  **Global Constants**:
-    - Shared configurations and fixed values (e.g., Cycle status codes).
+- **[src/schemas/](./src/schemas/)**: Central Zod schema definitions for request validation and type safety (`auth`, `cycle`, `product`, `user`).
+- **[src/locales/](./src/locales/)**: Shared localization strings (`pt-br.ts`).
+- **[src/constants.ts](./src/constants.ts)**: Shared configurations and fixed domain values.
+- **[src/index.ts](./src/index.ts)**: Main entrypoint exporting public schemas, inferred types, locales, and constants.
 
 ---
 
-## Development Flow
+## 3. Core Responsibilities
 
-To update data contracts:
+1. **Validation Schemas (Zod)**: Definitions for `User`, `Product`, `Cycle`, and `Auth` entities ensuring unified validation for API payloads and frontend forms.
+2. **TypeScript Typing**: Static types inferred from Zod schemas (`z.infer<>`) preventing drift between API and Web.
+3. **Global Constants**: Shared configurations and fixed values (e.g., Cycle status codes).
 
-1.  **Modify**: Edit schemas in `src/schemas`.
-2.  **Build**: Run compilation to propagate types:
-    ```bash
-    pnpm build
-    ```
-3.  **Refactor**: TypeScript will automatically identify drift in the `@Tupynambalucas-hub/api` or `@Tupynambalucas-hub/web` packages.
+Detailed technical documentation is available in the [Knowledge Base](https://docs.tupynambalucas.dev):
+
+- [Architecture Overview](https://docs.tupynambalucas.dev/docs/explanation/architecture-overview)
+- [Style Guide](https://docs.tupynambalucas.dev/docs/reference/styleguide)
 
 ---
 
-## Operations & Commands
+## 4. Development Flow & Commands
 
-- `pnpm build`: Compiles TS and generates declarations.
-- `pnpm dev`: Watch mode for real-time propagation.
-- `pnpm lint`: Source code standardization.
+To update data contracts, edit schemas in `src/schemas/`, compile to propagate types, and resolve any downstream TypeScript drift:
+
+```bash
+pnpm --filter @tupynambalucas-dev/corporate-core build
+pnpm --filter @tupynambalucas-dev/corporate-core dev
+pnpm --filter @tupynambalucas-dev/corporate-core typecheck
+pnpm --filter @tupynambalucas-dev/corporate-core lint
+pnpm --filter @tupynambalucas-dev/corporate-core clean
+```
+
+---
+
+## 5. Navigation
+
+- [AGENTS.md](./AGENTS.md): Package-level AI agent context router.
+- [Corporate Subsystem](../../README.md): Parent bounded context documentation.

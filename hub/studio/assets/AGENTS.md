@@ -1,14 +1,11 @@
 <context-hierarchy>
   <parent src="../../../AGENTS.md" type="global-rules" />
   <parent src="../AGENTS.md" type="bounded-context-rules" />
-  <system-instruction>
-    AGENT: You are operating in @tupynambalucas-dev/studio-assets (platform/hub/studio/assets). If you have not read "../../../AGENTS.md" and "../AGENTS.md" in this session, stop now and read them before proceeding. Global and subsystem constraints are mandatory.
-  </system-instruction>
 </context-hierarchy>
 
 # Studio Assets Package Agent Context Router (`@tupynambalucas-dev/studio-assets`)
 
-Layer-3 context router for `@tupynambalucas-dev/studio-assets`, the publishable brand assets, CSS design tokens (`tokens.css`, `theme.css`), and React SVG icons package distributed via GitHub Packages and mirrored to `tupynambalucas-studio-assets` R2 CDN.
+Layer-3 context router for `@tupynambalucas-dev/studio-assets`, the publishable brand assets, CSS design tokens (`tokens.css`, `theme.css`), and React SVG icons package distributed via GitHub Packages and mirrored to the `tupynambalucas-studio-assets` R2 CDN.
 
 ## Verification Commands (Commands-First)
 
@@ -17,19 +14,23 @@ pnpm --filter @tupynambalucas-dev/studio-assets typecheck
 pnpm --filter @tupynambalucas-dev/studio-assets lint
 ```
 
-## Navigation & Exports
+## Architectural Boundaries & Ubiquitous Language
 
-| Structural Unit   | Path                             | Responsibility                                                                  |
-| :---------------- | :------------------------------- | :------------------------------------------------------------------------------ |
-| **Package Docs**  | [`README.md`](./README.md)       | Token taxonomy, logo variants, and GitHub Packages consumption.                 |
-| **Manifest**      | [`package.json`](./package.json) | Public subpath exports (`./tokens.css`, `./theme.css`, `./logos/*`, `./icons`). |
-| **Source Assets** | [`src/`](./src/)                 | Brand SVGs, CSS variables, fonts, and manifest declarations.                    |
+- **Published Package Contract**: Export public CSS tokens, themes, logos, and icons via `package.json` subpath exports (`./tokens.css`, `./theme.css`, `./logos/*`, `./icons`) with `publishConfig.registry` targeting `https://npm.pkg.github.com`.
+- **Asset Inventory SSOT**: Maintain `src/assets-manifest.json` in sync with `src/{brand,fonts,icons,images,renderer,three,tokens}/` so `@tupynambalucas-dev/studio-bucket` syncs deterministically.
 
-## Operational Guardrails
+## Navigation Table
 
-- Keep `publishConfig.registry` pointed to `https://npm.pkg.github.com` and maintain backward-compatible subpath exports for `docs` and `corporate` consumers.
-- Never place raw creative source files (`.psd`, `.ai`, `.blend`) here; keep them in `../creative/` synced to private `tupynambalucas-studio-creative`.
+| Layer | Structural Unit   | Context Router                 | Documentation                  | Responsibility                                                      |
+| :---: | :---------------- | :----------------------------- | :----------------------------- | :------------------------------------------------------------------ |
+| **2** | **Studio Root**   | [`../AGENTS.md`](../AGENTS.md) | [`../README.md`](../README.md) | Parent Studio bounded context router.                               |
+| **3** | **Studio Assets** | [`AGENTS.md`](./AGENTS.md)     | [`README.md`](./README.md)     | Token taxonomy, brand SVGs, icons, and GitHub Packages consumption. |
+
+## Operational & Security Guardrails
+
+- **Backward Compatibility**: Preserve existing subpath exports consumed by `docs` and `corporate` workspaces; follow SemVer for any breaking token rename.
+- **No Raw Creative Sources**: Never place raw `.psd`, `.ai`, or `.blend` files here; keep them in `../creative/` synced to private `tupynambalucas-studio-creative`.
 
 ## Required Skills
 
-- `readme-architect`, `pnpm-workspace-architect`, `release-please-operator`.
+- **Workspace & Release**: `readme-architect`, `pnpm-workspace-architect`, `release-please-operator`.

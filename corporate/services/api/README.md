@@ -1,27 +1,25 @@
-# @Tupynambalucas-hub/api - Community Instance API
+# Corporate Instance API (`@tupynambalucas-dev/corporate-api`)
 
-This directory contains the core API for the Tupynambá Lucas system. In our architectural model, this is an **Instance-based Application**, meaning it is designed to be deployed specifically for each community (ecovillage, condominium, or tenant).
-
-## Architectural Role: Instance-based
-
-While the project currently focuses on "Single-Instance Mastery", the backend is built to support a future SaaS evolution:
-
-- **Isolation**: Each instance manages its own business logic, database connections, and community-specific workflows.
-- **Portability**: Designed to be containerized and scaled independently per tenant.
-- **Contract-Driven**: Strictly follows the data contracts defined in `@Tupynambalucas-hub/core`.
-
-### Documentation
-
-Detailed technical documentation is available in our [Knowledge Base](https://docs.tupynambalucas.dev):
-
-- [Architecture Overview](https://docs.tupynambalucas.dev/docs/explanation/architecture-overview): Technical decisions and domain modeling details.
-- [Style Guide](https://docs.tupynambalucas.dev/docs/reference/styleguide): Coding standards and conventions.
+Core Fastify 5 REST API for the Tupynambalucas corporate platform, designed as an **Instance-based Application** supporting containerized single-instance mastery and future multi-tenant SaaS evolution.
 
 ---
 
-## Project Structure
+## 1. Architectural Role
 
-The source code follows a domain-driven approach within the Fastify ecosystem:
+- **Isolation**: Each instance manages its own business logic, database connections, and community-specific workflows.
+- **Portability**: Containerized and independently scalable per tenant.
+- **Contract-Driven**: Strictly follows data contracts defined in `@tupynambalucas-dev/corporate-core`.
+
+Detailed technical documentation is available in the [Knowledge Base](https://docs.tupynambalucas.dev):
+
+- [Architecture Overview](https://docs.tupynambalucas.dev/docs/explanation/architecture-overview)
+- [Style Guide](https://docs.tupynambalucas.dev/docs/reference/styleguide)
+
+---
+
+## 2. Project Structure
+
+The source code follows a domain-driven layered model (`Controller -> Service -> Repository -> Model`):
 
 ```text
 src/
@@ -39,9 +37,9 @@ src/
 
 ---
 
-## Environment Configuration
+## 3. Environment Configuration
 
-Configure the variables in the `CORPORATE API` section of `k8s/.env` (template: `k8s/.env.example`). Key variables include:
+Configure variables in the `CORPORATE API` section of `k8s/.env` (template: `k8s/.env.example`) or inject via Infisical CLI:
 
 ```properties
 # Server
@@ -50,33 +48,42 @@ SERVER_HOST=localhost
 NODE_ENV=development
 
 # MongoDB (replica set enabled, enforcing canonical 'hubdb' name)
-MONGO_URI=mongodb://YOUR_MONGO_USER:YOUR_MONGO_PASSWORD@localhost:27017/hubdb?authSource=admin&replicaSet=rs0&directConnection=true
+MONGO_URI=mongodb://<YOUR_MONGO_USER>:<YOUR_MONGO_PASSWORD>@localhost:27017/hubdb?authSource=admin&replicaSet=rs0&directConnection=true
 
 # Redis (BullMQ)
 REDIS_HOST=localhost
 REDIS_PORT=6379
 
 # Auth & Session Secrets
-JWT_SECRET=your_jwt_secret_here
-SESSION_SECRET=your_session_secret_here
+JWT_SECRET=<YOUR_JWT_SECRET>
+SESSION_SECRET=<YOUR_SESSION_SECRET>
 USER_SESSION_KEY=EloInstance
 
 # Admin Seed
 ADMIN_USER_SEED=admin
-ADMIN_EMAIL_SEED=your-email@tupynambalucas.dev
-ADMIN_PASS_SEED=admin
+ADMIN_EMAIL_SEED=<YOUR_ADMIN_EMAIL>
+ADMIN_PASS_SEED=<YOUR_ADMIN_PASS>
 
 # External Services
-SENTRY_DSN=your_sentry_dsn_here
-TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+SENTRY_DSN=<YOUR_SENTRY_DSN>
+TURNSTILE_SECRET_KEY=<YOUR_TURNSTILE_SECRET_KEY>
 ```
 
 ---
 
-## Operation Scripts
+## 4. Operation Scripts
 
-- `pnpm dev`: Starts server in watch mode.
-- `pnpm build`: Transpiles TypeScript to `dist/`.
-- `pnpm start`: Executes the compiled application.
-- `pnpm typecheck`: Verifies type integrity.
-- `pnpm lint`: Executes code style verification.
+```bash
+pnpm --filter @tupynambalucas-dev/corporate-api dev
+pnpm --filter @tupynambalucas-dev/corporate-api build
+pnpm --filter @tupynambalucas-dev/corporate-api start
+pnpm --filter @tupynambalucas-dev/corporate-api typecheck
+pnpm --filter @tupynambalucas-dev/corporate-api lint
+```
+
+---
+
+## 5. Navigation
+
+- [AGENTS.md](./AGENTS.md): Package-level AI agent context router.
+- [Corporate Subsystem](../../README.md): Parent bounded context documentation.
