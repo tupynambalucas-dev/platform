@@ -267,8 +267,8 @@ catalogs:
       specifier: ^7.0.0
       version: 7.0.0
     ioredis:
-      specifier: 6.0.0
-      version: 6.0.0
+      specifier: 6.2.0
+      version: 6.2.0
     mongoose:
       specifier: ^9.12.2
       version: 9.13.6
@@ -339,11 +339,11 @@ catalogs:
   plugins-stack:
     '@tupynambalucas-dev/agent-mesh':
       specifier: github:tupynambalucas-dev/agent-mesh
-      version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/461aa8bc7070a6396629ff1fa3211c24ca3b8e7e
+      version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/be503a1b30ca8cf54388e02a40a322f4658eadcc
   shared-stack:
     axios:
       specifier: ^1.22.0
-      version: 1.23.0
+      version: 1.22.0
     date-fns:
       specifier: ^4.4.0
       version: 4.4.0
@@ -474,7 +474,7 @@ importers:
         version: 10.0.1(eslint@10.11.0(jiti@2.7.0)(supports-color@10.2.2))
       '@tupynambalucas-dev/agent-mesh':
         specifier: catalog:plugins-stack
-        version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/461aa8bc7070a6396629ff1fa3211c24ca3b8e7e
+        version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/be503a1b30ca8cf54388e02a40a322f4658eadcc
       '@tupynambalucas-dev/shared-config':
         specifier: workspace:*
         version: link:shared/config
@@ -734,7 +734,7 @@ importers:
         version: 6.0.0
       bullmq:
         specifier: catalog:api-stack
-        version: 6.3.11(ioredis@6.0.0(supports-color@10.2.2))
+        version: 6.3.11(ioredis@6.2.0(supports-color@10.2.2))
       dotenv:
         specifier: catalog:shared-stack
         version: 18.0.6
@@ -752,7 +752,7 @@ importers:
         version: 7.0.0(@fastify/swagger@9.9.1(supports-color@10.2.2))(fastify@5.12.10)(openapi-types@12.1.3)(zod@4.6.7)
       ioredis:
         specifier: catalog:api-stack
-        version: 6.0.0(supports-color@10.2.2)
+        version: 6.2.0(supports-color@10.2.2)
       mongoose:
         specifier: catalog:api-stack
         version: 9.13.6
@@ -807,7 +807,7 @@ importers:
         version: link:../../../hub/studio/assets
       axios:
         specifier: catalog:shared-stack
-        version: 1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        version: 1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       date-fns:
         specifier: catalog:shared-stack
         version: 4.4.0
@@ -958,7 +958,7 @@ importers:
         version: link:../../../../studio/assets
       axios:
         specifier: catalog:shared-stack
-        version: 1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        version: 1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       lucide-react:
         specifier: catalog:web-stack
         version: 1.53.0(@types/react@19.3.0)(react@19.3.0)
@@ -2000,8 +2000,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@ioredis/commands@2.0.0':
-    resolution: {integrity: sha512-vrx0AE/T0h7cRZwfo1M39Cr+ZhZrkf0V8mQN75wucKCxCLD9l/VX6no3gFvrLqD1IlG/1LtzWovqEw3t0Vr9zg==}
+  '@ioredis/commands@2.4.0':
+    resolution: {integrity: sha512-fyu7ZM5RvtsYZ3pz4DFlPqSGB3aoVD9ir0vL6/TLtRo8EMuC7f0Z+qGBskDkUL/gJs5fzelxityZAfNNUCrVrQ==}
 
   '@isaacs/cliui@8.0.2':
     resolution: {integrity: sha512-O8jcjabXaleOG9DQ0+ARXWZBTfnP4WNAqzuiJK7ll44AmxGKv/J2M4TPjxjY3znBCfvBXFzucm1twdyFybFqEA==}
@@ -2765,8 +2765,8 @@ packages:
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
 
-  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/461aa8bc7070a6396629ff1fa3211c24ca3b8e7e':
-    resolution: {gitHosted: true, integrity: sha512-pY3//QnMaDVfhDmi5Yd6QxZvYMicoBUGEQa1H9tD5zkxKmybmEchPhbCo+DKbyVrZ6fVkIZtNvqDX1S2ZKrCTg==, tarball: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/461aa8bc7070a6396629ff1fa3211c24ca3b8e7e}
+  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/be503a1b30ca8cf54388e02a40a322f4658eadcc':
+    resolution: {gitHosted: true, integrity: sha512-6hsVmVaO2a+3ZOugGpXbxJplfjQh7c0clhHO1l0qB+3websz4U5aJD+mNsS/6bxCs+qWFmJ9XQpa+5YGn2U7tw==, tarball: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/be503a1b30ca8cf54388e02a40a322f4658eadcc}
     version: 1.5.0
 
   '@turbo/darwin-64@2.11.5':
@@ -3305,8 +3305,8 @@ packages:
   axios@1.20.0:
     resolution: {integrity: sha512-r8aOh8j9cGKpgQAqpzrUHnSIc6a59Y3Xf/cv8sy1DrHCkZHzQGEuoq1tARk6qSyDdtQGSDgpb9kFlruzPvrgwg==}
 
-  axios@1.23.0:
-    resolution: {integrity: sha512-S/cGPf+AbgUwF3JU0/oGMEcYCKIcO7srHhHN+Y72g1cP/3pk/S0a7jF8plEXjc+d4QxmTshmK3m7tvSYnEYuCQ==}
+  axios@1.22.0:
+    resolution: {integrity: sha512-lVasoE0YvI6ep7jo1dAsukB7lV6VO7uqQZv03ylIc4g7Y2Vamnl0Fim+EBPgp24gUPgqbDXRAMvynAW4KK119g==}
 
   bail@2.0.2:
     resolution: {integrity: sha512-0xO6mYd7JB2YesxDKplafRpsiOzPt9V02ddPCLbY1xYGPOX24NTyN50qnUxgCPcSoYMhKpAuBTjQoRZCAkUDRw==}
@@ -3446,10 +3446,6 @@ packages:
   clsx@2.1.1:
     resolution: {integrity: sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA==}
     engines: {node: '>=6'}
-
-  cluster-key-slot@1.1.1:
-    resolution: {integrity: sha512-rwHwUfXL40Chm1r08yrhU3qpUvdVlgkKNeyeGPOxnW8/SyVDvgRaed/Uz54AqWNaTCAThlj6QAs3TZcKI0xDEw==}
-    engines: {node: '>=0.10.0'}
 
   color-convert@2.0.1:
     resolution: {integrity: sha512-RRECPsj7iu/xb5oKYcsFHSppFNnsj/52OVTRKb4zP5onXwVF3zVmmToNcOfGC+CRDpfK/U584fMg38ZHCaElKQ==}
@@ -4269,8 +4265,8 @@ packages:
     resolution: {integrity: sha512-5Hh7Y1wQbvY5ooGgPbDaL5iYLAPzMTUrjMulskHLH6wnv/A+1q5rgEaiuqEjB+oxGXIVZs1FF+R/KPN3ZSQYYg==}
     engines: {node: '>=12'}
 
-  ioredis@6.0.0:
-    resolution: {integrity: sha512-f+Dtubxfpf6KYFq7WVXJoOLn0bk4TJrMrN9SzeE+jrWrCWj7XX3fA6vkryafhADX+GMymRxgDJDOI33COkJc0w==}
+  ioredis@6.2.0:
+    resolution: {integrity: sha512-83CkI1bvtxX/Cw02kXUpLe4vrc5UX1N4q3iQawwXTiM2/+G0zSzkvUrTxn8fW4dCuWe5yDOd/HoYfmGLtk4Nfg==}
     engines: {node: '>=20.0.0'}
 
   ip-address@10.7.7:
@@ -6843,7 +6839,7 @@ snapshots:
   '@img/sharp-win32-x64@0.35.5':
     optional: true
 
-  '@ioredis/commands@2.0.0': {}
+  '@ioredis/commands@2.4.0': {}
 
   '@isaacs/cliui@8.0.2':
     dependencies:
@@ -7460,7 +7456,7 @@ snapshots:
       tailwindcss: 4.3.3
       vite: 8.3.4(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
 
-  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/461aa8bc7070a6396629ff1fa3211c24ca3b8e7e': {}
+  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/be503a1b30ca8cf54388e02a40a322f4658eadcc': {}
 
   '@turbo/darwin-64@2.11.5':
     optional: true
@@ -8054,7 +8050,7 @@ snapshots:
       - debug
       - supports-color
 
-  axios@1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2):
+  axios@1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2):
     dependencies:
       follow-redirects: 1.16.2(debug@4.4.3(supports-color@10.2.2))
       form-data: 4.0.6
@@ -8110,7 +8106,7 @@ snapshots:
 
   buffer-from@1.1.2: {}
 
-  bullmq@6.3.11(ioredis@6.0.0(supports-color@10.2.2)):
+  bullmq@6.3.11(ioredis@6.2.0(supports-color@10.2.2)):
     dependencies:
       cron-parser: 5.10.1
       msgpackr: 2.1.0
@@ -8118,7 +8114,7 @@ snapshots:
       semver: 7.8.5
       tslib: 2.8.1
     optionalDependencies:
-      ioredis: 6.0.0(supports-color@10.2.2)
+      ioredis: 6.2.0(supports-color@10.2.2)
 
   cacheable@2.5.0:
     dependencies:
@@ -8175,8 +8171,6 @@ snapshots:
       wrap-ansi: 7.0.0
 
   clsx@2.1.1: {}
-
-  cluster-key-slot@1.1.1: {}
 
   color-convert@2.0.1:
     dependencies:
@@ -9094,10 +9088,9 @@ snapshots:
 
   internmap@2.0.3: {}
 
-  ioredis@6.0.0(supports-color@10.2.2):
+  ioredis@6.2.0(supports-color@10.2.2):
     dependencies:
-      '@ioredis/commands': 2.0.0
-      cluster-key-slot: 1.1.1
+      '@ioredis/commands': 2.4.0
       debug: 4.4.3(supports-color@10.2.2)
       denque: 2.1.0
       redis-errors: 1.2.0
