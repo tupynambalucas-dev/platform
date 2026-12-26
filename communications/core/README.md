@@ -1,8 +1,10 @@
-# `@tupynambalucas-dev/communications-core`
+# Communications Core (`@tupynambalucas-dev/communications-core`)
 
 Pure TypeScript Shared Kernel for the `tupynambalucas.dev` edge communications subsystem (`platform/communications/core/`).
 
-## Exports
+---
+
+## 1. Exports
 
 - **`CORPORATE_EMAILS`**: Canonical `en-US` inbound and outbound addresses for `tupynambalucas.dev` (`contact@`, `contato@`, `privacy@`, `legal@`, `terms@`, `security@`, `support@`, `no-reply@`, `alerts@`).
 - **`ContactFormSchema`**: Public contact form payload with Cloudflare Turnstile response token.
@@ -11,10 +13,19 @@ Pure TypeScript Shared Kernel for the `tupynambalucas.dev` edge communications s
 - **`PlatformAlertSchema`**: Cross-repository alert payload routed to `contact`, `identity`, `security`, or `deploys`.
 - **`AppDriftPointerAlertSchema`**: Zero-leakage pointer contract for GitHub App and Google Cloud OAuth App drift notifications linking exclusively to `https://identity-portal.tupynambalucas.dev/apps/<slug>/drift`.
 
-## Scripts
+---
+
+## 2. Scripts
 
 ```bash
 pnpm --filter @tupynambalucas-dev/communications-core build
 pnpm --filter @tupynambalucas-dev/communications-core typecheck
 pnpm --filter @tupynambalucas-dev/communications-core lint
 ```
+
+---
+
+## 3. Navigation
+
+- [AGENTS.md](./AGENTS.md): Package-level AI agent context router.
+- [Communications Subsystem](../README.md): Parent subsystem documentation.

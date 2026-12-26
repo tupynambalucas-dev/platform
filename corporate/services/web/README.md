@@ -1,27 +1,25 @@
-# @Tupynambalucas-hub/web - Community Instance UI
+# Corporate Instance Web UI (`@tupynambalucas-dev/corporate-web`)
 
-This module comprises the user interface for the Tupynambá Lucas platform. In our architectural model, this is an **Instance-based Application**, providing the specific Shop and Administrative Dashboard for each community (ecovillage, condominium, or tenant).
-
-## Architectural Role: Instance-based
-
-While the project currently focuses on "Single-Instance Mastery", the frontend is built to support a future SaaS evolution:
-
-- **Tailored Experience**: Each community instance receives a customized interface based on local configurations.
-- **Client-Side Isolation**: Manages the state, authentication, and interactions for a single tenant instance.
-- **Contract-Driven**: Strictly follows the data contracts and UI tokens defined in `@Tupynambalucas-hub/core` and the design system.
-
-### Documentation
-
-Detailed technical documentation is available in our [Knowledge Base](https://docs.tupynambalucas.dev):
-
-- [Architecture Overview](https://docs.tupynambalucas.dev/docs/explanation/architecture-overview): Technical decisions and stack details.
-- [Style Guide](https://docs.tupynambalucas.dev/docs/reference/styleguide): UI patterns and React 19 standards.
+React 19 + Vite Single Page Application providing the public website, shop, and administrative dashboard for the Tupynambalucas corporate platform.
 
 ---
 
-## Directory Structure
+## 1. Architectural Role
 
-The source code is organized by _Features_, promoting cohesion and modularity:
+- **Tailored Experience**: Each community instance receives a customized interface driven by local configurations.
+- **Client-Side Isolation**: Manages state, authentication, and interactions for a single tenant instance.
+- **Contract-Driven**: Strictly follows data contracts defined in `@tupynambalucas-dev/corporate-core` and canonical design tokens.
+
+Detailed technical documentation is available in the [Knowledge Base](https://docs.tupynambalucas.dev):
+
+- [Architecture Overview](https://docs.tupynambalucas.dev/docs/explanation/architecture-overview)
+- [Style Guide](https://docs.tupynambalucas.dev/docs/reference/styleguide)
+
+---
+
+## 2. Directory Structure
+
+The source code follows a DDD + Feature-Sliced Design (FSD) hybrid layout:
 
 ```text
 src/
@@ -42,32 +40,33 @@ src/
 
 ---
 
-## Environment Configuration
+## 3. Environment Configuration
 
-Create a `.env` file in this directory:
+Create a git-ignored `.env` file in this directory (or inject via Infisical CLI):
 
 ```properties
-VITE_TURNSTILE_SITE_KEY=your_cloudflare_site_key
+VITE_TURNSTILE_SITE_KEY=<YOUR_CLOUDFLARE_SITE_KEY>
 ```
 
 ---
 
-## Local Development
-
-To run the frontend in isolation:
+## 4. Development & Build Scripts
 
 ```bash
-pnpm dev
-```
+# Start local Vite development server at http://localhost:5173
+pnpm --filter @tupynambalucas-dev/corporate-web dev
 
-Accessible at `http://localhost:5173`.
+# Build static optimized assets (served by Nginx in container deployments)
+pnpm --filter @tupynambalucas-dev/corporate-web build
+
+# Validate types and lint rules
+pnpm --filter @tupynambalucas-dev/corporate-web typecheck
+pnpm --filter @tupynambalucas-dev/corporate-web lint
+```
 
 ---
 
-## Build and Deploy
+## 5. Navigation
 
-```bash
-pnpm build
-```
-
-Production artifacts are served by **Nginx** in the containerized environment.
+- [AGENTS.md](./AGENTS.md): Package-level AI agent context router.
+- [Corporate Subsystem](../../README.md): Parent bounded context documentation.

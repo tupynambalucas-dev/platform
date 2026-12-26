@@ -1,10 +1,10 @@
-# Cortex Memory Core Package
+# Cortex Memory Core (`@tupynambalucas-dev/cortex-memory-core`)
 
-The `cortex/memory/packages/core` workspace contains the shared TypeScript types, interfaces, Data Transfer Objects (DTOs), and Zod validation schemas (`@repo/cortex/memory-core`) for the Cortex Memory Subsystem.
+Shared TypeScript types, interfaces, Data Transfer Objects (DTOs), and Zod validation schemas for the Cortex Memory Subsystem (`platform/hub/cortex/memory/packages/core`).
 
 ---
 
-## Technology Stack
+## 1. Technology Stack
 
 - **Language**: TypeScript
 - **Validation**: Zod
@@ -12,7 +12,7 @@ The `cortex/memory/packages/core` workspace contains the shared TypeScript types
 
 ---
 
-## Package Structure
+## 2. Package Structure
 
 - **[src/types/](./src/types/)**: Domain interfaces for memory entities, search results, chat sessions, and graph relations.
 - **[src/schemas/](./src/schemas/)**: Zod validation schemas for API request payloads and entity structures.
@@ -20,9 +20,18 @@ The `cortex/memory/packages/core` workspace contains the shared TypeScript types
 
 ---
 
-## Development Scripts
+## 3. Development Scripts
 
-- `pnpm build`: Compiles TypeScript source into JavaScript and type definitions in `dist/`.
-- `pnpm clean`: Cleans build output and TypeScript caches.
-- `pnpm typecheck`: Executes TypeScript type checking without emitting files.
-- `pnpm lint`: Runs ESLint validation.
+```bash
+pnpm --filter @tupynambalucas-dev/cortex-memory-core build
+pnpm --filter @tupynambalucas-dev/cortex-memory-core clean
+pnpm --filter @tupynambalucas-dev/cortex-memory-core typecheck
+pnpm --filter @tupynambalucas-dev/cortex-memory-core lint
+```
+
+---
+
+## 4. Navigation
+
+- [AGENTS.md](./AGENTS.md): Package-level AI agent context router.
+- [Cortex Memory Subsystem](../../README.md): Parent subsystem documentation.
