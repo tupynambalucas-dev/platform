@@ -1,56 +1,44 @@
 <context-hierarchy>
   <parent src="../AGENTS.md" type="global-rules" />
-  <system-instruction>
-    AGENT: You are operating in the shared bounded context. If you have not read "../AGENTS.md" in this session, stop now and read it using your file-reading tools before proceeding.
-  </system-instruction>
 </context-hierarchy>
 
-# Bounded Context: shared
+# Shared Kernel Agent Context Router (`platform/shared`)
 
-This file defines the domain rules, architecture, and workspace navigation for the Shared bounded context in the tupynambalucas.dev monorepo. This bounded context holds cross-workspace utilities, configurations, and Git hooks.
+Layer-2 context router for `platform/shared`, hosting foundational cross-workspace configuration presets (`config/`), the runtime-agnostic Generic Kernel (`core/`), and shared Git lifecycle scripts (`git/`).
 
 ## Verification Commands (Commands-First)
 
 ```bash
-pnpm --filter "./shared/*" build
-pnpm --filter "./shared/*" typecheck
+pnpm shared:typecheck
+pnpm shared:lint
+pnpm --filter @tupynambalucas-dev/shared-core test
 ```
 
----
+## Architectural Boundaries & Ubiquitous Language
 
-## 1. Bounded Context Navigation
+- **`Config`**: Centralized pure-JSON project metadata, Prettier rules, and base TypeScript configuration (`@tupynambalucas-dev/shared-config`).
+- **`Core`**: Published Language Generic Kernel (`@tupynambalucas-dev/shared-core`) providing Web Crypto HMAC-SHA256, Turnstile verification, secret redaction, Zero-Emoji sanitization, and strict Zod v4 envelopes.
+- **`Hook`**: Cross-platform TypeScript Git lifecycle scripts (`@tupynambalucas-dev/shared-git`).
+- **Unidirectional Dependency**: Packages under `shared/` MUST NEVER import from any sibling Bounded Context (`communications`, `corporate`, `hub`, `k8s`, `renderer`, `tools`).
 
-- **[config/](./config/AGENTS.md)**: Global formatting, TypeScript configuration, and project constants.
-- **[core/](./core/AGENTS.md)**: Generic Kernel (`@tupynambalucas-dev/shared-core`) providing Web Crypto HMAC-SHA256 verification, secret redaction, Zero-Emoji sanitization, and strict Zod v4 health/error/provider schemas.
-- **[git/](./git/AGENTS.md)**: Git lifecycle hooks and commit scripts.
+## Bounded Context Navigation
 
----
+| Layer | Structural Unit   | Context Router                           | Documentation                            | Responsibility                                                               |
+| :---: | :---------------- | :--------------------------------------- | :--------------------------------------- | :--------------------------------------------------------------------------- |
+| **2** | **Shared Root**   | [`AGENTS.md`](./AGENTS.md)               | [`README.md`](./README.md)               | Published Language and shared kernel governance.                             |
+| **3** | **Shared Config** | [`config/AGENTS.md`](./config/AGENTS.md) | [`config/README.md`](./config/README.md) | Global Prettier, TypeScript base configs, and `project.config.json`.         |
+| **3** | **Shared Core**   | [`core/AGENTS.md`](./core/AGENTS.md)     | [`core/README.md`](./core/README.md)     | Web Crypto, Turnstile, security sanitizers, and Zod v4 API/provider schemas. |
+| **3** | **Shared Git**    | [`git/AGENTS.md`](./git/AGENTS.md)       | [`git/README.md`](./git/README.md)       | Cross-platform TypeScript Git lifecycle hook scripts.                        |
 
-## 2. Ubiquitous Language
+## Operational & Security Guardrails
 
-The following terms MUST be used in all code, variables, schemas, comments, and documentation within this bounded context. Using synonyms or informal alternatives is forbidden.
+- **Zero Domain Pollution**: Never move domain-specific entities from `communications/`, `corporate/`, or `hub/` into `shared/`.
+- **Backward Compatibility**: `@tupynambalucas-dev/shared-core` and `@tupynambalucas-dev/shared-config` are published to GitHub Packages; follow SemVer for all export changes.
 
-| Term   | Definition                   | Forbidden Synonyms |
-| :----- | :--------------------------- | :----------------- |
-| Config | Centralized project settings | setup, variables   |
-| Hook   | Git lifecycle script         | trigger, event     |
+## Architectural Plans & Dual-Storage Matrix
 
----
+- Plans reside under `../.agents/plans/{pending,backlog,completed,superseded}/<slug>/` in `pt-BR`, mirrored identically in `<appDataDir>/brain/<conversation-id>/<slug>/`.
 
-## 3. Bounded Context Architecture
+## Required Skills
 
-`mermaid
-flowchart TD
-    direction TD
-    A["Shared Context"] --> B["config/"]
-    A --> C["git/"]
-    B -.-> D["Monorepo Workspaces"]
-    C -.-> E["Version Control System"]
-`
-
----
-
-## 4. Context Isolation Guardrails
-
-- MUST NOT import modules from any other bounded contexts.
-- MUST provide fully agnostic and generic utilities that apply globally.
+- **Workspace & Release**: `pnpm-workspace-architect`, `tsconfig-project-refs`, `release-please-operator`, `package-publish-operator`.

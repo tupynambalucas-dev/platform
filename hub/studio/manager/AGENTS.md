@@ -1,9 +1,6 @@
 <context-hierarchy>
   <parent src="../../../AGENTS.md" type="global-rules" />
   <parent src="../AGENTS.md" type="bounded-context-rules" />
-  <system-instruction>
-    AGENT: You are operating in @tupynambalucas-dev/studio-manager (platform/hub/studio/manager). If you have not read "../../../AGENTS.md" and "../AGENTS.md" in this session, stop now and read them before proceeding. Global and subsystem constraints are mandatory.
-  </system-instruction>
 </context-hierarchy>
 
 # Studio Assets Manager Agent Context Router (`@tupynambalucas-dev/studio-manager`)
@@ -15,23 +12,28 @@ Layer-3 context router for `@tupynambalucas-dev/studio-manager`, the Zero Trust 
 ```bash
 pnpm --filter @tupynambalucas-dev/studio-manager test
 pnpm --filter @tupynambalucas-dev/studio-manager typecheck
+pnpm --filter @tupynambalucas-dev/studio-manager lint
 pnpm --filter @tupynambalucas-dev/studio-manager build
 ```
 
-## Navigation & Entrypoints
+## Architectural Boundaries & Ubiquitous Language
 
-| Structural Unit   | Path                                 | Responsibility                                                                        |
-| :---------------- | :----------------------------------- | :------------------------------------------------------------------------------------ |
-| **Package Docs**  | [`README.md`](./README.md)           | Endpoints, Cloudflare Access setup, and deployment runbook.                           |
-| **Worker Config** | [`wrangler.jsonc`](./wrangler.jsonc) | Dual R2 bindings (`STUDIO_ASSETS`, `STUDIO_CREATIVE`) and Static Assets (`web/dist`). |
-| **Worker API**    | [`src/`](./src/)                     | RS256 JWKS Access JWT verifier, R2 upload/download/rename/delete, SHA-256 dedup.      |
-| **React 19 UI**   | [`web/`](./web/)                     | Drag-and-drop asset manager built with Vite + Tailwind v4.                            |
+- **Dual R2 Bindings**: `wrangler.jsonc` binds `STUDIO_ASSETS` (public CDN) and `STUDIO_CREATIVE` (strictly private raw sources) alongside Static Assets (`web/dist`).
+- **Worker API (`src/`)**: Handles RS256 JWKS Access JWT verification, R2 upload/download/rename/delete routes, and SHA-256 deduplication.
+- **React 19 UI (`web/`)**: Vite + Tailwind v4 drag-and-drop asset management interface compiled into static assets served by the Worker.
+
+## Navigation Table
+
+| Layer | Structural Unit    | Context Router                 | Documentation                  | Responsibility                                                                       |
+| :---: | :----------------- | :----------------------------- | :----------------------------- | :----------------------------------------------------------------------------------- |
+| **2** | **Studio Root**    | [`../AGENTS.md`](../AGENTS.md) | [`../README.md`](../README.md) | Parent Studio bounded context router.                                                |
+| **3** | **Studio Manager** | [`AGENTS.md`](./AGENTS.md)     | [`README.md`](./README.md)     | Zero Trust Worker API (`src/`), React 19 UI (`web/`), and `wrangler.jsonc` bindings. |
 
 ## Operational & Security Guardrails
 
-- NEVER disable `verifyCloudflareAccessJwt` in production or expose `tupynambalucas-studio-creative` on any public domain.
-- Keep `CLOUDFLARE_STUDIO_MANAGER_API_TOKEN` scoped strictly to `tupynambalucas-hub-studio-manager` (`ci-platform-hub-studio-deploy`).
+- **Mandatory JWT Verification**: NEVER disable `verifyCloudflareAccessJwt` in production or expose `tupynambalucas-studio-creative` on any public domain.
+- **Scoped Deploy Token**: Keep `CLOUDFLARE_STUDIO_MANAGER_API_TOKEN` scoped strictly to `tupynambalucas-hub-studio-manager` (`ci-platform-hub-studio-deploy`).
 
 ## Required Skills
 
-- `wrangler`, `workers-best-practices`, `cloudflare-one`, `modern-web-guidance`.
+- **Cloudflare & Web**: `wrangler`, `workers-best-practices`, `cloudflare-one`, `modern-web-guidance`.

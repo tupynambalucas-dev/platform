@@ -1,67 +1,37 @@
 <context-hierarchy>
-  <parent src="../../AGENTS.md" type="global-rules" />
+  <parent src="../../../AGENTS.md" type="global-rules" />
   <parent src="../AGENTS.md" type="bounded-context-rules" />
-  <system-instruction>
-    AGENT: You are operating in the memos bounded context. If you have not read "../../AGENTS.md" and "../AGENTS.md" in this session, stop now and read both files using your file-reading tools before proceeding.
-  </system-instruction>
 </context-hierarchy>
 
-# Local Context: Memos Notes Platform
+# Memos Notes Platform Agent Context Router (`platform/hub/studio/memos`)
 
-This workspace ([memos/](./)) contains the container build definition for the Memos self-hosted
+Layer-3 context router for the Memos self-hosted note-taking container definition deployed in the `studio` Kubernetes namespace (`port 5230`, backed by external Neon Serverless Postgres).
 
 ## Verification Commands (Commands-First)
 
 ```bash
-docker compose config
+pnpm infra:build
 ```
 
-note-taking service deployed in the `studio` namespace. Read [../AGENTS.md](../AGENTS.md) for the
-parent bounded context rules before operating here.
+## Architectural Boundaries & Ubiquitous Language
 
----
+- **Container Definition**: `services/memos/Dockerfile` wraps `neosmemo/memos:stable` (Alpine Go binary) with both `dev` and `prod` multi-stage targets.
+- **Skaffold Artifact Coupling**: The Skaffold artifact name `studio-memos` is coupled to Kubernetes manifests and Skaffold config under `../../../k8s/`; never rename without updating both.
+- **External Persistence**: Cluster deployments MUST set `MEMOS_DRIVER=postgres` pointing to Neon Serverless Postgres; SQLite is restricted to single-node local testing only.
 
-## 1. Directory Layout
+## Navigation Table
 
-- **[services/memos/](./services/memos/)**: Alpine Go binary container — [Dockerfile](./services/memos/Dockerfile), wraps `neosmemo/memos:stable`.
+| Layer | Structural Unit | Context Router                 | Documentation                  | Responsibility                                          |
+| :---: | :-------------- | :----------------------------- | :----------------------------- | :------------------------------------------------------ |
+| **2** | **Studio Root** | [`../AGENTS.md`](../AGENTS.md) | [`../README.md`](../README.md) | Parent Studio bounded context router.                   |
+| **3** | **Memos**       | [`AGENTS.md`](./AGENTS.md)     | [`README.md`](./README.md)     | `neosmemo/memos:stable` container build and guardrails. |
 
----
+## Operational & Security Guardrails
 
-## 2. Architecture
+- **Pinned Stable Tag**: Always use `neosmemo/memos:stable`; floating `latest` tags are forbidden.
+- **Non-Root Execution**: The upstream image runs as UID `10001` (`nonroot`); adding `USER root` is forbidden.
+- **Volume Mount Invariant**: Keep the data volume mounted at `/var/opt/memos` to preserve state across pod restarts.
 
-```mermaid
-graph LR
-  direction LR
-  subgraph "studio namespace"
-    M["memos\n(:5230)"]
-    DB[("Neon Postgres\n(external)")]
-  end
-  M -- "MEMOS_DRIVER=postgres" --> DB
-```
+## Required Skills
 
-### Service Mapping
-
-| Service | Dockerfile                                               | Port   | Upstream Image          |
-| :------ | :------------------------------------------------------- | :----- | :---------------------- |
-| `memos` | [services/memos/Dockerfile](./services/memos/Dockerfile) | `5230` | `neosmemo/memos:stable` |
-
----
-
-## 3. Dockerfile Guardrails
-
-- The Dockerfile MUST declare both `dev` and `prod` multi-stage targets.
-- The `stable` tag MUST be used. Floating `latest` is forbidden.
-- The Skaffold artifact name is `studio-memos`. MUST NOT be renamed without updating
-  `infrastructure/skaffold.yaml` and
-  `infrastructure/manifests/studio-memos.yaml`.
-
----
-
-## 4. Runtime Guardrails
-
-- `MEMOS_DRIVER` MUST be set to `postgres` in cluster deployments. The default SQLite driver is
-  forbidden outside of local single-node testing.
-- The data volume MUST be mounted at `/var/opt/memos` inside the container. Changing the mount
-  path breaks persistence across pod restarts.
-- The upstream image runs as non-root UID `10001` (`nonroot`). Adding a `USER root` instruction
-  to the Dockerfile is forbidden.
+- **Secrets & Workspace**: `infisical-vault-operator`, `router-architect`, `readme-architect`.

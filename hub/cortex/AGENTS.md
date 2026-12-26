@@ -1,96 +1,44 @@
 <context-hierarchy>
-  <parent src="../AGENTS.md" type="global-rules" />
-  <system-instruction>
-    AGENT: You are operating in the cortex bounded context. If you have not read "../AGENTS.md" in this session, stop now and read it using your file-reading tools before proceeding.
-  </system-instruction>
+  <parent src="../../AGENTS.md" type="global-rules" />
+  <parent src="../AGENTS.md" type="bounded-context-rules" />
 </context-hierarchy>
 
-# Bounded Context: cortex
+# AI Cortex Agent Context Router
 
-This document defines the domain rules, architecture, and workspace navigation for the AI Cortex bounded context in the tupynambalucas.dev monorepo.
+Layer-2 context router for `platform/hub/cortex`, consolidating Model Context Protocol (MCP) policy guardrails, developer inspection tooling, and the MongoDB Vector RAG memory subsystem.
 
 ## Verification Commands (Commands-First)
 
 ```bash
-pnpm --filter "./hub/cortex/**" typecheck
+pnpm cortex:typecheck
+pnpm cortex:lint
 ```
 
----
+## Architectural Boundaries & Ubiquitous Language
 
-## 1. Bounded Context Navigation
+- **`AgentGateway`**: Central Envoy-based MCP ingress proxy (port `8080`/`15000`, configured in `k8s/`) routing tool calls to downstream adapters.
+- **`Guardrail`**: Standalone ExtMCP gRPC policy processor (`mcp/guardrails`, port `9001`) validating and mutating `tools/call` payloads.
+- **`Memory`**: Self-hosted MongoDB 7.0 Replica Set (`rs0`) Vector RAG subsystem (`memory-api` port `3006`, `memory-web` port `9006`) storing episodic and semantic agent data.
+- **Infrastructure Separation**: Kubernetes manifests, Kustomize overlays, and `k8s/.env` templates live in `../../k8s/`, not inside `hub/cortex/`.
 
-- **`gateway/`**: AgentGateway ingress proxy, routing, CORS policies, and administrative telemetry.
-- **`infrastructure/`**: Kubernetes manifests, Kustomize overlays, Docker Compose profiles, and environment variables.
-- **[mcp/](./mcp/AGENTS.md)**: Model Context Protocol (MCP) data plane, ExtMCP gRPC guardrails, inspector, and service adapters.
-- **[memory/](./memory/AGENTS.md)**: Self-hosted MongoDB Vector RAG memory subsystem, Fastify API, and React Web dashboard.
+## Bounded Context Navigation
 
----
+| Layer | Structural Unit    | Context Router                           | Documentation                            | Responsibility                                                                      |
+| :---: | :----------------- | :--------------------------------------- | :--------------------------------------- | :---------------------------------------------------------------------------------- |
+| **2** | **Cortex Root**    | [`AGENTS.md`](./AGENTS.md)               | [`README.md`](./README.md)               | AI Cortex topology, port allocation, and ubiquitous language.                       |
+| **3** | **MCP Data Plane** | [`mcp/AGENTS.md`](./mcp/AGENTS.md)       | [`mcp/README.md`](./mcp/README.md)       | ExtMCP gRPC guardrails (`@tupynambalucas-dev/cortex-mcp-guardrails`) and inspector. |
+| **3** | **Vector Memory**  | [`memory/AGENTS.md`](./memory/AGENTS.md) | [`memory/README.md`](./memory/README.md) | MongoDB Vector RAG core contracts, Fastify API, and React dashboard.                |
 
-## 1.5. Ubiquitous Language
+## Operational & Security Guardrails
 
-| Term           | Definition                                                                      | Forbidden Synonyms |
-| :------------- | :------------------------------------------------------------------------------ | :----------------- |
-| `AgentGateway` | The central MCP ingress proxy routing tool calls to downstream adapters         | API gateway, proxy |
-| `MCP Tool`     | A registered function exposed by a downstream MCP service adapter               | endpoint, function |
-| `Guardrail`    | The ExtMCP gRPC policy processor validating and mutating tool call payloads     | middleware, filter |
-| `Memory`       | The MongoDB Vector RAG subsystem storing episodic and semantic agent data       | database, storage  |
-| `Persona`      | A static system prompt configuration defining an agent's behavior and expertise | role, profile      |
+- **Inspector Isolation**: MCP Inspector (`http://localhost:6274`) is for local debugging only and MUST NEVER be exposed in production environments.
+- **Secret Hygiene**: Centralize API keys (`FIRECRAWL_API_KEY`, `GITHUB_PERSONAL_ACCESS_TOKEN`, `CONTEXT7_API_KEY`) in Infisical Cloud or git-ignored `k8s/.env`.
 
----
+## Architectural Plans & Dual-Storage Matrix
 
-## 2. Bounded Context Architecture
+- Plans reside under `../../.agents/plans/{pending,backlog,completed,superseded}/<slug>/` in `pt-BR`, mirrored identically in `<appDataDir>/brain/<conversation-id>/<slug>/`.
 
-AI Cortex consolidates ingress routing, runtime policy guardrails, Model Context Protocol (MCP) tool adapters, and persistent vector memory into a unified topology deployed on Kubernetes via Skaffold and Kustomize.
+## Required Skills
 
-```mermaid
-flowchart TD
-  subgraph Ingress ["Ingress Layer"]
-    Traefik["Traefik Ingress Controller"]
-    AgentGW["AgentGateway (Port 8080 / 15000)"]
-    Traefik --> AgentGW
-  end
-
-  subgraph Policy ["Policy & Guardrails Layer"]
-    ExtMCP["ExtMCP Guardrails gRPC (Port 9001)"]
-    AgentGW <-->|tools/call & tools/list| ExtMCP
-  end
-
-  subgraph MCPDataPlane ["MCP Data Plane"]
-    MCPMem["mcp-memory (Port 8080)"]
-    MCPGH["mcp-github (Port 8080)"]
-    MCPFC["mcp-firecrawl (Port 8080)"]
-    MCPGraf["mcp-grafana (Port 8080)"]
-    MCPPw["mcp-playwright (Port 8080)"]
-    MCPC7["context7 (Cloud SaaS)"]
-    MCPInsp["mcp-inspector (Port 6274)"]
-
-    AgentGW --> MCPMem
-    AgentGW --> MCPGH
-    AgentGW --> MCPFC
-    AgentGW --> MCPGraf
-    AgentGW --> MCPPw
-    AgentGW --> MCPC7
-    MCPInsp --> AgentGW
-  end
-
-  subgraph MemorySubsystem ["Memory Subsystem"]
-    MemAPI["memory-api Fastify (Port 3006)"]
-    MemWeb["memory-web React (Port 9006)"]
-    MongoDB["mongodb-db ReplicaSet rs0 (Port 27017)"]
-
-    MCPMem --> MemAPI
-    MemWeb --> MemAPI
-    MemAPI --> MongoDB
-  end
-```
-
-### Port Allocation & Service Mapping
-
-| Service Name     | Internal Port | Host / Forwarded Port | Transport Protocol |
-| :--------------- | :------------ | :-------------------- | :----------------- |
-| `agentgateway`   | 443 / 15000   | 8080 / 15000          | Streamable HTTP    |
-| `mcp-guardrails` | 9001          | 9001                  | gRPC (ExtMCP)      |
-| `memory-api`     | 3006          | 3006                  | HTTP / REST        |
-| `memory-web`     | 9006          | 9006                  | HTTP (Vite/Nginx)  |
-
-See [`README.md`](./README.md) for extended architecture details and runbooks.
+- **Secrets & Workspace**: `infisical-vault-operator`, `pnpm-workspace-architect`, `tsconfig-project-refs`.
+- **Docs**: `router-architect`, `readme-architect`.

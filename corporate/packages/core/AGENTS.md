@@ -1,40 +1,39 @@
 <context-hierarchy>
   <parent src="../../../AGENTS.md" type="global-rules" />
   <parent src="../../AGENTS.md" type="bounded-context-rules" />
-  <system-instruction>
-    AGENT: You are operating in the core bounded context. If you have not read "../../../AGENTS.md" and "../../AGENTS.md" in this session, stop now and read both files using your file-reading tools before proceeding.
-  </system-instruction>
 </context-hierarchy>
 
-# Local Context: Instance Core Package
+# Corporate Core Agent Context Router (`@tupynambalucas-dev/corporate-core`)
 
-This package (`@Tupynambalucas-hub/core`) is the Single Source of Truth (SSOT) for data contracts, validation schemas, and TypeScript interfaces shared across the community instance stack.
+Layer-3 context router for the Single Source of Truth (SSOT) contract library providing Zod validation schemas, constants, locales, and inferred TypeScript types shared by `corporate-api` and `corporate-web`.
 
----
+## Verification Commands (Commands-First)
 
-## Local Architecture & Directory Map
+```bash
+pnpm --filter @tupynambalucas-dev/corporate-core build
+pnpm --filter @tupynambalucas-dev/corporate-core typecheck
+pnpm --filter @tupynambalucas-dev/corporate-core lint
+```
 
-- **[src/schemas/](./src/schemas/)**: Central Zod schema definitions for request validation and type safety (e.g. `user.schema.ts`, `product.schema.ts`, `cycle.schema.ts`).
-- **[src/index.ts](./src/index.ts)**: TypeScript type definitions and interfaces, both derived from Zod schemas (using `z.infer<typeof schema>`) and declared manually.
-- **[src/index.ts](./src/index.ts)**: Main entry point exporting all public interfaces, schemas, and constants.
+## Architectural Boundaries & Ubiquitous Language
 
----
+- **Core-First Contract Flow**: Declare new Zod schemas, DTOs, and constants in this package before referencing them in `@tupynambalucas-dev/corporate-api` or `@tupynambalucas-dev/corporate-web`.
+- **Schema Naming**: All Zod validation schemas MUST end with the suffix `Schema` (e.g., `UserDTOSchema`, `RegisterDTOSchema`), with static types derived via `z.infer<typeof ...>`.
+- **Zero Runtime Dependencies**: Never import database drivers, Fastify, React, or `process.env` into this package; keep it lightweight and platform-agnostic.
+- **Explicit Exports**: All exported functions and public APIs require explicit return types; downstream consumers MUST use `import type` for type-only imports.
 
-## Core Package Guardrails
+## Navigation Table
 
-1. **Schemas Naming**: All Zod validation schemas MUST end with the suffix `Schema` (e.g., `UserDTOSchema`, `RegisterDTOSchema`).
-2. **Core First**: You MUST declare new schemas, parameters, and contract types in this core library before using or referencing them in `@Tupynambalucas-hub/api` or `@Tupynambalucas-hub/web`.
-3. **Strict Return Types**: All exported functions or public APIs in this package must feature explicit return types.
-4. **No Runtime Dependencies**: Never import database drivers, server modules (like Fastify), or environment configuration variables into this package. It must remain a lightweight, platform-agnostic library.
-5. **Separated Type Imports**: When importing types from this package in downstream code, always use the `import type` statement separate from value imports.
+| Layer | Structural Unit    | Context Router                       | Documentation                        | Responsibility                                               |
+| :---: | :----------------- | :----------------------------------- | :----------------------------------- | :----------------------------------------------------------- |
+| **2** | **Corporate Root** | [`../../AGENTS.md`](../../AGENTS.md) | [`../../README.md`](../../README.md) | Parent Corporate bounded context router.                     |
+| **3** | **Corporate Core** | [`AGENTS.md`](./AGENTS.md)           | [`README.md`](./README.md)           | Zod schemas (`src/schemas/`), locales, and shared constants. |
 
----
+## Operational & Security Guardrails
 
-## Scoped Operations
+- **Validation Strictness**: Reject unknown or malformed fields at schema boundaries to prevent mass-assignment across API and Web consumers.
+- **No Secrets**: Never embed environment values, credentials, or tenant-specific secrets in shared constants.
 
-Run these scripts from the package directory or via pnpm filters:
+## Required Skills
 
-- `pnpm build` (or `pnpm --filter @Tupynambalucas-hub/core build`): Compiles TypeScript source files into `dist/`.
-- `pnpm dev`: Runs compilation in watch mode for development.
-- `pnpm clean`: Deletes build folders and compilation caches.
-- `pnpm typecheck`: Validates TypeScript type-safety in this package.
+- **Workspace & TypeScript**: `pnpm-workspace-architect`, `tsconfig-project-refs`.

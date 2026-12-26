@@ -1,31 +1,36 @@
 <context-hierarchy>
   <parent src="../../AGENTS.md" type="global-rules" />
   <parent src="../AGENTS.md" type="bounded-context-rules" />
-  <system-instruction>
-    AGENT: You are operating in the git bounded context. If you have not read "../../AGENTS.md" and "../AGENTS.md" in this session, stop now and read both files using your file-reading tools before proceeding.
-  </system-instruction>
 </context-hierarchy>
 
-# Local Context: Shared Git
+# Shared Git Agent Context Router (`@tupynambalucas-dev/shared-git`)
 
-This workspace ([git/](./)) contains Husky hook definitions and TypeScript scripts for Git lifecycle events. Read [../AGENTS.md](../AGENTS.md) for the parent bounded context rules before operating here.
+Layer-3 context router for `@tupynambalucas-dev/shared-git`, housing cross-platform TypeScript Git lifecycle hook scripts (`pre-commit`, `prepare-commit-msg`) executed via root repository hooks.
 
 ## Verification Commands (Commands-First)
 
 ```bash
 pnpm format:check
+pnpm shared:lint
 ```
 
----
+## Architectural Boundaries & Ubiquitous Language
 
-## 1. Directory Layout
+- **Cross-Platform TypeScript Hooks**: Author Git lifecycle scripts in TypeScript under `scripts/` (executed via Node/`tsx`) rather than OS-specific Bash scripts so Windows, macOS, and Linux behave identically.
+- **Lightweight Execution**: Keep hook scripts fast and dependency-free to avoid slowing down local Git commits.
 
-- **`husky/`**: Git lifecycle hook mappings (e.g., pre-commit, prepare-commit-msg).
-- **[scripts/](./scripts/)**: TypeScript files executed during Git hooks (e.g., pre-commit.ts, prepare-commit-msg.ts).
+## Navigation Table
 
----
+| Layer | Structural Unit | Context Router                 | Documentation                  | Responsibility                                        |
+| :---: | :-------------- | :----------------------------- | :----------------------------- | :---------------------------------------------------- |
+| **2** | **Shared Root** | [`../AGENTS.md`](../AGENTS.md) | [`../README.md`](../README.md) | Parent Shared Kernel bounded context router.          |
+| **3** | **Shared Git**  | [`AGENTS.md`](./AGENTS.md)     | [`README.md`](./README.md)     | Cross-platform TypeScript Git lifecycle hook scripts. |
 
-## 2. Coding Guardrails
+## Operational & Security Guardrails
 
-- MUST use .ts for lifecycle scripts rather than pure Bash to ensure cross-platform compatibility.
-- MUST NOT introduce heavy dependencies that slow down developer Git operations.
+- **Zero Secret Leakage**: Never log environment tokens or commit credentials from hook scripts.
+- **No Sibling Imports**: Keep hook utilities self-contained without importing from domain workspaces.
+
+## Required Skills
+
+- **Git & Repo**: `github-flow-operator`, `secret-leak-scanner`.
