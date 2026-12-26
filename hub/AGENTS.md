@@ -20,10 +20,10 @@ pnpm --filter "./hub/**" test
 
 This context is divided into several sub-domains:
 
-- `cortex/`: AI intelligence layer, including AgentGateway, MCP service integrations, and the Memory subsystem.
+- [`cortex/`](./cortex/AGENTS.md): AI intelligence layer, including AgentGateway, MCP service integrations, and the Memory subsystem.
 - `network/`: Internal routing and tunneling (e.g., Traefik, Cloudflared).
 - `observability/`: Telemetry and monitoring stacks (Grafana, Loki, Prometheus, Tempo, OpenTelemetry).
-- `studio/`: Collaborative design and knowledge tools (Penpot, Memos, and static brand assets).
+- [`studio/`](./studio/AGENTS.md): Collaborative design and knowledge tools (Penpot, Memos, and static brand assets).
 - `tools/`: Internal utilities and developer tooling (Headlamp, Turbocache).
 
 ## 2. Constraints

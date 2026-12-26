@@ -20,11 +20,9 @@ pnpm --filter "./corporate/**" typecheck
 
 This context is divided into several sub-domains:
 
-- `api/`: The primary backend REST API (Fastify).
-- `portal/`: The central knowledge base and documentation portal (Docusaurus).
-- `web/`: The main company website and frontend application (Vite/React).
-- `packages/`: Shared logic, schemas, and configurations strictly for corporate products.
-- `collections/`: Documentation content and assets structured for the portal.
+- [`packages/core/`](./packages/core/AGENTS.md): Shared logic, schemas, and contracts strictly for corporate products.
+- [`services/api/`](./services/api/AGENTS.md): Primary backend REST API (Fastify).
+- [`services/web/`](./services/web/AGENTS.md): Main company website and frontend application (Vite/React).
 
 ## 2. Constraints
 

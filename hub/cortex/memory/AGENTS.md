@@ -8,7 +8,7 @@
 
 # Local Context: Cortex Memory Subsystem
 
-This bounded context ([memory/](./)) orchestrates the self-hosted MongoDB Vector RAG memory
+This bounded context ([memory/](./)) orchestrates the self-hosted MongoDB Vector RAG memory subsystem, providing episodic chat history, documentation knowledge RAG, and relational associative memory planes for AI agents.
 
 ## Verification Commands (Commands-First)
 
@@ -16,20 +16,17 @@ This bounded context ([memory/](./)) orchestrates the self-hosted MongoDB Vector
 pnpm --filter "./hub/cortex/memory/**" typecheck
 ```
 
-subsystem, providing episodic chat history, documentation knowledge RAG, and relational
-associative memory planes for AI agents.
-
 ---
 
 ## 1. Local Architecture
 
-- [packages/core/](./packages/core/): Shared data models, TypeScript interfaces, and Zod schemas
+- [packages/core/](./packages/core/) ([`AGENTS.md`](./packages/core/AGENTS.md)): Shared data models, TypeScript interfaces, and Zod schemas
   (`@repo/cortex/memory-core`).
-- [services/api/](./services/api/): Fastify REST API backend executing MongoDB 7.0 `$vectorSearch`,
+- [services/api/](./services/api/) ([`AGENTS.md`](./services/api/AGENTS.md)): Fastify REST API backend executing MongoDB 7.0 `$vectorSearch`,
   auto docs sync, and data persistence (`@repo/cortex/memory-api`).
 - [services/mongodb/](./services/mongodb/): MongoDB 7.0 Replica Set (`rs0`) container
   configuration and initialization scripts.
-- [services/web/](./services/web/): Vite + React 19 + Tailwind CSS dashboard built with
+- [services/web/](./services/web/) ([`AGENTS.md`](./services/web/AGENTS.md)): Vite + React 19 + Tailwind CSS dashboard built with
   Feature-Sliced Design (`@repo/cortex/memory-web`).
 
 ---
