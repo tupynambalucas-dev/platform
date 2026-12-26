@@ -1,8 +1,8 @@
-# ---------------------------------------------------------------- #
+﻿# ---------------------------------------------------------------- #
 #  GLOBAL MONOREPO GITIGNORE
 # ---------------------------------------------------------------- #
 
-# --- Dependências & Gerenciadores de Pacote ---
+# --- DependÃªncias & Gerenciadores de Pacote ---
 node_modules/
 .pnpm-store/
 .vscode-test/
@@ -10,9 +10,9 @@ node_modules/
 # --- GitHub ---
 .github/workflows/disabled/
 # Nota: Em ambientes profissionais, o package-lock.json DEVE ser comitado
-# para garantir builds reprodutíveis. Removi a linha que o ignorava.
+# para garantir builds reprodutÃ­veis. Removi a linha que o ignorava.
 
-# --- Builds e Compilação (Frontend, Backend & Shared) ---
+# --- Builds e CompilaÃ§Ã£o (Frontend, Backend & Shared) ---
 dist/
 build/
 out/
@@ -21,7 +21,7 @@ coverage/
 .eslintcache
 # --- Arquivos (Frontend) ---
 
-# --- Ambiente e Segredos (CRÍTICO) ---
+# --- Ambiente e Segredos (CRÃTICO) ---
 # Ignores all env files (any name/suffix variation)
 .env
 *.env.*
@@ -41,7 +41,7 @@ mongo-keyfile
 *.pem
 *.key
 REGULATIONS_AND_GUIDELINES_STRATEGY.md
-# --- Logs e Diagnósticos ---
+# --- Logs e DiagnÃ³sticos ---
 logs/
 *.log
 npm-debug.log*
@@ -78,3 +78,6 @@ tupynambalucas-backup/
 generated/
 # Agent Plans Container (Ignored by Git, preserved for local @ attachment via .ignore / .rgignore)
 .agents/plans/
+
+# Local CLI Caches
+.cloudflare/
