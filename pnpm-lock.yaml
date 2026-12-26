@@ -222,8 +222,8 @@ catalogs:
       specifier: ^10.2.2
       version: 10.2.4
     '@fastify/one-line-logger':
-      specifier: ^2.2.0
-      version: 2.2.0
+      specifier: ^2.2.1
+      version: 2.2.1
     '@fastify/rate-limit':
       specifier: ^11.2.0
       version: 11.2.1
@@ -713,7 +713,7 @@ importers:
         version: 10.2.4
       '@fastify/one-line-logger':
         specifier: catalog:api-stack
-        version: 2.2.0
+        version: 2.2.1
       '@fastify/rate-limit':
         specifier: catalog:api-stack
         version: 11.2.1
@@ -1761,8 +1761,8 @@ packages:
   '@fastify/merge-json-schemas@0.2.1':
     resolution: {integrity: sha512-OA3KGBCy6KtIvLf8DINC5880o5iBlDX4SxzLQS8HorJAbqluzLRn80UXU0bxZn7UOFhFgpRJDasfwn9nG4FG4A==}
 
-  '@fastify/one-line-logger@2.2.0':
-    resolution: {integrity: sha512-uR50TEAqoT25E7x2VoKu41EJm6nXI42U3TLVmgqZSoiYxNEnQewhX8eAB2oGOFCXOmBrdxh1daSLRsT3o1vdyQ==}
+  '@fastify/one-line-logger@2.2.1':
+    resolution: {integrity: sha512-esnvG4KqQo6Jp7xpk6iav7XOva5Wd0BTfgHfppTUpmO0+Yh+lE4TsC5oVB9ExH3RBaGTVjF4mC8/ImJf8yL7Yw==}
 
   '@fastify/proxy-addr@5.1.1':
     resolution: {integrity: sha512-zv07Y9GEuDsJPegZoDFd4SDWaZOW8N2pa0GSrYmKpId/tjt1Hgo3BjZBVjdVpfVrHaA+Qv5jawtS2O50J5xM9g==}
@@ -6854,7 +6854,7 @@ snapshots:
     dependencies:
       dequal: 2.0.3
 
-  '@fastify/one-line-logger@2.2.0':
+  '@fastify/one-line-logger@2.2.1':
     dependencies:
       dateformat: 5.0.3
       pino-pretty: 13.2.0
