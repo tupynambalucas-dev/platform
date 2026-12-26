@@ -222,8 +222,8 @@ catalogs:
       specifier: ^10.2.2
       version: 10.2.4
     '@fastify/one-line-logger':
-      specifier: ^2.2.0
-      version: 2.2.0
+      specifier: ^2.2.1
+      version: 2.2.1
     '@fastify/rate-limit':
       specifier: ^11.2.0
       version: 11.2.1
@@ -339,11 +339,11 @@ catalogs:
   plugins-stack:
     '@tupynambalucas-dev/agent-mesh':
       specifier: github:tupynambalucas-dev/agent-mesh
-      version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/461aa8bc7070a6396629ff1fa3211c24ca3b8e7e
+      version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/be503a1b30ca8cf54388e02a40a322f4658eadcc
   shared-stack:
     axios:
       specifier: ^1.22.0
-      version: 1.23.0
+      version: 1.22.0
     date-fns:
       specifier: ^4.4.0
       version: 4.4.0
@@ -474,7 +474,7 @@ importers:
         version: 10.0.1(eslint@10.11.0(jiti@2.7.0)(supports-color@10.2.2))
       '@tupynambalucas-dev/agent-mesh':
         specifier: catalog:plugins-stack
-        version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/461aa8bc7070a6396629ff1fa3211c24ca3b8e7e
+        version: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/be503a1b30ca8cf54388e02a40a322f4658eadcc
       '@tupynambalucas-dev/shared-config':
         specifier: workspace:*
         version: link:shared/config
@@ -713,7 +713,7 @@ importers:
         version: 10.2.4
       '@fastify/one-line-logger':
         specifier: catalog:api-stack
-        version: 2.2.0
+        version: 2.2.1
       '@fastify/rate-limit':
         specifier: catalog:api-stack
         version: 11.2.1
@@ -807,7 +807,7 @@ importers:
         version: link:../../../hub/studio/assets
       axios:
         specifier: catalog:shared-stack
-        version: 1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        version: 1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       date-fns:
         specifier: catalog:shared-stack
         version: 4.4.0
@@ -958,7 +958,7 @@ importers:
         version: link:../../../../studio/assets
       axios:
         specifier: catalog:shared-stack
-        version: 1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        version: 1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       lucide-react:
         specifier: catalog:web-stack
         version: 1.53.0(@types/react@19.3.0)(react@19.3.0)
@@ -1761,8 +1761,8 @@ packages:
   '@fastify/merge-json-schemas@0.2.1':
     resolution: {integrity: sha512-OA3KGBCy6KtIvLf8DINC5880o5iBlDX4SxzLQS8HorJAbqluzLRn80UXU0bxZn7UOFhFgpRJDasfwn9nG4FG4A==}
 
-  '@fastify/one-line-logger@2.2.0':
-    resolution: {integrity: sha512-uR50TEAqoT25E7x2VoKu41EJm6nXI42U3TLVmgqZSoiYxNEnQewhX8eAB2oGOFCXOmBrdxh1daSLRsT3o1vdyQ==}
+  '@fastify/one-line-logger@2.2.1':
+    resolution: {integrity: sha512-esnvG4KqQo6Jp7xpk6iav7XOva5Wd0BTfgHfppTUpmO0+Yh+lE4TsC5oVB9ExH3RBaGTVjF4mC8/ImJf8yL7Yw==}
 
   '@fastify/proxy-addr@5.1.1':
     resolution: {integrity: sha512-zv07Y9GEuDsJPegZoDFd4SDWaZOW8N2pa0GSrYmKpId/tjt1Hgo3BjZBVjdVpfVrHaA+Qv5jawtS2O50J5xM9g==}
@@ -2765,8 +2765,8 @@ packages:
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
 
-  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/461aa8bc7070a6396629ff1fa3211c24ca3b8e7e':
-    resolution: {gitHosted: true, integrity: sha512-pY3//QnMaDVfhDmi5Yd6QxZvYMicoBUGEQa1H9tD5zkxKmybmEchPhbCo+DKbyVrZ6fVkIZtNvqDX1S2ZKrCTg==, tarball: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/461aa8bc7070a6396629ff1fa3211c24ca3b8e7e}
+  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/be503a1b30ca8cf54388e02a40a322f4658eadcc':
+    resolution: {gitHosted: true, integrity: sha512-6hsVmVaO2a+3ZOugGpXbxJplfjQh7c0clhHO1l0qB+3websz4U5aJD+mNsS/6bxCs+qWFmJ9XQpa+5YGn2U7tw==, tarball: https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/be503a1b30ca8cf54388e02a40a322f4658eadcc}
     version: 1.5.0
 
   '@turbo/darwin-64@2.11.5':
@@ -3305,8 +3305,8 @@ packages:
   axios@1.20.0:
     resolution: {integrity: sha512-r8aOh8j9cGKpgQAqpzrUHnSIc6a59Y3Xf/cv8sy1DrHCkZHzQGEuoq1tARk6qSyDdtQGSDgpb9kFlruzPvrgwg==}
 
-  axios@1.23.0:
-    resolution: {integrity: sha512-S/cGPf+AbgUwF3JU0/oGMEcYCKIcO7srHhHN+Y72g1cP/3pk/S0a7jF8plEXjc+d4QxmTshmK3m7tvSYnEYuCQ==}
+  axios@1.22.0:
+    resolution: {integrity: sha512-lVasoE0YvI6ep7jo1dAsukB7lV6VO7uqQZv03ylIc4g7Y2Vamnl0Fim+EBPgp24gUPgqbDXRAMvynAW4KK119g==}
 
   bail@2.0.2:
     resolution: {integrity: sha512-0xO6mYd7JB2YesxDKplafRpsiOzPt9V02ddPCLbY1xYGPOX24NTyN50qnUxgCPcSoYMhKpAuBTjQoRZCAkUDRw==}
@@ -6641,7 +6641,7 @@ snapshots:
     dependencies:
       dequal: 2.0.3
 
-  '@fastify/one-line-logger@2.2.0':
+  '@fastify/one-line-logger@2.2.1':
     dependencies:
       dateformat: 5.0.3
       pino-pretty: 13.2.0
@@ -7460,7 +7460,7 @@ snapshots:
       tailwindcss: 4.3.3
       vite: 8.3.4(@types/node@26.6.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
 
-  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/461aa8bc7070a6396629ff1fa3211c24ca3b8e7e': {}
+  '@tupynambalucas-dev/agent-mesh@https://codeload.github.com/tupynambalucas-dev/agent-mesh/tar.gz/be503a1b30ca8cf54388e02a40a322f4658eadcc': {}
 
   '@turbo/darwin-64@2.11.5':
     optional: true
@@ -8054,7 +8054,7 @@ snapshots:
       - debug
       - supports-color
 
-  axios@1.23.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2):
+  axios@1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2):
     dependencies:
       follow-redirects: 1.16.2(debug@4.4.3(supports-color@10.2.2))
       form-data: 4.0.6
