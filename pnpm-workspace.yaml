@@ -94,7 +94,7 @@ catalogs:
     'react': ^19.3.0
     'react-dom': ^19.3.0
     'react-i18next': ^17.0.15
-    'i18next': ^26.4.2
+    'i18next': ^27.2.16
     'react-datepicker': '^9.1.0'
     'zustand': ^5.0.15
     'react-force-graph-2d': ^1.29.1
