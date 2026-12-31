@@ -56,7 +56,7 @@ export class SearchRepository {
 
       textRanked = textDocs.map((doc) => ({
         doc: doc,
-        score: (doc.get('score') as number | undefined) ?? 1,
+        score: doc.get('score') ?? 1,
       }));
     } catch {
       // Ignore text search if index is not built yet
